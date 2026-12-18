@@ -2326,7 +2326,7 @@ function openFullArtPack(run, rng){
 /* ===== UI ===== */
 (function(){
 var CFG = window.SOK_CONFIG || {};
-var BUILTIN_SERVER = "https://script.google.com/macros/s/AKfycby8YKibneg1iPxvWlsdOpEcis2-E1R9lvG-05KLPwxnzCXu8Ps5ezk3BhQWk-qINl9Omg/exec";   /* your class server (Apps Script /exec link) goes here */
+var BUILTIN_SERVER = "https://script.google.com/macros/s/AKfycbxZX4bu7-xGYgsltpKiFBfOqpaNDEnZkMyXEF5UT9MkPC5oouQYZqgFO23Ti4OwkEk_0g/exec";   /* your class server (Apps Script /exec link) goes here */
 if (!CFG.leaderboardUrl && BUILTIN_SERVER) CFG.leaderboardUrl = BUILTIN_SERVER;
 var SESSION_START = Date.now();
 var SOURCE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
@@ -4437,7 +4437,7 @@ function serverUrl(q){ return CFG.leaderboardUrl + (CFG.leaderboardUrl.indexOf("
 function sokSend(body){
   if (!CFG.leaderboardUrl) return;
   var text = JSON.stringify(body);
-  try { fetch(CFG.leaderboardUrl, {method:"POST", mode:"no-cors", credentials:"omit", keepalive:(document.visibilityState==="hidden" && text.length < 60000), headers:{"Content-Type":"text/plain;charset=utf-8"}, body:text}).catch(function(){}); } catch(e){}
+  try { fetch(CFG.leaderboardUrl, {method:"POST", mode:"no-cors", credentials:SOK_CRED, keepalive:(document.visibilityState==="hidden" && text.length < 60000), headers:{"Content-Type":"text/plain;charset=utf-8"}, body:text}).catch(function(){}); } catch(e){}
 }
 /* Read from the class server (a script tag, which works even where other requests get blocked). */
 var sokN = 0;
@@ -4450,10 +4450,19 @@ function sokGet(query, cb){
     sokGetScript(query, cb);
   });
 }
+/* "omit" works when the server is open to Anyone; "include" is needed when it only allows people signed into the school. */
+var SOK_CRED = "omit";
 function sokGetFetch(query, cb){
+  sokFetch1(query, SOK_CRED, function(d){
+    if (d) { cb(d); return; }
+    var other = SOK_CRED === "omit" ? "include" : "omit";
+    sokFetch1(query, other, function(d2){ if (d2) SOK_CRED = other; cb(d2); });
+  });
+}
+function sokFetch1(query, cred, cb){
   var done = false, t = setTimeout(function(){ if (!done){ done = true; cb(null); } }, 15000);
   try {
-    fetch(serverUrl(query), {method:"GET", redirect:"follow", cache:"no-store", credentials:"omit"}).then(function(r){ return r.text(); }).then(function(txt){
+    fetch(serverUrl(query), {method:"GET", redirect:"follow", cache:"no-store", credentials:cred}).then(function(r){ return r.text(); }).then(function(txt){
       if (done) return; done = true; clearTimeout(t);
       var d = null; try { d = JSON.parse(txt); } catch(e){ var m = /^[^(]*\(([\s\S]*)\)\s*;?\s*$/.exec(txt); if (m) try { d = JSON.parse(m[1]); } catch(e2){} }
       cb(d);
