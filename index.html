@@ -3097,12 +3097,12 @@ function tLeaderboard(){
 }
 function fmtMins(m){ m = m||0; return m < 1 ? "just started" : m < 60 ? m + " min" : Math.floor(m/60) + " hr " + (m%60) + " min"; }
 function loadOnline(){
-  sokGet("action=online", function(j){ if (j && j.players){ S.onlineData = j; S.onlineErr = ""; } else S.onlineErr = "Couldn’t load who’s playing right now."; if ((S.tab==="leaderboard" || S.tab==="trade" || S.tab==="class") && S.screen==="title") render(); });
+  sokGet("action=online", function(j){ if (j && j.players){ S.onlineData = j; S.onlineErr = ""; } else S.onlineErr = (j && j.detail) ? "The class server had a problem: " + j.detail : "Couldn’t load who’s playing right now."; if ((S.tab==="leaderboard" || S.tab==="trade" || S.tab==="class") && S.screen==="title") render(); });
 }
 setInterval(function(){ if (S.screen === "title" && (S.tab === "leaderboard" || S.tab === "trade" || S.tab === "class") && CFG.leaderboardUrl && document.visibilityState !== "hidden"){ loadOnline(); if (S.tab === "leaderboard") loadBoard(true); } }, 30000);
 function loadBoard(quiet){
   S.lbLoading = true; S.lbErr = ""; if (!quiet) render();
-  sokGet("action=board", function(j){ S.lbLoading = false; if (j && j.updated) S.lbData = j; else S.lbErr = "Couldn’t load the class leaderboard right now. Try again in a minute."; render(); });
+  sokGet("action=board", function(j){ S.lbLoading = false; if (j && j.updated) S.lbData = j; else S.lbErr = (j && j.detail) ? "The class server had a problem: " + j.detail + " (Tell your teacher.)" : "Couldn’t load the class leaderboard right now. Try again in a minute."; render(); });
 }
 /* ---------- card trading between players ---------- */
 function TR(){ if (!progress.trade) progress.trade = {hold:{}, done:{}, acc:{}}; ["hold","done","acc"].forEach(function(k){ if (!progress.trade[k]) progress.trade[k] = {}; }); return progress.trade; }
@@ -4441,11 +4441,28 @@ function sokSend(body){
 }
 /* Read from the class server (a script tag, which works even where other requests get blocked). */
 var sokN = 0;
+/* Try the script-tag way first; if that is blocked or too slow, ask again with a normal web request. */
 function sokGet(query, cb){
   if (!CFG.leaderboardUrl){ cb(null); return; }
+  sokGetScript(query, function(d){
+    if (d) { cb(d); return; }
+    sokGetFetch(query, cb);
+  });
+}
+function sokGetFetch(query, cb){
+  var done = false, t = setTimeout(function(){ if (!done){ done = true; cb(null); } }, 20000);
+  try {
+    fetch(serverUrl(query), {method:"GET", redirect:"follow", cache:"no-store"}).then(function(r){ return r.text(); }).then(function(txt){
+      if (done) return; done = true; clearTimeout(t);
+      var d = null; try { d = JSON.parse(txt); } catch(e){ var m = /^[^(]*\(([\s\S]*)\)\s*;?\s*$/.exec(txt); if (m) try { d = JSON.parse(m[1]); } catch(e2){} }
+      cb(d);
+    }).catch(function(){ if (!done){ done = true; clearTimeout(t); cb(null); } });
+  } catch(e){ if (!done){ done = true; clearTimeout(t); cb(null); } }
+}
+function sokGetScript(query, cb){
   var name = "sokcb" + (++sokN) + "_" + Date.now(), s = document.createElement("script"), done = false;
   function fin(d){ if (done) return; done = true; clearTimeout(t); try { delete window[name]; } catch(e){ window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); cb(d); }
-  var t = setTimeout(function(){ fin(null); }, 12000);
+  var t = setTimeout(function(){ fin(null); }, 20000);
   window[name] = function(d){ fin(d || {}); };
   s.onerror = function(){ fin(null); };
   s.src = serverUrl(query + "&callback=" + name);
@@ -4486,15 +4503,17 @@ function playerStart(){
 function playerLoad(){
   var code = cleanCode((document.getElementById("pl_code")||{}).value);
   if (code.length < 4){ S.cloudMsg = "Type the code from your opening screen, like OWL-4827."; render(); return; }
-  S.cloudMsg = "Looking up your code…"; render();
-  sokGet("action=load&code=" + encodeURIComponent(code), function(res){
+  S.cloudMsg = "Looking up your code… (the class server can take a few seconds to wake up)"; render();
+  var tries = 0;
+  (function ask(){ sokGet("action=load&code=" + encodeURIComponent(code), function(res){
+    if (!(res && (res.ok || res.error)) && ++tries < 2){ S.cloudMsg = "Still looking… waking up the class server."; render(); setTimeout(ask, 1500); return; }
     var bk = null; try { bk = JSON.parse(localStorage.getItem("sok-backup-" + code) || "null"); } catch(e){}
     if (!(res && res.ok && res.data) && bk && bk.data) res = {ok:true, name:bk.name, data:bk.data};
     if (res && res.ok && res.data){ loadProgressCode(res.data); checkSecrets(); setCloud({name:res.name, code:showCode(code)}); S.cloudMsg = ""; sfx("legend"); setTimeout(heartbeat, 500); }
     else if (res && res.error === "not-found") S.cloudMsg = "No player has that code. Check it on your other computer’s opening screen, or start as a new player.";
-    else S.cloudMsg = "Couldn’t reach the class server. You can start as a new player now, or try your code again in a minute.";
+    else S.cloudMsg = "Couldn’t reach the class server. Check the internet connection and try your code again in a minute.";
     render();
-  });
+  }); })();
 }
 function cloudLogout(){ S.logoffOpen = true; render(); }
 function logoffBox(){
