@@ -3274,7 +3274,7 @@ var CLOUDSTORE = "sok-cloud-v1";
 function cloudState(){ try { return JSON.parse(localStorage.getItem(CLOUDSTORE) || "{}"); } catch(e){ return {}; } }
 function setCloud(o){ try { localStorage.setItem(CLOUDSTORE, JSON.stringify(o)); } catch(e){} }
 function cloudCall(body){
-  return fetch(CFG.leaderboardUrl, {method:"POST", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)}).then(function(r){ return r.json(); });
+  return fetch(CFG.leaderboardUrl, {method:"POST", keepalive:(document.visibilityState==="hidden"), headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)}).then(function(r){ return r.json(); });
 }
 function cleanUser(u){ return String(u||"").trim().toLowerCase().replace(/[^a-z0-9_\-]/g, "").slice(0,20); }
 var cloudTimer = null;
