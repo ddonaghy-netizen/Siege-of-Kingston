@@ -2911,9 +2911,12 @@ function devHash(str){ str = String(str).trim().toLowerCase() + "|sok-dev-salt";
   h1 = Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
   h2 = Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1>>>0)).toString(36); }
-var DEV_HASH = CFG.devHash || "2214skw5j4a";
+var DEV_HASH = CFG.devHash || "281buvkfyui";
 S.dev = {on:false, god:false, courage:false, force:null, gate:false, msg:""};
-try { if (sessionStorage.getItem("sok-dev") === DEV_HASH) S.dev.on = true; S.dev.key = sessionStorage.getItem("sok-dev-key") || ""; } catch(e){}
+var OWNER_STORE = "sok-owner-v1", OWNER_PLAYER = "OWNER-1000";
+function ownerOn(key){ S.dev.on = true; S.dev.key = String(key||"").trim(); try { localStorage.setItem(OWNER_STORE, S.dev.key); } catch(e){} if (typeof hideLock === "function") hideLock(); }
+function ownerOff(){ S.dev.on = false; S.dev.god = S.dev.courage = false; S.dev.key = ""; try { localStorage.removeItem(OWNER_STORE); sessionStorage.removeItem("sok-dev"); sessionStorage.removeItem("sok-dev-key"); } catch(e){} }
+try { var ok0 = localStorage.getItem(OWNER_STORE) || sessionStorage.getItem("sok-dev-key") || ""; if (ok0 && devHash(ok0) === DEV_HASH){ S.dev.on = true; S.dev.key = ok0; } } catch(e){}
 var _openPack = openPack;
 openPack = function(){ var p = _openPack.apply(null, arguments); if (S.dev && S.dev.on && S.dev.force && p.length){ p[p.length-1] = S.dev.force; S.dev.force = null; } return p; };
 function devGate(){
@@ -4525,7 +4528,9 @@ function playerStart(){
 }
 /* Returning player on a different computer: type the code from their opening screen. */
 function playerLoad(){
-  var code = cleanCode((document.getElementById("pl_code")||{}).value);
+  var raw = String((document.getElementById("pl_code")||{}).value || "").trim();
+  if (devHash(raw) === DEV_HASH){ ownerOn(raw); raw = OWNER_PLAYER; S.tab = "teacher"; sfx("magic"); }
+  var code = cleanCode(raw);
   if (code.length < 4){ S.cloudMsg = "Type the code from your opening screen, like OWL-4827."; render(); return; }
   S.cloudMsg = "Looking up your code… (the class server can take a few seconds to wake up)"; render();
   var tries = 0;
@@ -4534,6 +4539,7 @@ function playerLoad(){
     var bk = null; try { bk = JSON.parse(localStorage.getItem("sok-backup-" + code) || "null"); } catch(e){}
     if (!(res && res.ok && res.data) && bk && bk.data) res = {ok:true, name:bk.name, data:bk.data};
     if (res && res.ok && res.data){ loadProgressCode(res.data); checkSecrets(); setCloud({name:res.name, code:showCode(code)}); S.cloudMsg = ""; sfx("legend"); setTimeout(heartbeat, 500); }
+    else if (res && res.error === "not-found" && S.dev.on && code === cleanCode(OWNER_PLAYER)){ setCloud({name:"Teacher", code:OWNER_PLAYER}); S.cloudMsg = ""; cloudSave(false); setTimeout(heartbeat, 500); }
     else if (res && res.error === "not-found") S.cloudMsg = "No player has that code. Check it on your other computer’s opening screen, or start as a new player.";
     else S.cloudMsg = "Couldn’t reach the class server. Check the internet connection and try your code again in a minute.";
     render();
@@ -4604,7 +4610,7 @@ function logoffNow(){
   }
   S.logoffOpen = false; app.innerHTML = '<section class="panel gatepanel"><h1>Saving…</h1><p class="story">Logging you off. See you next time!</p></section>';
   setTimeout(function(){
-    try { localStorage.removeItem(STORE); localStorage.removeItem(RUNSTORE); localStorage.removeItem(CLOUDSTORE); } catch(e){}
+    try { localStorage.removeItem(STORE); localStorage.removeItem(RUNSTORE); localStorage.removeItem(CLOUDSTORE); localStorage.removeItem(OWNER_STORE); } catch(e){}
     location.reload();
   }, 2500);
 }
@@ -4619,7 +4625,7 @@ function cloudSection(){
     '<button type="button" class="btn small" data-a="cloudsave">Save now</button> <button type="button" class="btn small ghost" data-a="avopen">Change my portrait</button> <button type="button" class="link" data-a="cloudlogout">Log off</button><p class="note" role="status">'+esc(S.cloudMsg||"")+'</p></div>';
   return '<div id="cloudsec" class="cloudsec">'+
     '<div class="cloudform"><h3>New player</h3><label>Your first name and last initial <input id="pl_name" class="nick" maxlength="24" autocomplete="off" placeholder="Maya R."></label><button type="button" class="btn" data-a="playerstart">Start playing</button></div>'+
-    '<div class="cloudform"><h3>Played before?</h3><label>Type your code <input id="pl_code" class="nick" maxlength="14" autocomplete="off" spellcheck="false" placeholder="OWL-4827"></label><button type="button" class="btn ghost" data-a="playerload">Get my progress</button></div>'+
+    '<div class="cloudform"><h3>Played before?</h3><label>Type your code <input id="pl_code" class="nick" maxlength="40" autocomplete="off" spellcheck="false" placeholder="OWL-4827"></label><button type="button" class="btn ghost" data-a="playerload">Get my progress</button></div>'+
     '<p class="note" role="status">'+esc(S.cloudMsg||"")+'</p></div>';
 }
 /* ---------- "who's playing" heartbeat ---------- */
@@ -4965,7 +4971,7 @@ app.addEventListener("click", function(ev){
     case "tlock": teacherLoad("action=lock&pid=" + encodeURIComponent(id) + "&on=" + t.getAttribute("data-on")); sfx("click"); return;
     case "tlockall": if (t.getAttribute("data-on") === "1" && !confirmPauseAll()) return; teacherLoad("action=lockall&on=" + t.getAttribute("data-on")); sfx("click"); return;
     case "trefresh": teacherLoad(); render(); return;
-    case "devlogout": S.dev.on = false; S.dev.god = S.dev.courage = false; S.dev.key = ""; try { sessionStorage.removeItem("sok-dev"); sessionStorage.removeItem("sok-dev-key"); } catch(e){} S.tab = "play"; break;
+    case "devlogout": ownerOff(); S.tab = "play"; break;
     case "devchange": var nv = (document.getElementById("devnew")||{}).value || "";
       if (nv.trim().length < 6){ S.dev.msg = "Use at least 6 characters for your developer code."; break; }
       var tt2 = progress.teacher && progress.teacher.qtext != null ? progress.teacher : {className:CFG.className||"", lockEasy:!!CFG.lockEasy, noCursed:!!CFG.noCursed, soundOff:!!CFG.soundOff, leaderboardUrl:CFG.leaderboardUrl||"", qtext:(CFG.questions||[]).map(function(q){ return [q[0]].concat(q[1]).join(" | "); }).join("\n"), qmode:CFG.questionsMode||"add"};
@@ -5149,11 +5155,13 @@ app.addEventListener("submit", function(ev){
   ev.preventDefault();
   if (ev.target.getAttribute("data-a") === "devlogin"){
     var dv = (document.getElementById("devcode")||{}).value || "";
-    if (devHash(dv) === DEV_HASH){ S.dev.on = true; S.dev.gate = false; S.dev.msg = ""; S.dev.key = dv.trim(); hideLock(); try { sessionStorage.setItem("sok-dev", DEV_HASH); sessionStorage.setItem("sok-dev-key", S.dev.key); } catch(e){} if (!S.run) { S.screen = "title"; S.tab = "dev"; } sfx("magic"); }
+    if (devHash(dv) === DEV_HASH){ S.dev.gate = false; S.dev.msg = ""; ownerOn(dv); if (!S.run) { S.screen = "title"; S.tab = "dev"; } sfx("magic"); }
     else { S.dev.msg = "That code isn’t right."; sfx("lose"); }
     render(); return;
   }
   var v = (ev.target.querySelector("input").value || "").replace(/\s+/g, "");
+  var raw = (ev.target.querySelector("input").value || "").trim();
+  if (devHash(raw) === DEV_HASH){ ownerOn(raw); ev.target.querySelector("input").value = ""; S.codeMsg = "Owner mode is on. Your 🍎 Teacher and Developer tabs are now showing."; sfx("magic"); render(); return; }
   if (v.toUpperCase() === "WAHNEE"){ unlockEverything(); S.codeMsg = "WAHNEE! Everything is unlocked: every mode, card, Full Art Edition, secret hero, perk, gear, building and bounty."; sfx("legend"); checkSecrets(); render(); return; }
   if (v.toUpperCase().indexOf("SOK2-")===0){ S.codeMsg = loadProgressCode(v) ? "Progress restored! Everything is back." : "That progress code didn’t work. Check that you copied all of it."; checkSecrets(); render(); return; }
   v = v.toUpperCase();
