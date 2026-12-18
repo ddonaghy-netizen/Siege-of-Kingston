@@ -1073,6 +1073,53 @@ button.trchip[disabled]{opacity:.4;cursor:default}
 .tptag.big{font-size:15px;padding:5px 14px}
 .btn.danger{background:#b83a3a;color:#fff}
 .tchbar{align-items:center;gap:8px;flex-wrap:wrap}
+
+.arena .arhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.arena .arhead h3{margin:0}
+.arround{font-weight:bold;color:#e8c46a}
+.artimer{display:inline-block;min-width:44px;text-align:center;padding:3px 10px;border-radius:999px;background:#2c2236;font-weight:bold}
+.artimer.low{background:#b83a3a;color:#fff}
+.arwho{margin:6px 0}
+.arready{color:#7fe08a;font-weight:bold}
+.arthink{color:#e8c46a}
+.arunit{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.05);border:2px solid transparent;border-radius:12px;padding:6px;color:inherit;font:inherit;min-width:0}
+button.arunit{cursor:pointer}
+.arunit.can{border-color:rgba(232,196,106,.45)}
+.arunit.can:hover,.arunit.can:focus-visible{border-color:#e8c46a;background:rgba(232,196,106,.12)}
+.arunit.picked{border-color:#e8c46a;background:rgba(232,196,106,.22);box-shadow:0 0 0 3px rgba(232,196,106,.35)}
+.arunit.down{opacity:.35;filter:grayscale(1)}
+.arunit.flash{animation:arflash .7s ease}
+@keyframes arflash{0%{transform:scale(1)}30%{transform:scale(1.06)}100%{transform:scale(1)}}
+.arunit .dufloat{position:absolute;top:30%;left:50%;transform:translateX(-50%);font-size:22px;font-weight:bold;color:#ff6b6b;text-shadow:0 2px 4px #000;animation:arfloat 1.5s ease forwards;pointer-events:none}
+.arunit .dufloat.heal{color:#7fe08a}
+@keyframes arfloat{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+.aracts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.aract{font:inherit;font-weight:bold;font-size:16px;padding:10px 8px;border-radius:12px;border:2px solid #6a5a7a;background:#2c2236;color:#f3ecf7;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.aract small{font-weight:normal;font-size:12.5px;opacity:.85}
+.aract.on{border-color:#e8c46a;background:#4a3a24}
+.aract:disabled{opacity:.4;cursor:not-allowed}
+.arlog{list-style:none;padding:8px 12px;margin:8px 0;background:rgba(0,0,0,.25);border-radius:10px;font-size:15px}
+.arlog li{margin:3px 0}
+.arlog .lme{color:#ffd98a}.arlog .lthem{color:#ff9f9f}.arlog .lheal{color:#7fe08a}
+.arvs{text-align:center;font-weight:bold;color:#e8c46a;margin:6px 0}
+.arena .bar{width:220px;height:8px;background:#2c2236;border-radius:8px;overflow:hidden;margin:14px auto}
+.arena .bar i{display:block;height:100%;width:30%;background:#e8c46a;border-radius:8px;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(330%)}}
+@media (max-width:640px){.aracts{grid-template-columns:1fr}}
+.pvbox .pvpanel{max-width:1100px;width:96vw;max-height:94vh;overflow:auto}
+.pvfield{padding:0;margin:6px 0;background:none;border:0;box-shadow:none}
+.pvctl{padding:0;margin:8px 0 0;background:none;border:0;box-shadow:none}
+.pvwall{position:relative;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:10px;background:rgba(0,0,0,.25);margin:4px 0}
+.pvwall.mine{background:rgba(232,196,106,.12)}
+.pvwname{font-weight:bold;white-space:nowrap}
+.pvwbar{flex:1;height:12px;border-radius:8px;background:#2c2236;overflow:hidden}
+.pvwbar i{display:block;height:100%;background:linear-gradient(90deg,#c8873a,#e8c46a);border-radius:8px}
+.pvwall .float{position:absolute;right:16px;top:-6px}
+.slot.planned{outline:2px dashed #e8c46a;outline-offset:-3px}
+.pvplan{margin:4px 0}
+.arlog .lhead{font-weight:bold;opacity:.8;margin-bottom:4px}
+.arlog .lplay{opacity:.85}
+.pvlog{max-height:180px;overflow:auto;font-size:14px}
 .art-alex{background-image:url(data:image/webp;base64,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)}
 .art-archer{background-image:url(data:image/webp;base64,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)}
 .art-arundel{background-image:url(data:image/webp;base64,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)}
@@ -3306,6 +3353,284 @@ function duelFight(deckA, deckB, seed){
   var hA = alive(A).reduce(function(s,u){ return s+u.hp; }, 0), hB = alive(B).reduce(function(s,u){ return s+u.hp; }, 0);
   return {log:log, winner: alive(A).length && !alive(B).length ? 0 : alive(B).length && !alive(A).length ? 1 : (hA >= hB ? 0 : 1)};
 }
+/* ---------- live duels: a real wall battle between two players ----------
+ * Plays like defending the Walls: each player has Walls, 5 lanes, Courage and a hand drawn from
+ * their own deck. Both players plan their turn at the same time (units into lanes, tactics),
+ * then click End Turn. When both are in, the turn plays out on both screens:
+ * units in the same lane fight, an unblocked unit hits the other player's Walls.
+ * Knock the other Walls down to win. Only each turn's card list goes through the server;
+ * both screens replay the same fight from the same shuffled decks.
+ */
+var PV_WALL = 30, PV_TURNS = 15, PV_TIME = 60;
+var PV_OK = {dagger:1,nomercy:1,shield:1,stitches:1,stew:1,passage:1,volley:1,pike:1,decree:1,second:1,ledger:1,lyla:1,eq_willow:1,eq_leather:1,eq_silkbow:1,eq_pendant:1,fury:1,hug:1,w_mary:1,w_horalt:1,w_brothers:1,w_hearth:1,w_snowball:1,w_gift:1,asc_kingsblade:1,asc_pikefire:1,asc_ashes:1,asc_step:1,asc_willow:1,asc_unbroken:1,asc_veil:1,asc_wrath:1,asc_inferno:1,asc_memory:1,lore_lullaby:1,lore_brothers:1,lore_raid:1,lore_promise:1};
+function pvCardOk(id){ var c = CARDS[id]; if (!c) return false; if (c.type === "unit") return !!c.atk; return !!PV_OK[baseId(id)]; }
+function pvDeck(){ var d = STARTER.concat(progress.loadout || []).filter(pvCardOk).slice(0, 30); while (d.length < 8) d.push("militia"); return d; }
+function pvUnit(id){ var c = CARDS[id]; return {id:id, name:c.name, atk:c.atk||1, hp:c.hp||1, maxHp:c.hp||1, armor:c.armor||0, ranged:!!c.ranged, twice:!!c.twice, cleave:c.cleave||0, medic:c.medic||0, evasive:!!c.evasive, slippery:!!c.slippery, temp:0, items:[], fx:""}; }
+function pvNew(M){
+  var G = {turn:0, over:false, winner:-1, log:[], dealt:[0,0], fx:[[{},{},{},{},{}],[{},{},{},{},{}]], wfx:[0,0], names:[M.from, M.to]};
+  G.P = [0, 1].map(function(s){
+    var deck = (s ? M.toDeck : M.fromDeck || []).filter(pvCardOk); if (deck.length < 8) deck = deck.concat(["militia","militia","guard","archer","dagger"]).slice(0, 8);
+    var rng = mkRng(((M.seed || 1) * 2 + s * 7919 + 13) >>> 0);
+    return {wall:PV_WALL, max:PV_WALL, draw:shuffle(deck.slice(), rng), hand:[], disc:[], courage:0, units:[null,null,null,null,null], rng:rng, bonus:0, seen:[false,false,false,false,false]};
+  });
+  return G;
+}
+function pvDraw(p, n){ for (var i = 0; i < n; i++){ if (!p.draw.length){ if (!p.disc.length) return; p.draw = shuffle(p.disc, p.rng); p.disc = []; } if (p.hand.length >= 9) return; p.hand.push(p.draw.pop()); } }
+function pvStartTurn(G){
+  G.turn++;
+  G.P.forEach(function(p, s){ p.courage = Math.min(6, 3 + G.turn); pvDraw(p, 5 + (p.bonus||0)); p.bonus = 0; p.seen = G.P[1-s].units.map(function(u){ return !!u; }); });
+}
+function pvName(G, s, me){ return s === me ? "Your" : G.names[s] + "’s"; }
+function pvLog(G, txt, cls){ G.log.push({t:txt, c:cls||""}); }
+function pvHeal(G, s, lane, n){ var u = G.P[s].units[lane]; if (!u) return; var h0 = u.hp; u.hp = Math.min(u.maxHp, u.hp + n); if (u.hp > h0) G.fx[s][lane].h = (G.fx[s][lane].h||0) + (u.hp - h0); }
+function pvWall(G, s, n){ var p = G.P[s]; if (n > 0){ var w0 = p.wall; p.wall = Math.min(p.max, p.wall + n); G.wfx[s] += p.wall - w0; } else { p.wall = Math.max(0, p.wall + n); G.wfx[s] += n; } }
+function pvHit(G, s, lane, dmg){
+  var u = G.P[s].units[lane]; if (!u) return 0;
+  if (u.veil) return 0;
+  var d = Math.max(1, dmg - u.armor); u.hp -= d; G.fx[s][lane].d = (G.fx[s][lane].d||0) + d; G.dealt[1-s] += d; return d;
+}
+function pvClean(G, s, lane, me){ var u = G.P[s].units[lane]; if (u && u.hp <= 0){ G.P[s].units[lane] = null; pvLog(G, pvName(G, s, me) + " " + u.name + " has fallen.", s === me ? "lthem" : "lme"); } }
+/* plays that only touch your own side happen right away (so you can plan with them);
+   anything that hits the other player waits until both turns are revealed */
+function pvPlay(G, s, id, lane, later){
+  var p = G.P[s], c = CARDS[id], hi = p.hand.indexOf(id);
+  if (!c || hi < 0 || c.cost > p.courage) return false;
+  if (c.type === "unit"){ if (!(lane >= 0 && lane < LANES) || p.units[lane]) return false; }
+  else if (c.target === "ally"){ if (!(lane >= 0 && lane < LANES) || !p.units[lane]) return false; }
+  else if (c.target === "enemy"){ if (!(lane >= 0 && lane < LANES) || !p.seen[lane]) return false; }
+  p.courage -= c.cost; p.hand.splice(hi, 1);
+  var all = function(fn){ p.units.forEach(function(u, i){ if (u) fn(u, i); }); };
+  var hitAll = function(n){ later.push({s:s, all:n, src:c.name}); };
+  if (c.type === "unit"){
+    var u = pvUnit(id); u.fx = "spawn"; p.units[lane] = u;
+    if (c.arrival) hitAll(c.arrival);
+    if (c.forge) all(function(x){ x.armor += 1; });
+    if (c.bloodprice) pvWall(G, s, -c.bloodprice);
+    return true;
+  }
+  p.disc.push(id);
+  var t = lane >= 0 ? p.units[lane] : null;
+  switch (baseId(id)){
+    case "dagger": case "nomercy": later.push({s:s, lane:lane, n:c.dmg||3, src:c.name}); break;
+    case "shield": t.hp += 4; t.maxHp += 4; break;
+    case "stitches": pvWall(G, s, 5); break;
+    case "stew": pvDraw(p, 2); break;
+    case "passage": case "second": pvDraw(p, 1); break;
+    case "volley": hitAll(2); break;
+    case "pike": hitAll(4); break;
+    case "decree": all(function(x){ x.temp += 2; }); break;
+    case "ledger": p.courage += 2; break;
+    case "lyla": all(function(x, i){ pvHeal(G, s, i, 5); }); pvDraw(p, 1); break;
+    case "eq_willow": t.atk += 3; t.items.push("The Willow"); break;
+    case "eq_leather": t.hp += 6; t.maxHp += 6; t.armor += 1; t.items.push("Stingray Leather"); break;
+    case "eq_silkbow": t.atk += 2; t.ranged = true; t.items.push("Shadow-Silk Bow"); break;
+    case "eq_pendant": t.atk += 2; t.hp += 3; t.maxHp += 3; t.items.push("Watcher Pendant"); break;
+    case "fury": all(function(x){ if (isVesper(x.id)) x.temp += 8; }); break;
+    case "hug": all(function(x, i){ x.atk += 3; x.maxHp += 6; pvHeal(G, s, i, 999); }); pvDraw(p, 2); break;
+    case "w_mary": all(function(x, i){ pvHeal(G, s, i, 4); }); pvWall(G, s, 6); break;
+    case "w_horalt": pvDraw(p, 2); p.courage += 2; break;
+    case "w_brothers": hitAll(3); pvDraw(p, 1); break;
+    case "w_hearth": pvWall(G, s, 8); all(function(x){ x.temp += 2; }); break;
+    case "w_snowball": hitAll(2); p.courage += 1; break;
+    case "w_gift": pvDraw(p, 2); p.courage += 1; break;
+    case "asc_kingsblade": t.atk += 3; t.armor += 3; t.items.push("The King’s Blade"); break;
+    case "asc_pikefire": later.push({s:s, lane:lane, n:15, src:c.name}); break;
+    case "asc_ashes": all(function(x, i){ pvHeal(G, s, i, 999); }); pvDraw(p, 1); break;
+    case "asc_step": pvDraw(p, 2); p.courage += 2; break;
+    case "asc_willow": t.atk += 5; t.twice = true; t.items.push("The Willow, Awakened"); break;
+    case "asc_unbroken": pvHeal(G, s, lane, 999); t.armor += 2; break;
+    case "asc_veil": t.veil = true; break;
+    case "asc_wrath": later.push({s:s, lane:lane, n:12, src:c.name}); break;
+    case "asc_inferno": hitAll(7); break;
+    case "asc_memory": all(function(x, i){ x.temp += 4; pvHeal(G, s, i, 4); }); break;
+    case "lore_lullaby": all(function(x, i){ pvHeal(G, s, i, 3); }); break;
+    case "lore_brothers": hitAll(3); break;
+    case "lore_raid": later.push({s:s, lane:lane, n:5, src:c.name}); for (var lr = 0; lr < LANES; lr++) if (lr !== lane) later.push({s:s, lane:lr, n:2, src:c.name, quiet:1}); break;
+    case "lore_promise": t.atk += 3; t.hp += 3; t.maxHp += 3; t.items.push("The Blacksmith’s Promise"); pvWall(G, s, 3); break;
+  }
+  return true;
+}
+function pvParse(m){ if (!m || m === "-") return []; return String(m).split(",").map(function(x){ var a = x.split("@"); return {id:a[0], lane:parseInt(a[1], 10)}; }); }
+function pvStrike(G, s, i, me){
+  var u = G.P[s].units[i], foe = G.P[1-s]; if (!u) return;
+  var atk = u.atk + (u.temp||0), n = u.twice ? 2 : 1;
+  for (var k = 0; k < n; k++){
+    var tl = foe.units[i] ? i : -1;
+    if (tl < 0 && u.ranged){ var best = 99; foe.units.forEach(function(x, j){ if (x && Math.abs(j - i) < best){ best = Math.abs(j - i); tl = j; } }); }
+    if (tl < 0){ pvWall(G, 1-s, -atk); G.dealt[s] += 2 * atk; pvLog(G, pvName(G, s, me) + " " + u.name + " hits " + (1-s === me ? "your" : G.names[1-s] + "’s") + " Walls for " + atk + ".", s === me ? "lme" : "lthem"); continue; }
+    var t = foe.units[tl];
+    if (t.evasive && !u.ranged){ pvLog(G, t.name + " vanishes into the shadows.", ""); continue; }
+    var dmg = (t.slippery && !u.ranged) ? Math.ceil(atk/2) : atk, d = pvHit(G, 1-s, tl, dmg);
+    if (d) pvLog(G, pvName(G, s, me) + " " + u.name + " hits " + t.name + " for " + d + ".", s === me ? "lme" : "lthem");
+    if (u.cleave) [tl-1, tl+1].forEach(function(l){ if (l >= 0 && l < LANES && foe.units[l]) pvHit(G, 1-s, l, u.cleave); });
+  }
+}
+function pvResolve(G, pair, me){
+  G.log = []; G.fx = [[{},{},{},{},{}],[{},{},{},{},{}]]; G.wfx = [0, 0];
+  G.P.forEach(function(p){ p.units.forEach(function(u){ if (u) u.fx = ""; }); });
+  var later = [];
+  [0, 1].forEach(function(s){ pvParse(pair[s]).forEach(function(pl){ var c = CARDS[pl.id]; if (pvPlay(G, s, pl.id, pl.lane, later) && c) pvLog(G, (s === me ? "You" : G.names[s]) + " played " + c.name + (c.type === "unit" ? " in lane " + (pl.lane+1) : "") + ".", "lplay"); }); });
+  later.forEach(function(L){
+    var foe = 1 - L.s;
+    if (L.all){ for (var l = 0; l < LANES; l++) if (G.P[foe].units[l]) pvHit(G, foe, l, L.all); pvLog(G, L.src + " hits every unit on " + (foe === me ? "your" : G.names[foe] + "’s") + " side for " + L.all + ".", L.s === me ? "lme" : "lthem"); }
+    else if (G.P[foe].units[L.lane]){ var tn = G.P[foe].units[L.lane].name, d = pvHit(G, foe, L.lane, L.n); if (!L.quiet) pvLog(G, L.src + " hits " + tn + " for " + d + ".", L.s === me ? "lme" : "lthem"); }
+  });
+  for (var c0 = 0; c0 < LANES; c0++){ pvClean(G, 0, c0, me); pvClean(G, 1, c0, me); }
+  /* the armies clash, lane by lane, like defending the Walls */
+  for (var i = 0; i < LANES; i++){
+    var a = G.P[0].units[i], b = G.P[1].units[i];
+    if (a && b && a.ranged !== b.ranged){ var first = a.ranged ? 0 : 1; pvStrike(G, first, i, me); pvClean(G, 1-first, i, me); pvStrike(G, 1-first, i, me); }
+    else { pvStrike(G, 0, i, me); pvStrike(G, 1, i, me); }
+    pvClean(G, 0, i, me); pvClean(G, 1, i, me);
+  }
+  /* end of turn */
+  G.P.forEach(function(p, s){
+    p.units.forEach(function(u, i){ if (u && u.medic) [i-1, i+1].forEach(function(l){ if (l >= 0 && l < LANES && p.units[l]) pvHeal(G, s, l, u.medic); }); });
+    p.units.forEach(function(u){ if (u){ u.temp = 0; u.veil = false; } });
+    p.disc = p.disc.concat(p.hand); p.hand = [];
+  });
+  var w0 = G.P[0].wall, w1 = G.P[1].wall;
+  if (w0 <= 0 || w1 <= 0){ G.over = true; G.winner = w0 <= 0 && w1 <= 0 ? -1 : w0 <= 0 ? 1 : 0; }
+  else if (G.turn >= PV_TURNS){ G.over = true; G.timeUp = true; G.winner = w0 !== w1 ? (w0 > w1 ? 0 : 1) : G.dealt[0] !== G.dealt[1] ? (G.dealt[0] > G.dealt[1] ? 0 : 1) : -1; }
+}
+function pvRun(M, me){
+  var G = pvNew(M); pvStartTurn(G);
+  (M.moves || []).forEach(function(pair){ if (G.over) return; pvResolve(G, pair, me); G.lastTurn = G.turn; if (!G.over){ var keepLog = G.log, keepFx = G.fx, keepW = G.wfx; pvStartTurn(G); G.log = keepLog; G.fx = keepFx; G.wfx = keepW; } });
+  if (!G.over && M.ff >= 0){ G.over = true; G.winner = 1 - M.ff; }
+  G.round = (M.moves || []).length; G.ff = M.ff;
+  return G;
+}
+/* your planned turn, laid over the shared state */
+function pvPlanned(M, me, plan){
+  var G = pvRun(M, me); if (G.over) return {G:G, ok:plan.slice()};
+  var later = [], ok = [];
+  plan.forEach(function(pl){ if (pvPlay(G, me, pl.id, pl.lane, later)) ok.push(pl); });
+  G.later = later; return {G:G, ok:ok};
+}
+/* ---------- the duel window ---------- */
+function arOpen(id, side){
+  if (S.match && S.match.id === id) return;
+  arClose(true);
+  S.match = {id:id, side:side, data:null, plan:[], pick:-1, sent:-1, roundSeen:-1, roundStart:Date.now(), msg:""};
+  S.match.poll = setInterval(arPoll, 2500); S.match.tick = setInterval(arTick, 1000);
+  arPoll(); sfx("magic"); render();
+}
+function arClose(quiet){ if (!S.match) return; clearInterval(S.match.poll); clearInterval(S.match.tick); S.match = null; if (!quiet){ S.duelMsg = ""; render(); } }
+function arPoll(){
+  var M = S.match, c = cloudState(); if (!M || M.busy) return; M.busy = true;
+  sokGet("action=match&code=" + encodeURIComponent(c.code) + "&id=" + encodeURIComponent(M.id), function(d){ if (S.match === M){ M.busy = false; arApply(d); } });
+}
+function arApply(d){
+  var M = S.match; if (!M || !d) return;
+  if (!d.ok){ if (d.error === "no-duel" || d.error === "not-yours"){ M.msg = "This duel isn’t on the class server any more."; render(); } return; }
+  var old = M.data, oldKey = old ? [old.moves.length, old.ready.join(), old.ff, old.status].join("|") : "", key = [d.moves.length, d.ready.join(), d.ff, d.status].join("|");
+  M.data = d; M.side = d.side;
+  if (d.status === "declined" || d.status === "cancelled" || d.status === "expired"){ M.msg = "The duel didn’t start: it was " + d.status + "."; render(); return; }
+  if (d.status !== "accepted") { if (!old) render(); return; }
+  var G = pvRun(d, d.side);
+  if (d.moves.length !== M.roundSeen){
+    M.newRound = M.roundSeen >= 0 && d.moves.length > M.roundSeen; M.roundSeen = d.moves.length; M.roundStart = Date.now(); M.plan = []; M.pick = -1;
+    if (M.newRound){ setTimeout(function(){ if (S.match === M){ M.newRound = false; } }, 1800); sfx(G.log.some(function(e){ return / fallen\./.test(e.t); }) ? "fwip" : "click"); }
+  }
+  if (G.over && !M.rewarded) arReward(d, G);
+  if (key !== oldKey || !old) render();
+}
+function arReward(d, G){
+  var M = S.match, c = cloudState(), D = progress.duel = progress.duel || {w:0, l:0, done:{}, acc:{}}; if (!D.done) D.done = {}; if (!D.acc) D.acc = {};
+  M.rewarded = true; if (D.done[d.id]) return;
+  D.done[d.id] = 1; delete D.acc[d.id];
+  var me = d.side, won = G.winner === me, draw = G.winner < 0;
+  if (won){ D.w++; progress.silver += 40; } else if (draw){ progress.silver += 20; } else { D.l++; progress.silver += 10; }
+  M.reward = won ? "You won! +40 Silver" : draw ? "It’s a draw! +20 Silver" : "You fought bravely. +10 Silver";
+  if (won) sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"result", winner:c.name});
+  save(); cloudSave(false); sfx(won ? "win" : "magic");
+}
+function arTick(){
+  var M = S.match; if (!M || !M.data || M.data.status !== "accepted") return;
+  var G = pvRun(M.data, M.side); if (G.over) return;
+  var left = Math.max(0, PV_TIME - Math.floor((Date.now() - M.roundStart) / 1000)), el = document.getElementById("artimer");
+  if (el){ el.textContent = left + "s"; el.className = "artimer" + (left <= 15 ? " low" : ""); }
+  if (left <= 0 && M.sent !== G.round && !M.data.ready[M.side]) arSend(true);
+  var away = M.data.away ? M.data.away[1 - M.side] : 0, cb = document.getElementById("arclaim");
+  if (cb) cb.hidden = !(away > 60000 && !M.data.ready[1 - M.side]);
+}
+function arSend(auto){
+  var M = S.match, c = cloudState(); if (!M || !M.data) return;
+  var round = M.data.moves.length; if (M.sent === round) return;
+  var P = pvPlanned(M.data, M.side, M.plan), mv = P.ok.length ? P.ok.map(function(p){ return p.id + "@" + p.lane; }).join(",") : "-";
+  M.sent = round; M.pick = -1; M.msg = auto ? "Time’s up! Your turn ended with what you had planned." : ""; sfx("click");
+  M.data.ready[M.side] = true; render();
+  sokGet("action=dmove&code=" + encodeURIComponent(c.code) + "&id=" + encodeURIComponent(M.id) + "&round=" + round + "&m=" + encodeURIComponent(mv), function(d){ if (S.match === M){ if (!d || !d.ok){ M.sent = -1; M.data.ready[M.side] = false; M.msg = "Your turn didn’t reach the server. Click End Turn again."; render(); } else arApply(d); } });
+}
+function arForfeit(self){
+  var M = S.match, c = cloudState(); if (!M) return;
+  sokGet("action=dforfeit&code=" + encodeURIComponent(c.code) + "&id=" + encodeURIComponent(M.id) + (self ? "&self=1" : ""), function(d){ if (S.match === M) arApply(d); });
+}
+function pvPick(i){ var M = S.match; if (!M) return; var P = pvPlanned(M.data, M.side, M.plan), id = P.G.P[M.side].hand[i], c = CARDS[id]; if (!c) return;
+  if (c.cost > P.G.P[M.side].courage){ M.msg = "Not enough Courage for " + c.name + "."; render(); return; }
+  M.msg = "";
+  if (c.type !== "unit" && !c.target){ M.plan.push({id:id, lane:-1}); M.pick = -1; sfx("click"); render(); return; }
+  M.pick = M.pick === i ? -1 : i; render();
+}
+function pvLane(side, lane){ var M = S.match; if (!M || M.pick < 0) return; var P = pvPlanned(M.data, M.side, M.plan), id = P.G.P[M.side].hand[M.pick];
+  if (!id) return; M.plan.push({id:id, lane:lane}); M.pick = -1; sfx("click"); render(); }
+function pvSlot(G, u, s, lane, me, pickC){
+  var mine = s === me, tgt = false;
+  if (pickC){ if (mine && pickC.type === "unit" && !u) tgt = true; if (mine && pickC.target === "ally" && u) tgt = true; if (!mine && pickC.target === "enemy" && G.P[me].seen[lane]) tgt = true; }
+  var inner;
+  if (!u) inner = '<span class="empty">'+(mine ? (tgt ? "Place here" : "Empty lane") : "")+'</span>';
+  else {
+    inner = '<span class="uname">'+crest(u.id,18)+esc(u.name)+'</span><span class="ustats"><span class="atk">'+ICON.sword+(u.atk+(u.temp||0))+'</span><span class="hp">'+ICON.heart+Math.max(0,u.hp)+'</span></span>'+
+      '<span class="hpbar"><i style="width:'+Math.max(0,Math.min(100,u.hp/u.maxHp*100))+'%"></i></span><span class="traits">'+traitsOf(u)+(u.items||[]).map(function(n){ return '<span class="trait t-item">'+esc(n)+'</span>'; }).join("")+'</span>';
+    var sa = artId(u.id); if (sa) inner = '<span class="sart art-'+sa+'" style="background-position:'+(ART_POS[sa]||"center 20%")+'" aria-hidden="true"></span>' + inner;
+    if (!G.P[1-s].units[lane] && !u.ranged) inner += '<span class="threat">'+ICON.wall+' Walls −'+(u.atk+(u.temp||0))+'</span>';
+  }
+  var f = S.match && S.match.newRound ? G.fx[s][lane] : null;
+  if (f){ if (f.d) inner += '<span class="float dmg">-'+f.d+'</span>'; if (f.h) inner += '<span class="float heal" style="animation-delay:.12s">+'+f.h+'</span>'; }
+  var cls = "slot " + (mine ? "ally" : "enemy") + (u ? " filled" : "") + (tgt ? " target" : "") + (u && u.planned ? " fx-spawn planned" : "") + (f && f.d ? " fx-hit" : "");
+  var label = (mine ? "Your lane " : G.names[s] + "’s lane ") + (lane+1) + (u ? ": " + u.name : "");
+  return tgt ? '<button type="button" class="'+cls+'" data-a="pvlane" data-side="'+(mine?"me":"them")+'" data-i="'+lane+'" aria-label="'+esc(label)+'">'+inner+'</button>' : '<div class="'+cls+'" aria-label="'+esc(label)+'">'+inner+'</div>';
+}
+function pvWallBar(G, s, me){
+  var p = G.P[s], pct = Math.max(0, 100 * p.wall / p.max), f = S.match && S.match.newRound ? G.wfx[s] : 0;
+  return '<div class="pvwall'+(s === me ? " mine" : "")+'"><span class="pvwname">'+ICON.wall+' '+(s === me ? "Your Walls" : esc(G.names[s]) + "’s Walls")+'</span><span class="pvwbar"><i style="width:'+pct.toFixed(0)+'%"></i></span><b>'+p.wall+' / '+p.max+'</b>'+(f ? '<span class="float '+(f < 0 ? "dmg" : "heal")+'">'+(f > 0 ? "+" : "")+f+'</span>' : '')+'</div>';
+}
+function arenaBox(){
+  var M = S.match, d = M.data;
+  var head = '<div class="lightbox pvbox" role="dialog" aria-modal="true" aria-label="Live duel"><div class="lb-back"></div><div class="savepanel pvpanel">';
+  if (!d || d.status === "waiting") return head + '<h3>⚔️ Live Duel</h3><p class="note" role="status">'+esc(M.msg || "Getting the armies ready… this takes a few seconds.")+'</p><div class="bar"><i></i></div><button type="button" class="btn small ghost" data-a="arleave">Close</button></div></div>';
+  if (d.status !== "accepted") return head + '<h3>⚔️ Live Duel</h3><p class="note">'+esc(M.msg)+'</p><button type="button" class="btn small" data-a="arleave">Close</button></div></div>';
+  var me = d.side, them = 1 - me, waiting = M.sent === d.moves.length || d.ready[me];
+  var P = waiting ? {G:pvRun(d, me), ok:[]} : pvPlanned(d, me, M.plan), G = P.G, mp = G.P[me];
+  if (!waiting && P.ok.length !== M.plan.length) M.plan = P.ok;
+  var showG = G; /* the field shows your planned units arriving */
+  var planIds = {}; if (!waiting) M.plan.forEach(function(pl){ if (CARDS[pl.id] && CARDS[pl.id].type === "unit") planIds[pl.lane] = 1; });
+  mp.units.forEach(function(u, i){ if (u && planIds[i]) u.planned = true; });
+  var pickC = M.pick >= 0 && !waiting && !G.over ? CARDS[mp.hand[M.pick]] : null;
+  var html = head + '<div class="arhead"><h3>⚔️ '+esc(G.names[0])+' vs '+esc(G.names[1])+'</h3>'+(G.over ? '' : '<span class="arround">Turn '+G.turn+' of '+PV_TURNS+'</span> <span id="artimer" class="artimer">'+Math.max(0, PV_TIME - Math.floor((Date.now()-M.roundStart)/1000))+'s</span>')+'</div>';
+  html += pvWallBar(showG, them, me);
+  html += '<p class="note arwho">'+esc(G.names[them])+(G.over ? '' : d.ready[them] ? ' <span class="arready">✓ ended their turn</span>' : ' <span class="arthink">is planning…</span>')+'</p>';
+  html += '<section class="battle pvfield"><div class="field"><div class="lanes">'+showG.P[them].units.map(function(u, i){ return pvSlot(showG, u, them, i, me, pickC); }).join("")+'</div><div class="divider"><span>No Man’s Land</span></div><div class="lanes">'+showG.P[me].units.map(function(u, i){ return pvSlot(showG, u, me, i, me, pickC); }).join("")+'</div></div></section>';
+  html += pvWallBar(showG, me, me);
+  var logHtml = G.log.length ? '<ul class="arlog pvlog" aria-live="polite"><li class="lhead">What happened last turn</li>'+G.log.map(function(e){ return '<li class="'+e.c+'">'+esc(e.t)+'</li>'; }).join("")+'</ul>' : '';
+  if (G.over){
+    var res = G.ff >= 0 ? (G.winner === me ? esc(G.names[them]) + " left the duel. You win!" : "You left the duel.") : G.winner < 0 ? "Both Walls still stand. It’s a draw!" : G.winner === me ? (G.timeUp ? "🏆 Time! Your Walls held stronger. You win!" : "🏆 Victory! " + esc(G.names[them]) + "’s Walls have fallen!") : (G.timeUp ? "🏳️ Time! " + esc(G.names[them]) + "’s Walls held stronger." : "🏳️ Your Walls have fallen. " + esc(G.names[them]) + " wins.");
+    return html + '<p class="duelres" role="status">'+res+'</p>'+(M.reward ? '<p class="legend-banner">'+esc(M.reward)+'</p>' : '')+'<button type="button" class="btn" data-a="arleave">Close</button>'+logHtml+'</div></div>';
+  }
+  if (waiting){
+    return html + '<p class="duelres" role="status">Turn ended. Waiting for '+esc(G.names[them])+'…</p>'+(M.msg ? '<p class="note">'+esc(M.msg)+'</p>' : '')+
+      '<button type="button" class="btn small ghost" id="arclaim" data-a="arclaim" hidden>'+esc(G.names[them])+' isn’t answering. Claim the win</button>'+logHtml+'</div></div>';
+  }
+  var pips = ""; for (var k = 0; k < mp.courage; k++) pips += '<span class="cpip">'+ICON.bolt+'</span>';
+  var hint = pickC ? (pickC.type === "unit" ? "Choose an empty lane for " + pickC.name + "." : pickC.target === "enemy" ? "Choose one of " + G.names[them] + "’s units." : "Choose one of your units.") : "Plan your turn: play units into lanes and use tactics. Then click End Turn.";
+  var hand = mp.hand.map(function(id, i){ var c = CARDS[id]; return cardHTML(id, {action:"pvcard", i:i, sel:M.pick === i, dim:c.cost > mp.courage, title:c.name + ", costs " + c.cost}); }).join("");
+  html += '<section class="battle pvctl"><div class="controls"><div class="courage" aria-label="Courage left: '+mp.courage+'">Courage <span class="cpips">'+(pips||'<span class="none">0</span>')+'</span></div>'+
+    '<p class="hint" aria-live="polite">'+esc(M.msg || hint)+'</p>'+(M.plan.length ? '<button type="button" class="btn small ghost" data-a="pvundo">Undo</button> ' : '')+'<button type="button" class="btn end" data-a="pvend">End Turn</button></div>'+
+    (M.plan.length ? '<p class="note pvplan">This turn: '+M.plan.map(function(pl){ return esc(CARDS[pl.id].name) + (pl.lane >= 0 ? ' (lane ' + (pl.lane+1) + ')' : ''); }).join(", ")+'</p>' : '')+
+    '<div class="hand">'+(hand || '<p class="note">No cards left in your hand.</p>')+'</div>'+
+    '<div class="foot"><span>Draw '+mp.draw.length+' · Discard '+mp.disc.length+'</span><button type="button" class="link" data-a="arquit">Give up</button></div></section>';
+  return html + logHtml + '</div></div>';
+}
 function classPoll(){
   var c = cloudState(); if (!CFG.leaderboardUrl || !c.code) return;
   sokGet("action=class&code=" + encodeURIComponent(cleanCode(c.code)), function(res){
@@ -3322,11 +3647,9 @@ function classPoll(){
     (res.duels||[]).forEach(function(d){
       if (D.done[d.id]) return;
       if (d.status === "accepted" && (d.mine || D.acc[d.id])){
-        var f = duelFight(d.fromDeck, d.toDeck, d.seed), iWon = (f.winner === 0) === d.mine;
-        D.done[d.id] = 1; delete D.acc[d.id]; if (iWon){ D.w++; progress.silver += 40; } else { D.l++; progress.silver += 10; }
-        S.duelShow = {d:d, f:f}; if (iWon) sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"result", winner:c.name});
-        changed = true; sfx(iWon ? "win" : "magic");
-      } else if (d.status === "waiting" && !d.mine && D.acc[d.id]) sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"accept", deck:duelDeck()});
+        if (d.sent && Date.now() - d.sent > 2 * 3600000){ D.done[d.id] = 1; delete D.acc[d.id]; changed = true; }
+        else if (!S.match){ S.duelWaiting = 0; arOpen(d.id, d.mine ? 0 : 1); }
+      } else if (d.status === "waiting" && !d.mine && D.acc[d.id]) sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"accept", deck:pvDeck()});
       else if (d.status === "waiting" && !d.mine && !(S.duelSeen||{})[d.id]){ S.duelSeen = S.duelSeen || {}; S.duelSeen[d.id] = 1; if (S.duelSeenInit) toast("⚔️ " + d.from + " challenged you to a duel! Open the Class tab.", "legend"); }
       else if (d.status !== "waiting" && d.status !== "accepted"){ D.done[d.id] = 1; changed = true; }
     });
@@ -3336,15 +3659,17 @@ function classPoll(){
   });
 }
 setInterval(function(){ if (document.visibilityState !== "hidden") classPoll(); }, 45000); setTimeout(classPoll, 6000);
+/* while you wait for someone to accept your challenge, check every few seconds */
+setInterval(function(){ if (S.duelWaiting && !S.match && Date.now() - S.duelWaiting < 3600000) classPoll(); }, 5000);
 function duelSend(pid){
   var c = cloudState(), p = ((S.onlineData&&S.onlineData.players)||[]).filter(function(x){ return x.pid === pid; })[0]; if (!p) return;
   var id = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  sokSend({action:"duel", code:c.code, name:c.name, id:id, toPid:pid, toName:p.user, deck:duelDeck()});
-  S.duelMsg = "Challenge sent to " + p.user + "! Waiting for them to accept."; sfx("magic"); render(); setTimeout(classPoll, 4000);
+  sokSend({action:"duel", code:c.code, name:c.name, id:id, toPid:pid, toName:p.user, deck:pvDeck()});
+  S.duelWaiting = Date.now(); S.duelMsg = "Challenge sent to " + p.user + "! The duel starts as soon as they accept."; sfx("magic"); render(); setTimeout(classPoll, 4000);
 }
 function duelAnswer(id, ans){
   var c = cloudState();
-  if (ans === "accept"){ progress.duel.acc[id] = 1; save(); S.duelMsg = "Duel accepted! The battle starts in a moment…"; sokSend({action:"duelanswer", code:c.code, id:id, answer:"accept", deck:duelDeck()}); }
+  if (ans === "accept"){ progress.duel.acc[id] = 1; save(); S.duelMsg = ""; sokSend({action:"duelanswer", code:c.code, id:id, answer:"accept", deck:pvDeck()}); setTimeout(function(){ arOpen(id, 1); }, 1500); return; }
   else { progress.duel.done[id] = 1; save(); S.duelMsg = "Duel declined."; sokSend({action:"duelanswer", code:c.code, id:id, answer:"decline"}); }
   render(); setTimeout(classPoll, 4000);
 }
@@ -3398,11 +3723,11 @@ function tClass(){
   var D = progress.duel || {w:0, l:0, done:{}, acc:{}}, ds = (I && I.duels) || [];
   var inc = ds.filter(function(d){ return !d.mine && d.status === "waiting" && !(D.done||{})[d.id]; }), out = ds.filter(function(d){ return d.mine && d.status === "waiting"; });
   var others = ((S.onlineData && S.onlineData.players) || []).filter(function(p){ return p.pid && p.pid !== S.tradeMe; });
-  html += '<div class="trsec"><h4>⚔️ Duels</h4><p class="note">Challenge a classmate who is playing right now. Your 5 strongest units fight their 5 strongest. Win: +40 Silver. Lose: +10 Silver for fighting. Your record: <b>'+(D.w||0)+' wins, '+(D.l||0)+' losses</b>.</p>'+
+  html += '<div class="trsec"><h4>⚔️ Duels</h4><p class="note">Challenge a classmate who is playing right now to a <b>live wall battle</b>. You each bring your own deck, Walls and 5 lanes, just like defending Kingston. Every turn you both play your cards at the same time, then the armies clash. Knock down their Walls to win! Win: +40 Silver. Lose: +10 Silver for fighting. Your record: <b>'+(D.w||0)+' wins, '+(D.l||0)+' losses</b>.</p>'+
     (S.duelMsg ? '<p class="legend-banner" role="status">'+esc(S.duelMsg)+'</p>' : '')+
     (inc.length ? inc.map(function(d){ return '<div class="trrow"><p><b>'+esc(d.from)+'</b> challenges you to a duel!</p>'+((D.acc||{})[d.id] ? '<p class="note">Starting the duel…</p>' : '<div class="row"><button type="button" class="btn small" data-a="duelacc" data-id="'+d.id+'">Accept</button> <button type="button" class="btn small ghost" data-a="dueldec" data-id="'+d.id+'">Decline</button></div>')+'</div>'; }).join("") : '')+
     (out.length ? '<p class="note">Waiting for: '+out.map(function(d){ return esc(d.to); }).join(", ")+'</p>' : '')+
-    '<p class="note">Your duel army: '+duelDeck().map(function(id){ return esc(cardName(id)); }).join(", ")+'</p>'+
+    '<p class="note">Your duel deck: your starting cards plus your Loadout ('+pvDeck().length+' cards). Change your Loadout in Heroes &amp; Perks.</p>'+
     (others.length ? '<div class="row">'+others.map(function(p){ return '<button type="button" class="btn small" data-a="duelsend" data-id="'+esc(p.pid)+'">'+avatarImg(p.av, 24)+' Challenge '+esc(p.user)+'</button>'; }).join(" ")+'</div>' : '<p class="note">'+(S.onlineData ? 'Nobody else is playing right now.' : 'Loading who’s playing…')+'</p>')+
     ' <button type="button" class="link" data-a="classrefresh">Refresh</button></div>';
   return html;
@@ -4440,7 +4765,7 @@ function render(){
     return;
   }
   if (S.screen === "title" && !S.loginChecked && !S.run){ S.loginChecked = true; if (!loginState().claimed && CFG.leaderboardUrl && cloudState().code) S.loginOpen = true; }
-  app.innerHTML = (S.dev.gate ? devGate() : "") + (S.artView ? artViewer() : "") + (S.saveOpen ? saveBox() : "") + (S.logoffOpen ? logoffBox() : "") + (S.duelShow ? duelViewer() : "") + (S.avatarOpen ? avatarBox() : "") + (S.loginOpen ? loginBox() : "") + (S.loreView ? loreScene() : "") + {title:vTitle, draft:vDraft, road:vRoad, intro:vIntro, battle:vBattle, reward:vReward, end:vEnd, tutend:vTutEnd}[S.screen]();
+  app.innerHTML = (S.dev.gate ? devGate() : "") + (S.artView ? artViewer() : "") + (S.saveOpen ? saveBox() : "") + (S.logoffOpen ? logoffBox() : "") + (S.duelShow ? duelViewer() : "") + (S.match ? arenaBox() : "") + (S.avatarOpen ? avatarBox() : "") + (S.loginOpen ? loginBox() : "") + (S.loreView ? loreScene() : "") + {title:vTitle, draft:vDraft, road:vRoad, intro:vIntro, battle:vBattle, reward:vReward, end:vEnd, tutend:vTutEnd}[S.screen]();
 }
 
 /* ---------- run flow ---------- */
@@ -4897,6 +5222,13 @@ app.addEventListener("click", function(ev){
   if (a === "pickhouse"){ if (!progress.house && houseOf(id)){ progress.house = id; save(); cloudSave(false); toast("Welcome to " + houseOf(id)[1] + "! " + houseOf(id)[2], "legend"); sfx("legend"); } render(); return; }
   if (a === "classrefresh"){ loadOnline(); classPoll(); return; }
   if (a === "duelsend"){ duelSend(id); return; }
+  if (a === "pvcard"){ pvPick(i); return; }
+  if (a === "pvlane"){ pvLane(t.getAttribute("data-side"), i); return; }
+  if (a === "pvundo"){ if (S.match){ S.match.plan.pop(); S.match.pick = -1; S.match.msg = ""; render(); } return; }
+  if (a === "pvend"){ arSend(false); return; }
+  if (a === "arquit"){ if (S.match && window.confirm("Give up this duel? Your opponent wins.")) arForfeit(true); return; }
+  if (a === "arclaim"){ arForfeit(false); return; }
+  if (a === "arleave"){ var MM = S.match; if (MM && MM.data && MM.data.status === "accepted" && !pvRun(MM.data, MM.side).over){ if (!window.confirm("Leave the duel? You’ll lose it.")) return; arForfeit(true); return; } arClose(); return; }
   if (a === "duelacc"){ duelAnswer(id, "accept"); return; }
   if (a === "dueldec"){ duelAnswer(id, "decline"); return; }
   if (a === "duelskip"){ if (S.duelShow) S.duelShow.skip = true; return; }
