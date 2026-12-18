@@ -3475,23 +3475,66 @@ function loreScene(){
     '<div class="mv-bar top"></div><div class="mv-bar bottom"></div>'+
     (V.part === "before" && V.i === 0 ? '<div class="mv-title" id="mvTitle"><small>📜 Before the Siege · Chapter '+(V.ch+1)+'</small><b>'+esc(ch.title)+'</b><span>'+esc(ch.era)+'</span></div>' : '')+
     '<div class="mv-box" id="mvBox"><div class="mv-port" id="mvPort"></div><div class="mv-words"><b class="mv-name" id="mvName"></b><p class="mv-text" id="mvText" aria-live="polite"></p></div><span class="mv-next" id="mvNext">▼</span></div>'+
-    '<button type="button" class="mv-skip" data-a="mvskip">Skip ⏭</button><span class="mv-count" id="mvCount"></span>'+(CFG.soundOff ? '' : '<button type="button" class="mv-voice" id="mvVoice" data-a="mvvoice" aria-pressed="'+(progress.settings.voice !== false)+'">'+(progress.settings.voice !== false ? '🔊 Narrator' : '🔇 Narrator')+'</button>')+'</div>';
+    '<button type="button" class="mv-skip" data-a="mvskip">Skip ⏭</button><span class="mv-count" id="mvCount"></span>'+(CFG.soundOff ? '' : '<button type="button" class="mv-voice" id="mvVoice" data-a="mvvoice" aria-pressed="'+(progress.settings.voice !== false)+'">'+(progress.settings.voice !== false ? '🔊 Voices' : '🔇 Voices')+'</button>')+'</div>';
 }
-var NARR = {voice:null};
+var NARR = {voices:[]};
+var V_MALE = /Male|Daniel|Arthur|Ryan|Thomas|Alfie|Elliot|Ethan|Noah|Oliver|George|Rishi|Brian|Guy|Christopher|Eric|Roger|Steffan|Andrew|Davis|Tony|Jason|Fred|Alex|Aaron|Gordon|Lee|Rocko|Grandpa|Reed|Eddy/i;
+var V_FEMALE = /Female|Serena|Kate|Stephanie|Martha|Libby|Sonia|Maisie|Bella|Hollie|Olivia|Mia|Abbie|Hazel|Susan|Fiona|Moira|Karen|Samantha|Victoria|Allison|Ava|Jenny|Aria|Emma|Michelle|Ana|Natasha|Tessa|Veena|Zira|Catherine|Shelley|Flo|Sandy|Grandma/i;
+var V_CHILD = /Maisie|Ana\b|Child|Kid/i;
+var V_GOOD = /Natural|Online|Neural|Premium|Enhanced|Siri/i;
 function narrOn(){ return !CFG.soundOff && progress.settings.voice !== false && typeof speechSynthesis !== "undefined"; }
-function narrPick(){
-  if (typeof speechSynthesis === "undefined") return null;
-  var vs = speechSynthesis.getVoices().filter(function(v){ return /^en[-_]GB/i.test(v.lang); });
-  if (!vs.length) return null;
-  var pref = ["Google UK English Male","Daniel","Arthur","Ryan","George","Thomas","Oliver","Google UK English Female","Serena","Libby","Sonia","Hazel","Kate"];
-  for (var i = 0; i < pref.length; i++){ for (var j = 0; j < vs.length; j++){ if (vs[j].name.indexOf(pref[i]) >= 0) return vs[j]; } }
-  return vs[0];
+function narrLoad(){ try { NARR.voices = speechSynthesis.getVoices().filter(function(v){ return /^en/i.test(v.lang); }); } catch(e){ NARR.voices = []; } NARR.memo = {}; }
+if (typeof speechSynthesis !== "undefined"){ narrLoad(); speechSynthesis.onvoiceschanged = narrLoad; }
+/* Who sounds like what. g: m man, f woman, b boy (child voice), p pitch, r rate. Small pitch changes keep it natural. */
+var CAST = {
+  narrator:{g:"m", p:0.95, r:0.92, slot:0},
+  vesper8:{g:"b", p:1.08, r:1.0}, vesper12:{g:"b", p:1.0, r:0.98, deep:1},
+  vesper17:{g:"m", p:1.06, r:0.98, slot:1}, vesper:{g:"m", p:0.94, r:0.95, slot:1}, vesper35:{g:"m", p:0.86, r:0.9, slot:1},
+  demetrius:{g:"b", p:1.24, r:1.04}, demetrius12:{g:"b", p:1.1, r:1.0},
+  finn:{g:"b", p:1.18, r:1.03}, child:{g:"b", p:1.25, r:1.05},
+  marychild:{g:"f", p:1.18, r:1.02, kid:1}, mary:{g:"f", p:1.0, r:0.95, slot:2}, cassidy:{g:"f", p:0.92, r:0.92, slot:1},
+  felix:{g:"m", p:0.84, r:0.88, slot:2}, smith:{g:"m", p:0.78, r:0.88, slot:2}, horalt:{g:"m", p:0.9, r:0.93, slot:3},
+  arundel:{g:"m", p:0.82, r:0.9, slot:3}, velerius:{g:"m", p:1.04, r:1.0, slot:3}
+};
+function castKey(L, ch){
+  var who = L[1] || "", art = L[0] || "";
+  if (!who || who === "Narrator") return "narrator";
+  if (who === "Vesper"){ if (art === "vesper10") return "vesper8"; if (art === "vesper12") return "vesper12"; return ch === 6 ? "vesper17" : "vesper"; }
+  if (who === "The Stranger") return "vesper35";
+  if (who === "Demetrius") return ch >= 5 ? "demetrius12" : "demetrius";
+  if (who === "Mary") return art === "lore_mary" ? "marychild" : "mary";
+  if (/child/i.test(who)) return "child";
+  if (who === "Finn") return "finn"; if (who === "Cassidy") return "cassidy"; if (who === "King Felix") return "felix";
+  if (who === "The Blacksmith") return "smith"; if (who === "Horalt") return "horalt"; if (who === "King Arundel") return "arundel";
+  if (who === "Young Velerius") return "velerius";
+  return "narrator";
 }
-if (typeof speechSynthesis !== "undefined"){ NARR.voice = narrPick(); speechSynthesis.onvoiceschanged = function(){ NARR.voice = narrPick(); }; }
+function voiceFor(key){
+  if (NARR.memo && NARR.memo[key] !== undefined) return NARR.memo[key];
+  var c = CAST[key] || CAST.narrator, vs = NARR.voices || [];
+  function score(v){
+    var s = 0, n = v.name;
+    if (/^en[-_]GB/i.test(v.lang)) s += 40; else if (/^en[-_](IE|AU|NZ)/i.test(v.lang)) s += 15;
+    if (V_GOOD.test(n)) s += 25;
+    var male = V_MALE.test(n) && !V_FEMALE.test(n), female = V_FEMALE.test(n), kid = V_CHILD.test(n);
+    if (c.g === "m"){ s += male ? 50 : female ? -100 : 0; }
+    else if (c.g === "f"){ s += female && !kid ? 50 : (female && c.kid) ? 60 : male ? -100 : 0; }
+    else { s += kid ? (c.deep ? 25 : 80) : female ? (c.deep ? 20 : 45) : male ? (c.deep ? 30 : -20) : 0; }
+    return s;
+  }
+  var ranked = vs.slice().sort(function(a, b){ return score(b) - score(a); });
+  var top = ranked.filter(function(v){ return score(v) >= score(ranked[0]) - 20; });
+  var pick = ranked[0] || null;
+  if (c.slot && top.length > 1) pick = top[c.slot % top.length];
+  NARR.memo[key] = pick; return pick;
+}
 function narrStop(){ try { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); } catch(e){} }
-function narrSay(text){
+function narrSay(text, key){
   narrStop(); if (!narrOn() || !text) return;
-  try { var u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; if (NARR.voice || (NARR.voice = narrPick())) u.voice = NARR.voice; u.rate = 0.92; u.pitch = 0.95; speechSynthesis.speak(u); } catch(e){}
+  key = key || "narrator"; var c = CAST[key] || CAST.narrator, v = voiceFor(key);
+  /* a child line read by an adult voice needs a little more lift */
+  var lift = 0; if (v && (c.g === "b") && !V_CHILD.test(v.name)) lift = V_FEMALE.test(v.name) ? 0.02 : 0.12;
+  try { var u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, "")); u.lang = v ? v.lang : "en-GB"; if (v) u.voice = v; u.rate = c.r; u.pitch = Math.min(1.4, c.p + lift); speechSynthesis.speak(u); } catch(e){}
 }
 var MV = {timer:null, typing:false, full:"", shot:null, front:"mvA"};
 function shotUrl(k){ return 'url("scenes/' + k + '.webp"), var(--titleimg)'; }
@@ -3525,7 +3568,7 @@ function movieShow(instant){
   document.getElementById("mvCount").textContent = (V.i + 1) + " / " + lines.length;
   box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
   MV.full = narr ? L[2] : "“" + L[2] + "”";
-  if (narr) narrSay(L[2]); else narrStop();
+  narrSay(L[2], castKey(L, V.ch));
   var txt = document.getElementById("mvText"); clearInterval(MV.timer);
   if (instant){ txt.textContent = MV.full; MV.typing = false; V.typed = true; return; }
   txt.textContent = ""; MV.typing = true; V.typed = false; var n = 0;
@@ -3681,7 +3724,7 @@ function tSettings(){
   return cloudSection() + (CFG.soundOff ? '<p class="note">Sound is turned off for this class.</p><div class="toggles" hidden>' : '<h3>Sound</h3><div class="toggles">')+
     '<button type="button" class="chip'+(progress.settings.sfx?" on":"")+'" data-a="sfx" aria-pressed="'+progress.settings.sfx+'">'+ICON.sound+' Sound effects: '+(progress.settings.sfx?"On":"Off")+'</button>'+
     '<button type="button" class="chip'+(progress.settings.music?" on":"")+'" data-a="music" aria-pressed="'+progress.settings.music+'">'+ICON.music+' Music: '+(progress.settings.music?"On":"Off")+'</button>'+
-    '<button type="button" class="chip'+(progress.settings.voice!==false?" on":"")+'" data-a="voice" aria-pressed="'+(progress.settings.voice!==false)+'">🗣️ Story narrator (British voice): '+(progress.settings.voice!==false?"On":"Off")+'</button></div>'+
+    '<button type="button" class="chip'+(progress.settings.voice!==false?" on":"")+'" data-a="voice" aria-pressed="'+(progress.settings.voice!==false)+'">🗣️ Story voices (narrator + characters): '+(progress.settings.voice!==false?"On":"Off")+'</button></div>'+
     (cloudState().code ? '<details class="advbackup"><summary>Backup progress code (you don’t need this: your player code saves everything)</summary>' : '<h3>Progress backup</h3>')+
     '<p class="note">Your progress code holds your Glory, perks, collection, achievements, secret heroes and records. Copy it somewhere safe. On a new device, paste it below.</p>'+
     '<label for="pcode" class="note">Your progress code</label><textarea id="pcode" class="pcode" readonly rows="3">'+progressCode()+'</textarea>'+(cloudState().code ? '</details>' : '')+
@@ -4745,8 +4788,8 @@ app.addEventListener("click", function(ev){
   if (a === "loreback"){ S.run = null; S.loreView = null; S.screen = "title"; S.tab = "lore"; render(); return; }
   if (a === "mvnext"){ movieNext(); return; }
   if (a === "mvskip"){ movieEnd(); return; }
-  if (a === "mvvoice"){ progress.settings.voice = progress.settings.voice === false; save(); var vb = document.getElementById("mvVoice"); if (vb){ vb.textContent = progress.settings.voice ? "🔊 Narrator" : "🔇 Narrator"; vb.setAttribute("aria-pressed", progress.settings.voice); }
-    if (progress.settings.voice && S.loreView){ var LL = loreLines(S.loreView)[S.loreView.i]; if (LL && (!LL[1] || LL[1] === "Narrator")) narrSay(LL[2]); } else narrStop(); return; }
+  if (a === "mvvoice"){ progress.settings.voice = progress.settings.voice === false; save(); var vb = document.getElementById("mvVoice"); if (vb){ vb.textContent = progress.settings.voice ? "🔊 Voices" : "🔇 Voices"; vb.setAttribute("aria-pressed", progress.settings.voice); }
+    if (progress.settings.voice && S.loreView){ var LL = loreLines(S.loreView)[S.loreView.i]; if (LL) narrSay(LL[2], castKey(LL, S.loreView.ch)); } else narrStop(); return; }
   if (a === "voice"){ progress.settings.voice = progress.settings.voice === false; save(); if (progress.settings.voice) narrSay("The story of Vesper begins long before the siege."); else narrStop(); render(); return; }
   if (a === "avopen"){ S.avatarOpen = true; render(); return; }
   if (a === "avclose"){ S.avatarOpen = false; render(); return; }
