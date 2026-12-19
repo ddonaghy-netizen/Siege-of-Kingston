@@ -1989,13 +1989,13 @@ CARDS.wi_runner   = {name:"Syndicate Runner Finn", type:"unit", cost:2, atk:3, h
   flavor:"The fastest feet in the Warrens, working for the wrong people."};
 CARDS.wi_ashes    = {name:"Ashes of the Warrens", type:"tactic", cost:2, dark:1, rarity:"legend", lore:1, title:"What If… · Chapter 3",
   text:"All allies get +3 attack this turn. Darkness +1.", flavor:"Something inside him went cold that day."};
-CARDS.wi_mask     = {name:"The Warren Ghost’s Mask", type:"tactic", equip:1, cost:1, target:"ally", dark:1, rarity:"legend", lore:1, title:"What If… · Chapter 4",
-  text:"Equip: the ally gets +3 attack and becomes Evasive. Darkness +1.", flavor:"Let them learn a new name: the Warren Ghost."};
+CARDS.wi_mask     = {name:"The Ghost’s Mask", type:"tactic", equip:1, cost:1, target:"ally", dark:1, rarity:"legend", lore:1, title:"What If… · Chapter 4",
+  text:"Equip: the ally gets +3 attack and becomes Evasive. Darkness +1.", flavor:"Let them learn a new name: the Ghost of the Warrens."};
 CARDS.wi_fear     = {name:"Kingston Fears the Ghost", type:"tactic", cost:1, target:"enemy", dark:1, rarity:"legend", lore:1, title:"What If… · Chapter 5",
   text:"Deal 6 damage to an enemy. Darkness +1.", flavor:"Parents whispered his name to make their children behave."};
-CARDS.wi_darkfinn = {name:"Dark Finn", type:"unit", cost:4, atk:9, hp:15, ranged:1, evasive:1, darkrise:2, blackframe:1, rarity:"legend", lore:1, title:"What If… · Chapter 6",
-  text:"When Dark Finn takes the field, Darkness +2.", flavor:"The boy nobody caught."};
-ENEMIES.l_darkfinn = {name:"Finn Rinbourne, the Warren Ghost", atk:8, hp:115, armor:2, boss:1, sure:1};
+CARDS.wi_darkfinn = {name:"Finn, Ghost of the Warrens", type:"unit", cost:4, atk:9, hp:15, ranged:1, evasive:1, darkrise:2, blackframe:1, rarity:"legend", lore:1, title:"What If… · Chapter 6",
+  text:"When Finn takes the field, Darkness +2.", flavor:"The boy nobody caught."};
+ENEMIES.l_darkfinn = {name:"Finn, Ghost of the Warrens", atk:8, hp:115, armor:2, boss:1, sure:1};
 LORE_CARDS.push("wi_nobody","wi_runner","wi_ashes","wi_mask","wi_fear","wi_darkfinn");
 LORE.push(
  {book:"whatif", title:"Nobody Came", era:"Finn, age 10", dark:0, darkWho:"Finn", card:"wi_nobody",
@@ -2039,10 +2039,10 @@ LORE.push(
   after:[["","Narrator","Kingston survived the siege. Not everyone did. When the smoke cleared, Mary was gone.","wi3b"],
     ["finn","Finn","She told me to hide. I didn’t listen. If someone had been there… if anyone had come…"],
     ["","Narrator","Something inside Finn went cold that day, the same way it once had for a boy named Vesper."]]},
- {book:"whatif", title:"The Warren Ghost", era:"Finn, age 18", dark:6, darkWho:"Finn", card:"wi_mask",
+ {book:"whatif", title:"Ghost of the Warrens", era:"Finn, age 18", dark:6, darkWho:"Finn", card:"wi_mask",
   before:[["","Narrator","Years passed. Kingston rebuilt, but the nobles who hid behind their walls during the siege grew richer, and the Warrens grew poorer.","@lore_crown"],
     ["finn","Finn","Every kid in the Warrens knows the story of the Ghost of High-Reach, the man who made the nobles afraid."],
-    ["finn","Finn","He’s gone. So I’ll be the Ghost now. Let them learn a new name to be afraid of: the Warren Ghost.","wi4a"]],
+    ["finn","Finn","He’s gone. So I’ll be the Ghost now. Let them learn a new name to be afraid of: the Ghost of the Warrens.","wi4a"]],
   deck:["finn","archer","archer","guard","dagger","dagger","nomercy","ledger","eq_willow"],
   waves:[
    {name:"Shadows of the Noble Quarter", hazard:"night", story:"The new Ghost slips past the golden gate. The nobles’ guards never see him coming.",
@@ -2051,14 +2051,14 @@ LORE.push(
     turns:[["l_merc","l_merc"],["l_sellsword"],["l_merc","l_estate"]]}],
   after:[["alex","Alex","Finn, people are scared of you. Lyla cries when you come home."],
     ["finn","Finn","Good. Let them be scared. Fear keeps the Warrens fed."],
-    ["","Narrator","The nobles began to whisper a new name in the dark: the Warren Ghost.","@lore_ghost"]]},
+    ["","Narrator","The nobles began to whisper a new name in the dark: the Ghost of the Warrens.","@lore_ghost"]]},
  {book:"whatif", title:"The New Ghost of High-Reach", era:"Finn, age 22", dark:8, darkWho:"Finn", card:"wi_fear",
   before:[["","Narrator","By twenty-two, Finn Rinbourne was everything the old stories said Vesper had been. Estates burned. Nobles vanished. The king’s soldiers hunted him and never caught him.","wi5a"],
     ["frederick","King Frederick","Who is this man? Where did he come from?"],
     ["velerius","Commander Velerius","A boy from the Warrens, Your Majesty. One nobody ever caught."]],
   deck:["finn","archer","ranger","guard","guard","dagger","nomercy","nomercy","ledger","passage","eq_willow"],
   waves:[
-   {name:"The King’s Hunters", hazard:"night", story:"Velerius sends his best soldiers into the Warrens to bring in the Warren Ghost.",
+   {name:"The King’s Hunters", hazard:"night", story:"Velerius sends his best soldiers into the Warrens to bring in the Ghost of the Warrens.",
     turns:[["l_royal"],["crossbow"],["l_royal"],["l_royal","crossbow"]]},
    {name:"The Last Noble", hazard:"fire", story:"One noble is left who hoarded food during the siege. Tonight the Ghost comes for his estate.",
     turns:[["l_estate"],["l_merc"],["l_estate","l_sellsword"],["l_merc"]]}],
@@ -2072,9 +2072,9 @@ LORE.push(
     ["vesper","Vesper","I know. And I am so sorry. But this ends tonight."]],
   deck:["vesper","cassidy","velerius","archer","archer","guard","dagger","nomercy","second"],
   waves:[
-   {name:"The Warren Ghost’s Gang", hazard:"night", story:"Finn’s followers guard every rooftop. Vesper has to get through them first.",
+   {name:"The Ghost’s Gang", hazard:"night", story:"Finn’s followers guard every rooftop. Vesper has to get through them first.",
     turns:[["l_thief","l_sellsword"],["l_sellsword","l_merc"],["l_thief","l_thief"],["l_merc","l_sellsword"]]},
-   {name:"1 on 1: Finn, the Warren Ghost", duel:"vesper", heroHp:6, hazard:"night",
+   {name:"1 on 1: Finn, Ghost of the Warrens", duel:"vesper", heroHp:6, hazard:"night",
     scene:[["vesper","Vesper","Before we fight, I’m going to teach you the lesson nobody was there to teach you.","wi6a"],
       ["oldfinn","Finn","You don’t get to teach me anything."],
       ["vesper","Vesper","In another life, I would have taught you this the morning after you stole that bread. Every loaf you took was a loaf another family didn’t eat."],
@@ -2086,7 +2086,7 @@ LORE.push(
       ["vesper","Vesper","I’m not the Ghost anymore. I’m just the one who came too late."]],
     story:"No armies. No help. Two Ghosts on the rooftops of the Warrens.",
     turns:[["l_darkfinn"]]}],
-  after:[["","Narrator","When it was over, the Warren Ghost lay still on the rooftop. Vesper knelt beside him in the rain.","wi6b"],
+  after:[["","Narrator","When it was over, the Ghost of the Warrens lay still on the rooftop. Vesper knelt beside him in the rain.","wi6b"],
     ["oldfinn","Finn","If you had been there… that night… in the alley…"],
     ["vesper","Vesper","I would have caught you. I would have caught you, Finn."],
     ["","Narrator","This is a story that never happened. Because in the real one, someone was there.","c11c"]]}
@@ -4290,7 +4290,7 @@ var CODEX = [
  [18,"Finn Arthur Nyx","The name Finn chose for himself when Vesper became his father. With Belden beside them, they sailed for Kael-Suun."],
  [19,"A story that never happened","In this telling, Thorin Blackwood never returned to Kingston, and nobody caught a hungry ten-year-old stealing bread."],
  [21,"The siege without a Ghost","With no Ghost of High-Reach to stop them, the Silent Hand reached the Warrens. Kingston survived. Mary did not."],
- [22,"The Warren Ghost","The name the nobles whispered for Finn Rinbourne, the boy from the Warrens who nobody ever caught."],
+ [22,"Ghost of the Warrens","The name the nobles whispered for Finn Rinbourne, the boy from the Warrens who nobody ever caught."],
  [24,"Two Ghosts","Vesper came home too late to save the boy, but not too late to stop him. In the real story, someone was there in the alley."]
 ];
 function LP(){ if (!progress.lore) progress.lore = {done:{}, v:2}; if (!progress.lore.done) progress.lore.done = {};
@@ -4447,7 +4447,7 @@ function tLore(){
   var count = function(b){ var n = 0, d = 0; LORE.forEach(function(_, i){ if (loreBook(i) === b){ n++; if (P.done[i]) d++; } }); return d + "/" + n; };
   var html = '<div class="lbtabs lorebooks">'+books.map(function(b){ return '<button type="button" class="chip'+(book===b[0]?" on":"")+'" data-a="lorebook" data-id="'+b[0]+'">'+b[1]+' <small>('+count(b[0])+')</small></button>'; }).join("")+'</div>';
   if (book === "whatif"){
-    html += '<div class="lorehead whatifhead"><h3>🌑 What If… Vesper Never Met Finn</h3><p class="note">A story that never happened. The night Finn steals the bread, nobody is waiting in the alley to catch him. Without Vesper, Finn walks the same dark road Vesper once walked, and Kingston gets a new Ghost. Finish the last chapter to earn <b>Dark Finn</b>, a black-framed card that brings the Darkness with him.</p>'+
+    html += '<div class="lorehead whatifhead"><h3>🌑 What If… Vesper Never Met Finn</h3><p class="note">A story that never happened. The night Finn steals the bread, nobody is waiting in the alley to catch him. Without Vesper, Finn walks the same dark road Vesper once walked, and Kingston gets a new Ghost. Finish the last chapter to earn <b>Finn, Ghost of the Warrens</b>, a black-framed card that brings the Darkness with him.</p>'+
       '<ul class="lorerules"><li>🌑 <b>Finn’s Darkness</b> rises with every chapter. In Lore, reaching 10 doesn’t end the battle.</li><li>⚔️ The final chapter is a 1-on-1 fight between two Ghosts.</li><li>🛡️ No walls in Lore. Win by defeating every enemy.</li></ul><p>Chapters complete: <b>'+count("whatif")+'</b></p></div><ol class="loreline">';
   } else if (book === "finn"){
     html += '<div class="lorehead"><h3>🏹 Finn’s Story: The Siege of Kingston</h3><p class="note">Book 1, told from Finn’s side. Follow a ten-year-old from the Warrens as he becomes the Ghost’s apprentice: the syndicate, the king, the Gloomhollow Stalker, and the night the Silent Hand came for Kingston. Every chapter plays like a movie, then a battle, and gives you a <b>card you can only earn here</b>.</p>'+
