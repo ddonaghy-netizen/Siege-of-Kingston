@@ -1120,6 +1120,23 @@ button.arunit{cursor:pointer}
 .arlog .lhead{font-weight:bold;opacity:.8;margin-bottom:4px}
 .arlog .lplay{opacity:.85}
 .pvlog{max-height:180px;overflow:auto;font-size:14px}
+
+.tab.locked{opacity:.5;filter:grayscale(.6);cursor:help}
+.featnext{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;margin:0 0 14px;border-radius:12px;background:rgba(232,196,106,.1);border:1px dashed rgba(232,196,106,.5)}
+.featbar{display:inline-block;width:120px;height:8px;border-radius:6px;background:#2c2236;overflow:hidden;vertical-align:middle}
+.featbar i{display:block;height:100%;background:#e8c46a}
+.featpanel{max-width:560px}
+.featrow{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.featrow h3{margin:0 0 4px}
+.featrow p{margin:0;line-height:1.45}
+.featicon{font-size:38px;line-height:1}
+.tipbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin:8px 0;border-radius:12px;background:#2a3a2a;border:2px solid #7fe08a;color:#f3ecf7}
+.tipbox p{flex:1;min-width:220px;margin:0;font-size:16px;line-height:1.4}
+.tipicon{font-size:26px}
+.mv-img.artshot{background-size:0 0;background-repeat:no-repeat;overflow:hidden}
+.mv-img.artshot::before{content:"";position:absolute;inset:-40px;background-image:inherit;background-size:cover;background-position:center;filter:blur(22px) brightness(.4) saturate(1.2)}
+.mv-img.artshot::after{content:"";position:absolute;inset:6% 0 18%;background-image:inherit;background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7))}
+.lorebooks{margin-bottom:12px}
 .art-alex{background-image:url(data:image/webp;base64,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)}
 .art-archer{background-image:url(data:image/webp;base64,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)}
 .art-arundel{background-image:url(data:image/webp;base64,UklGRnQXAABXRUJQVlA4IGgXAACQjgCdASqqAFgBPrlUo04nJKMpJrKbwSAXCWNsPnCdGGHIDaFkBknDUclsBmYi30Aactd480dh7qJWrVTjHuX+N+0NKnF1AP/C7yESf99HmIcnTag0Dc3i5c4AipoqKwoPyDsIP2QD6gEPWMKtEvQzlWEP3HDXbCzTSqpAh2mrAj3C9U++wNBfF73GfsiextBZljs8U5unvFmAi38KVE3yP+bQrhoUFwOrrPPw9IiV1VohQMnbcDacLGfoVGpCA12OKOm6+8quTnzuMVosljl42FnN4JzDGRQuL+WDJXJD53nw3seJ3dowo8yAf7lA828PJSsHQCFUQwVn/cw2BH1FzIUtCAby0GW4d76KTAUd8AyqkCQoztUoNg+UVkUH8gYTZV/88lxSbXN3bBnLZEV16vdwI/CX7otsbv6z+22ZBcl80FOC3CnCLCfkpJg/vURfZXc6MbFWxKMyzdA9jtlNcWa42in9T4Q+RqbQZ7KxDGlxA0nros+pGvTuQeGzHdGRvDayRW+Ql4C1xr5haPfL6OOfrIqehxTlUSQntJAShqdHPkQWbnsI4nhGEqXOxgdHJVzEoYI143BRKpdyw1XYfTAhH9mi0taISLPu14xqe+6VLUykGuFlmi+bayJr4kd5h+Zv0DrDxwaTfkG8v8MrpeVWeN84c6joanWUd9OHIxCym4kMBDQA3JnyF2gEv8W5gciwOlqI6Hzj5tlM66mii1g0ZR74DSVmIbscARtabhSyVZ1GJmJ/8Vm7I2wD8lqmkIFrsiRiK5M4Btkl1J2aSM9V8IaU7d2TN/VQRKpU9cNkKW5Ox83sEZGypE9rEWSdjJe0Ee7kDsJEg+drltjidS0VRkMDwio0UlFhQiSjcY8hanN1OCawW06/0hafuCjhgnLstwnG2T//hx9JXV4mnf80PUwU8G1WEVV90KMV2PD43zS6cfUavUAv5qDYJ3A7tTe5EDBuyKKB3MeeS1KTelqVGrnZyKS26vA43D3079ggXO0XYIv8AS0GLGgpYS/fZkY1MXypqaTQfb5DvV4c4pp+3CP+FeCXpE9jEmpzQBCaLaJEhGWDGElbQQqpD/8qIkCqnX69f3+xhcmQEJmi1tdrFj990dJUHKZlhQXUW1QsNVSTqJzZWTxEftGyvSeG+XVQOHRN7W7gHGRyD7hqIo6TCSVMbWpSEpuTZeOhOZvjB7sKzOqg7Z1zBKDOXgCo9f9qNX69WAdAPA/7j5psi50Erf6czuqtatbmqlHkro9z3YyWQPSrG283QtAvpoKYvteei40CxfH3N8+juofYNE90SjzhqJItl1Uo5sFts0v3x78V8eOyYjrDn/AnRxheDnUGjl8BMko9FNSQ3T7UF8egM99qhljvtNV6Ea2gWUPK6I5Q4YzFo1Z10OJLAecbEFuA+zVBW0eyLXpSe0/9LVBVXWc7dZTd5UAEarjyPUnAvk6lt8BVjnoVToEHnZyq0uYL8t5MNyOn7keLGAZjEZ10iztBMfskRkRSiYEAgEvmyc8YZR+rtcSwMaAA/uG6YFyt+4+u6OSZ2SnwdcFBkd1ogiYfNKacp9L3dllWHKfRnBlLv0vk3OTavRyVTa3KH+RTBktIN/eXocaog7gwOyccPwb42nwkiLxlk2GaTwFhfRtm5MX3RWw8N/Du9WZXzWMLlbXDElAfJc07LX7lp8Qm43IRSVURLOhpk+Pq5EoTxeZ+80X3YOgZ7QqZzpvFU3HYrDFMXf0FH6nK8fQ1ksJxR7Tb8+zOtxOs5M+ubUKZywlCbrgcXDetqKBN0pipKM3yTNx4ub/my4lpdviQ4ONdgVXmEbPPjCuBQukqUYl+pH0V3+qfyMf0KUyudACDAKSt4/W49zP4sNgQSRotXTOEo1njorkksXIr+GsCf5ajlaYzZsyXeXMQr0Yp/uxVuyOmcMpSpH34dUpNUZLMhDAczrMYdgC22MrRL8TPx+VwHcpGosNZpzgK7XIiGAzfz5BNNPdSIPVvs4qPbLkSTyfBWxThIMCUFjek2mzYcsOt0BJ+w8YIuUzjtjhZwauGi52oElSScBkwR4qvQQiCYvAYdJ5fbZ0gmEZm0+LdQJLds1BDqgauJeC8uY9/SbUtYlUTmernGbqzniZSxMbGZhzIe/n0JzEGEcREf6zxftVLwKtTK5O18gLQLgFT/C2aOWiltqSYPBBjIRaZuMJJQkTlAWxKK/yQsI48y7jdNIHzGaf8Oc/uXtfOpJf9g0jWmIMchfDTKnMKTHw1b1x0lhJs/j0d49Ecs+07Q75/B/IxYrw2pk2D6HD4oKXbZdqTX9DYTQnN/er4DeVqFGwrKPf80U+aaJux94SgNHhETQr4rSJByCeW1D7ZLg1Zo/eOpVHuXRXPTC9FuC52cQWH7QzVjR/JgfE+AyIoyyuGs94PYe9xSAFooP9svUrnR4UGbZmfJlXL5vjOZhEvxbwPr+nm77rtLIuhUBfH1RyPw88nk2twTk/Pi/x2FYqUS0cACAch8alCSUSpjbEZ75lVE3gACcMAiVdR7rTQdbyFn/T1qWrkDF44d3qrLDTmNNYb8CYeKjlstGkrHxH1FhCMGi0/+f9Fb4/MjSpZ0NVup/EDPhKVA+v7DCNbc8ewG80R7RS9NipZb3Fr6xKFCmGFieDqzhzZedbDRHm6XSNQASei9KS1VX++Rxnb0qn4Cv0Qj5wArDVrQhkz8O/7w5Vvek/0pvnh538Yz7BA6z7d6ljt7sz3URd9DSCYvx/bVaPDppmpwN4m9pPOoQJi2MgkfvWdGTsHuQff0dLmpc3IutLge9q/M5HNXd9q592xDX+FL6nqfg3HS8NTPmtBDsbNnrZlbUTgnbwUdOkf/Ft08Dt+Ka8HI/xt9IooCyhnBVZE0wZCEjyHujzabZlcX3ZtmMHwr5RymJkLBvGSFNXH6AUSykbVMNZYpafvHcE3ASjPSBm43QVbBit80xDFzitetf2Qi6qvU/bqKZXubxAuKhakznZY9MxVK2HHq+q5BFqXj0jky+UDXr/a7+EHAEJ4VMvEqfvpNP/BJlu22i7SZFS7C00buu/y6wm6g297Sq/WMnSDCtwdcP/FZs2IOjWiMNst618OMl+vt5cbZg29i+PUpc122usxdjRqzdny32jrAeDgJvPaMAHtG/1cF5W5eGlEM0tYUTfO/YzWvUtbLDE3iFZU1i4kPK1BtCR2dKWmc56LhTzmUj7YNotwCrVYlLklZFuJatuEJpIU7mq4Muns+35ufTIZP6GNxBSIjPBo/ijp6OkVK31Htnc6Mjagd5c1RFdP6ZJ3oYrPWkRwEWy3/rPihLGJJ3Q6E2+SHJl8RkQ7Yws3FzG2Tu1PAkULIsyh4ksH2IpCQlqFonssmoxKr/ogEM/rXxnIxldAIFWTT0jiD7vt6qv/+2v+mT7pjVYxis+1ch+jen9n9FztWUDEMtrIZTVdNuOTBWtKmqk1VxXsCPLZYKAUm9mqlnEmnKGH6z9p/CRK+iDTzksqlJw2UBOYt7HfEVHsT1tUYPT/MoZPnJsTFHnNhyA+2ztvg4z2lAJAbLJ1WyQCHvMuUL+OBloFN76Nz5F/KTUkOCLuhNmEjF947vmJ4ihDT7ZcJUOnlgJC52e82SbzHuOrUPVUPEn+VPJYGXLqZ8YwjVJzSUdQqP9udnHo5RU2VKMIFayWGMjgJMfe6Xma+TFqCAqcfeFl7q3wwKmDKMqhegA3OabTXpnogOSpVoq/B2mN7MPxSPJ+TFC/se37P4lsbDoCB417RfrOOh+Ram/qj5WFUy81ZmiDrxdRhbYhWumgveEYUE7PUInsVJ4S0obzh8NaAlnO4KXzKvMwMmwkpJP+L+ulnuuPotZg/f9RjvzJAotLUh7FYRBJ9hLlp88BjyOpwqPhGmpJbXKEZWXdnWzBfu8fLvn98KijG1rTqMipBJzuLMlwIoZvnX1sWGNwhD22FuuzeH8QtVEMAvuMR5F7WGghHkCKGUhL1+rFgRhFF8e//wr+O96B8opQ8IufTQNd7CqYq/uIjpy7G1dEkYjjtsW/fYZpEuHCbj786eSM+0Ulyk+kjPTpgz4harx7PT2IttaqU0NzNg4dDBG06kKhNHhULnYfR5M9Eapr6r9a76k0/ZWjIDbVFdfXUfABTJaZgzOwTJ2HH4vxFo4JaFVS+nOfc8Vmlq/rGXqPe58Ut0oj4S7z8QyV8cQr7Vv91gaUHRr2KBtwYiZVXDsCQ0K83MPX3wOP3XpaUfkCLcO+H2rQ1I89I0hdXXk8WH3b9WrsGjhxdxIt6jaTe5Gy19dbPNfW+EZwLhYr9MkcO5PIOOnfeodnB1pGeLIpIl9tUjRoeIY0hPVdaca8JEQoDb1aM+Q8D9EnUJrhlaG3WQsYQAbYeECUo73IQslt2wqyZj2HvnyZhJjldFWwqfLUIIUMIVwwo40UpgWplcw3GaNH6LqbB7LQQm65COs900Q+ZUef4iEpcE7fTYKbjKWyohhJs+h5yKjguY3BATOGJBkC9X9rFvESLhg17OqX2mWfexVi27lD3aDUOiKFwxn36rSpkOC8+6A3PCdxiQN+CK4a1t2SiviA0IxG5pOs34CCSfWZGkDswy9k4HoSQpMM3YuwSFWV+0LhW+xIeQRZEd5EZyMfZ+G99K8T4KH9Yxg2F2nEcMvhB3DZ3vi/e7d4sGBuit0Mf0Rcws8XEgdT65VJZoXH1YstyjTgIXdtWp0qw6JSIwqwfL1rhMEXe3BVdbhbiqhUh2IfMFXodYODomyM+M6uClCBtJIYsOSuL2VlCx4aNPU0WTlI+4xoQvI8l+qwcHxRF9uLxWpBAMKLaTdjuMTVYZiVLYHz5bbKHEFWCcNtRuVozNI5dh2ZbRQ6WG3zPPoe3evQqwl4cIRaHBkFUT6U/PreiJ8IUX5DND6aJzvTJx5Sy++brsok85691k9eGnvrqHf6h0tPiaBCPjFMsZADjYBn8jmQf9n9rFQ0MAPZk/j9rDrYC7WyoIHzytPtHMtCXf2MaJx3YZLtvnqbkNCz/omGJO6LlujYxi6IuhvrdfVABIeDrSW/oY8+imIAEZi3qwyWE1+Yta4aJx30FiXn7eUjah0ogJgAkl16luwUMwG6IQNf2917olm3/lN3u5/O5GljOzjjMZpNGGFM14OwGaR0Fc5TIzM75Ya+e20MYgaa8sKF62ZezCr+fJgNgbO5vwa4Bq/RfKCoGtpmUIv34VM8UG4B+DZv/n+9qwHknsm2cRjP+HFCKmBye3GjSwDMpDcJJDpluIZ3S/27nO4sxZVvf5x3UqNbk/CoZkINyaN88lCY1MUF7+14lVDMGwcgX8gQ4s3B9j3Mg9RqRXn58Ax17Q0khfwijbmJ31TJ3ptFUkr1chp8F6xW17RTCKl/UqTiOpzeKW3woSODfyw7WwSZrv5sGieDtPkfCwHleN5tnSgmL2JmFVaDEmKLhfdUmkGbHaa5dfcAJGqC2eydFAHwEMEnAN3qb+67w3BtJ/JYGMWmDJzONWPUjLkIyeyzOhJKy7b0bE8IF09BomDHjpMXpKWHPxoHgYLa7SIOKUzSNOzhTt/3zFPbG8ITSEUcJ1rs2PGCbt8LK4HwsoIfK5yMf22qc9Gj23pkiVjZX0GAhxr41kLaVuKPxrOTey8CbBYWYjzTsHR58CJWL8z2uUdv4Dp5VyPeNla+0qnypbqz6Jt48b+xgcXpGZuE8ubHHV0bDcs1SXcFCM7qhkDlVJQv/RVT9ISccHt8+0xIi6ZxoEQDKQLBjgGc+mreAYgAK9/XCJQbIQPclq8yWdlLV0TX7nIKTX1QsP6711b5qqDs6ORZAotjeJBkYTF66C68wEqjya/ZJgSa3/AKBWMCS68xVnNWutJFS61TPvb2vOBSi0jO4DJCek1/exDWgVl1byrNdt8ax5Mzw/ysShxi+aTeQwSgGCRMwMpYz9z2oQRPMaSkZQYLb2q78eX4If4mw6PJGUW3M35+MFjvgNF4yTaG0idxAvMryJzMgFU++RNNEyafm1HZ80h2KAUnRR956+htR1fZdRfogQ5tVkceNWzia5m5YbSX0X8VwRm6Gvi0zv8O8yiVssqnxpo5QWo1UPUcWP7nITrmEbzOoqeLzZP5ZzdOyIpuAQXcdzegkEW8hSvfgulUKRlilosEcFEdmPp/S9+ozV/XHP2jXJ+30GsRUbrDggenXQPcwWtLIdTGJaSCvq85b5jnYLocQPLoD4ycWsUpvWHZM8rtxG1Q231mGizYwcjafomKWx1LcztjGCOAoZNBbxdNlenk2LinB3BBHkZpyV1BGHnwLA9jTESEivZ2IyZUSeimvCiIFf0TNTEbxyCQqGSSOmb6q8dCStiZCzTeSj17zN84PPvx6sYPFWigMgm4crN/HzymQv6TA/di/EHmisGd6tZv3KseucIrgVnjAdwRJNXg9f7ZU/r7P+3bYglt2G21zxL2NDQoAV/atRIuFTiMZ7DpqjqVd3NSA/tSl0zd5xDawg7SFd5HJ/SzZMKFoVtTv65FjfFWSzKHWZuQXlHNsSgNhDqFmgfvW4MA3mOSYNoa5OhbgZO1kX0WadX7gKta/C4miNGTVDin5CUTHwQeBV/vjb6gjfUXFw9BqkwuV3lDbxwDjYtDD4fVWN5zfp1mN6KbgS9leesIFrlvk3zuJRvU+hQllMcY04nKbpzedrJ3jhXb96T49Y/Zk3dlyAaC1YsqrxdKI91WBtoWnKwfJz8KyvnxnDrP5cTXe43C4M9I+QNb8UsGLd1xhDc2vdWQN+dd7obofF2CLNJaI7ZI2FbwqR8T1T0XG9hPH5Qxmy8ezhv7DSul8G13DxMu7wOyNZ9ibLI7A3wcB1Phzs6vxwajPpEYmNgocy7KJ3Fcll9uIx7lpNkgx2PnlOwKQGSGMMBuZnwx/CPNfTZTHFl2pLAbIf+xSNBr3Gxa0OBJqU84RU55MrI0sswDvUIZK2UmiIkY2r1z4cZDPdWRgoOY88PB4ZshACleCQKA4OOYVHDJn9eKdjympPBpbCRhAwiCJafsAQjz/D3GZtWzr495aJaL3hqeeiSD+HfhVBxKmHA4XW8b+KRkTXSkOCqlnR31B4DFinJHXh6WCmg+0UsvESLPIajveOdXO2k6sAhf+Irn1deXJrljHNbaI/mqdQ96Aa27T2DwNjjFJ/YainE1XNKSv2KAI8+gZK/9tIJ3EY8n7H9zMjrIpwcmEHx4ZS8KcS/v2ey2Lhs/ayOAp4w3Ofjyt7gnqSaVRoljYPQBLRtCbKx+TLbdjSz8Cr0Pi7/2x6rDdRICacXq8+CsPJgz/cYO9gTchwcQ4wvrYcjPcrsBuUZ4G3GvP46y8qc1RgtLdLbPhV26SfVttaFKLH7qtzI1FxonTdYzYfkw0bM5k+tO8tVxeUelMBFeioa5DLNCRAKjwrPjS2g/dS3RFjSPDBRj99/eA0bZ/SF/mfky/JJ1QCoTacY9Bl16viPnc4dygEFjZ2P3cmttUJ/W7CDv2ZFSp38Nc8i9yMqGCfhAAAIXcRh8EAUw4LqxI0q0+z9WG4uVIMccnD5FFbz1EKMAT1VAXPtNLjCEyDpE/IY0bvPhg1e1oVvAtRrfKRhWily4VHWhwC2N4XhIBIpxbuOJYDWbiWFsJkKLxcOhQv5FcbxFJgnERdv+7Lmz0f5gENkINyjeBf/CIyfLjycNpH/v+6+1m84IYlOt7zoQ2xz5MUKHuCYXia+JQf8BoPeihkzN1mZvELA+KSb46SmKp4tFYeqRhMTXDxxhds7WBhkEWlSccnDwosATOsFG3S7bwxzCivgiArFN9JGWGFHUWHMnpKO2W7ps23BPi8flDMQBSxUzVQk+7wFcPHyOFMRC9dwuXpjxypj80M6bjKBz46P4sNBf5YylddX1Bn6yMz6axl/q53JR4P0ATIAvLTSFR02hxunScmkL6FyrtQe8cAqFAy5fpWvAPL+X9wKaEmGqoIu0tdA2L3cUBC1UVpXWKm1kEvIEY4eSgAAA)}
@@ -1730,6 +1747,188 @@ var LORE = [
     ["","","Continue the story in the Siege of Kingston!"]]}
 ];
 
+
+/* ---------- Finn's Story: Book 1, the Siege of Kingston, from Finn's side ----------
+ * Chapters 12+ of LORE belong to Finn's book (book:"finn"). Scene lines may carry a 4th entry:
+ * a painted scene code (c11c, c3c…) or "@<card id>" to use that card's art as the backdrop.
+ */
+CARDS.fs_hilt     = {name:"Finn’s Leather Hilt", type:"tactic", equip:1, cost:1, target:"ally", rarity:"rare", lore:1, title:"Finn’s Story · Chapter 1",
+  text:"Equip: the ally gets +2 attack and +2 health.", flavor:"Vesper wrapped the old Willow’s grip in leather so it would fit a ten-year-old’s hand."};
+CARDS.fs_table    = {name:"Mary’s Kitchen Table", type:"tactic", cost:1, rarity:"rare", lore:1, title:"Finn’s Story · Chapter 2",
+  text:"Every ally heals 3. Repair the Walls by 4.", flavor:"“Both of you, sit at that table. Now.”"};
+CARDS.fs_recurve  = {name:"The Tulipwood Recurve", type:"tactic", equip:1, cost:1, target:"ally", rarity:"rare", lore:1, title:"Finn’s Story · Chapter 3",
+  text:"Equip: the ally gets +1 attack, +3 health, and becomes Ranged.", flavor:"A bow sized for a boy, with room to grow."};
+CARDS.fs_promise  = {name:"The King’s Welcome", type:"tactic", cost:2, rarity:"legend", lore:1, title:"Finn’s Story · Chapter 4",
+  text:"All allies get +2 attack this turn. Draw 1 card.", flavor:"“Welcome back to Kingston, Vesper Nyx. We are grateful for your return.”"};
+CARDS.fs_ravens   = {name:"Ravens Keep Guardian", type:"unit", cost:2, atk:3, hp:7, ranged:1, rarity:"rare", lore:1, title:"Finn’s Story · Chapter 5",
+  flavor:"The villagers swore to guard the Forgotten Woods when war came. They kept their word."};
+CARDS.fs_trained  = {name:"Finn, Trained by Three", type:"unit", cost:3, atk:5, hp:9, ranged:1, evasive:1, rarity:"legend", lore:1, title:"Finn’s Story · Chapter 6",
+  flavor:"The sword from Velerius. Stealth from Cassidy. The bow and the dagger from Vesper."};
+CARDS.fs_courage  = {name:"Small, Scared, Not Backing Down", type:"tactic", cost:0, target:"ally", rarity:"legend", lore:1, title:"Finn’s Story · Chapter 7",
+  text:"The ally gets +3 attack this turn and heals 3.", flavor:"“Not while you’re beside me.”"};
+CARDS.fs_nyx      = {name:"Finn Arthur Nyx", type:"unit", cost:3, atk:7, hp:12, ranged:1, legacy:1, rarity:"legend", lore:1, title:"Finn’s Story · Chapter 8",
+  flavor:"He chose the name himself."};
+LORE_CARDS.push("fs_hilt","fs_table","fs_recurve","fs_promise","fs_ravens","fs_trained","fs_courage","fs_nyx");
+LORE.push(
+ {book:"finn", title:"The Ghost’s Apprentice", era:"Finn, age 10", dark:0, card:"fs_hilt",
+  before:[["","Narrator","The morning after the Stranger caught him stealing, Finn learned the man’s real name: Vesper Nyx, the Ghost of High-Reach.","c11c"],
+    ["mary","Mary","When you are with Vesper, you will listen to everything he says. No kid of mine is going to end up in a dungeon."],
+    ["finn","Finn","Why do I have to go with him? He’s a monster. I can handle myself!"],
+    ["mary","Mary","I don’t think you’re a bad boy, Finn. I think you made a mistake. And that’s exactly how I feel about Vesper."],
+    ["vesper","Vesper","Come on, apprentice. First stop is the bread vendor. You owe that man an apology."]],
+  deck:["finn","vesper","militia","militia","guard","guard","dagger","dagger","stitches","passage"],
+  waves:[
+   {name:"The Beggar’s Grudge", story:"A beggar from the Warrens says Finn gives them all a bad name. He and his friends block the road to the market.",
+    turns:[["cutthroat"],["cutthroat","cutthroat"],["thug"],["beggarboss"]]},
+   {name:"The Syndicate’s Rounds", story:"The merchants say a syndicate is squeezing them for coin. Its thugs are making their rounds right now.",
+    turns:[["thug"],["thug","crooked"],["orc"],["thug","thug"]]}],
+  after:[["","Narrator","Finn stood in front of the bread vendor and told him the truth. The old man was angry, but he didn’t call the guards.","@stew"],
+    ["finn","Finn","I’m sorry I stole from you. My brother and sister were hungry."],
+    ["vesper","Vesper","Every loaf you took was a loaf his family didn’t eat. Now you know. That’s what makes the difference."],
+    ["","Narrator","Then Vesper knelt down and wrapped the grip of the old Willow dagger in leather, so it would fit Finn’s hand.","@eq_willow"],
+    ["finn","Finn","I didn’t need your help. I would have figured it out… but thank you anyway."]]},
+ {book:"finn", title:"The Cost of Defiance", era:"Finn, age 10", dark:0, card:"fs_table",
+  before:[["","Narrator","All day, the merchants told the same story. Two enforcers named Terry and Ursula were taking their coin for the syndicate.","@b_terry"],
+    ["vesper","Vesper","We wait up on this roof. When their backs are turned, then we move. Not before."],
+    ["finn","Finn","No. I’m going down to the ground. You can waste your time up there."],
+    ["","Narrator","Finn thought Vesper was too slow and too careful. He was about to learn a hard lesson about listening to his mentor.","c11a"]],
+  deck:["finn","vesper","guard","archer","militia","militia","dagger","dagger","stitches","shield"],
+  waves:[
+   {name:"Waiting in the Mercantile District", story:"Syndicate thugs make their evening rounds. Hold the street until the enforcers show up.",
+    turns:[["thug"],["thug","crooked"],["thug"],["crooked","thug"]]},
+   {name:"Terry and Ursula",
+    scene:[["","Narrator","A huge man with a scar across his eye stepped out of the alley, counting his coins. Finn didn’t wait for the signal. He charged.","@b_terry"],
+      ["b_terry","Terry","Look what we have here. A little rat from the Warrens."],
+      ["b_ursula","Ursula","Hold him, brother. Let’s see if his friend comes running."],
+      ["vesper","Vesper","Finn! Hang on. I’m coming!"]],
+    story:"Finn charged too early, and now the enforcers have him pinned. Fight back until Vesper gets there!",
+    turns:[["ursula"],["terry"],["thug","thug"]]}],
+  after:[["","Narrator","Finn and Vesper limped home through the dark market, bruised and bleeding. Mary was waiting at the door.","@stitches"],
+    ["mary","Mary","Finn Arthur Rinbourne and Vesper Cassian Nyx, do you realize what time it is? Both of you, sit at that table."],
+    ["","Narrator","For the first time, Finn didn’t see the legendary Ghost of High-Reach. He saw a grown man getting scolded by Finn’s mom, right alongside him."],
+    ["finn","Finn","Being reckless gets people hurt. I may not trust you all the way yet, Vesper… but I’m starting to."]]},
+ {book:"finn", title:"Woven Gold and Shadow", era:"Finn, age 10", dark:0, card:"fs_recurve",
+  before:[["","Narrator","The next morning, Vesper took Finn to a dusty old fletching shop at the edge of the Warrens.","@eq_silkbow"],
+    ["vesper","Vesper","He needs a bow, and his first suit of armor. Something that can grow with him."],
+    ["","Narrator","Finn came out from behind the curtain in jet-black leather, with a tulipwood bow across his back. Then he hugged Vesper, fast, before anyone could see.","@eq_leather"],
+    ["finn","Finn","Let’s go."],
+    ["","Narrator","At the gate of the Noble Quarter, a guard demanded a permit that didn’t exist, and offered to sell them one."]],
+  deck:["finn","vesper","archer","archer","guard","eq_silkbow","eq_leather","dagger","stitches","passage"],
+  waves:[
+   {name:"The Golden Gate", story:"Crooked guards are selling fake permits at the Noble Quarter gate. Show them Kingston isn’t for sale.",
+    turns:[["crooked"],["crooked","crooked"],["thug"],["crooked","thug"]]},
+   {name:"Toreb’s Garden",
+    scene:[["","Narrator","The crooked guard let a secret slip: war was coming to Kingston. And the man running the syndicate was a noble named Toreb.","@b_toreb"],
+      ["vesper","Vesper","Finn, get up on that terrace roof. Keep your bow ready, and wait for my signal. This time, wait."],
+      ["b_toreb","Toreb","Whoever took down my enforcers is going to regret it. Get him!"]],
+    story:"Toreb’s enforcers surround Vesper in the garden. Cover him from the rooftop!",
+    turns:[["thug","thug"],["orc","crooked"],["toreb"],["thug","crooked"]]}],
+  after:[["","Narrator","Finn’s first two arrows missed. But they made Toreb’s men flinch just long enough for Vesper to win the fight.","@b_toreb"],
+    ["finn","Finn","I missed, Vesper. I missed my shots."],
+    ["vesper","Vesper","You waited for the signal. You held your nerve. The aim comes with practice. Patience only comes if you choose it."],
+    ["","Narrator","They handed Toreb to Commander Velerius at the barracks. The syndicate was finished.","@velerius"]]},
+ {book:"finn", title:"Ghosts and Kings", era:"Finn, age 10", dark:0, card:"fs_promise",
+  before:[["horalt","Horalt","Hello, Finn! I thought Vesper was never going to let me meet you. Sit by the fire. Nothing a hot meal can’t fix.","c3c"],
+    ["vesper","Vesper","Tomorrow we go to the castle. The king needs to hear that war is coming.","c3c"],
+    ["horalt","Horalt","Keep your head on your shoulders, lad, and stay behind his shield.","c3c"],
+    ["","Narrator","Finn had never been inside the castle: the fountain, the throne room, the great library… and King Frederick himself, asking the Ghost of High-Reach for help.","@frederick"],
+    ["frederick","King Frederick","Welcome back to Kingston, Vesper Nyx. We are grateful for your return."]],
+  deck:["finn","vesper","horalt","guard","guard","archer","stew","decree","dagger","stitches"],
+  waves:[
+   {name:"Bullies in the Warrens", story:"Some older boys broke Alex’s toy bird, and they aren’t finished picking on him. Finn steps in for his little brother.",
+    turns:[["l_bully"],["l_bully","l_bully"],["cutthroat"],["l_bully","cutthroat"]]},
+   {name:"The Assembly",
+    scene:[["","Narrator","The whole city packed into the town square. King Frederick stood on a wooden stage and told Kingston the truth: the Ghost of High-Reach was back.","@frederick"],
+      ["vesper","Vesper","I do not expect your trust today. But I will stand between your families and whatever comes."],
+      ["","Narrator","Not everyone in the crowd was happy to hear it. Old loyalists of King Felix began pushing toward the stage.","@felix"]],
+    story:"Felix’s old loyalists try to break up the assembly. Protect the king and the crowd!",
+    turns:[["crooked","assassin"],["thug","crooked"],["assassin","assassin"],["crooked","crooked"],["orc","assassin"]]}],
+  after:[["","Narrator","A single clap broke out in the square, then another, until the whole crowd was cheering. It wasn’t total forgiveness. But it was a start.","@frederick"],
+    ["vesper","Vesper","Today, my apprentice and I enter the Gloomhollow woods to hunt the beasts nesting there, so your families can walk the roads without fear."],
+    ["finn","Finn","Wait… apprentice? He means me!"],
+    ["","Narrator","The sentries hauled the heavy gates open, and Finn walked beyond the walls of Kingston for the very first time."]]},
+ {book:"finn", title:"Shadows of the Marsh", era:"Finn, age 10", dark:0, card:"fs_ravens",
+  before:[["","Narrator","Outside the gates, burned villages stood empty among skeletal trees.","c4b"],
+    ["finn","Finn","Why does this place look so bad?"],
+    ["vesper","Vesper","This is the cost of war, Finn. Before Arundel came, Warren kids came out here to earn honest coin. Elves, dwarves, humans… everyone played together in these woods."],
+    ["","Narrator","Now something lived in the marsh: the Gloomhollow Stalker, a horror of flesh and fungus that kept the trade road closed.","@b_stalker"]],
+  deck:["finn","vesper","archer","archer","guard","volley","dagger","dagger","stitches","eq_silkbow"],
+  waves:[
+   {name:"The Dead Woods", hazard:"fog", story:"Raiders and hunters prowl the foggy road to the marsh.",
+    turns:[["raider"],["hunter","raider"],["raider","raider"],["hunter"]]},
+   {name:"The Gloomhollow Stalker",
+    scene:[["","Narrator","The ground shook. The Stalker rose out of the swamp, taller than a house.","@b_stalker"],
+      ["vesper","Vesper","Finn! Up into the branches! When I bring it down, you land on its back!"],
+      ["finn","Finn","Okay, okay… I can do this. I can do this!"]],
+    story:"Bring down the Gloomhollow Stalker! Its spores hurt every unit you have, so be quick.",
+    turns:[["raider","hunter"],["stalker"],["hunter","raider"]]}],
+  after:[["vesper","Vesper","Great job, Finn. I’m proud of your bravery. Let’s go give the village the good news."],
+    ["","Narrator","At Ravens Keep, the villagers cheered. With the Stalker gone, the trade road could open again, and the village promised to guard the Forgotten Woods when war came.","@ranger"],
+    ["","Narrator","On the long walk home, Finn’s legs finally gave out, and Vesper offered to carry him."],
+    ["finn","Finn","I don’t need to be carried! …But if you’re going to insist, fine."]]},
+ {book:"finn", title:"Before the Storm", era:"Finn, age 10", dark:0, card:"fs_trained",
+  before:[["","Narrator","For weeks, the war council planned Kingston’s defenses, and Finn’s training got harder every single day.","@velerius"],
+    ["","Narrator","At dawn he ran laps around the castle wall. In the afternoons he learned the short sword from Velerius, stealth from Cassidy, and the bow and dagger from Vesper."],
+    ["velerius","Commander Velerius","Again. Feet apart, blade up. A soldier who drops his guard doesn’t get a second lesson."],
+    ["cassidy","Cassidy","Quieter, Finn. If I can hear you coming, so can the Silent Hand."],
+    ["frederick","King Frederick","And tonight, young man, diplomacy. Take out your quill."],
+    ["finn","Finn","Can’t I just fight the tests instead?"]],
+  deck:["finn","vesper","velerius","cassidy","guard","archer","dagger","passage","stew","eq_willow"],
+  waves:[
+   {name:"The Training Yard", story:"Velerius sets the older recruits against Finn. Show them what three teachers taught you.",
+    turns:[["l_dummy","l_dummy"],["l_recruit"],["l_recruit","l_dummy"],["l_recruit","l_recruit"]]},
+   {name:"Night Watch", hazard:"night",
+    scene:[["","Narrator","The night before the attack, everyone took their posts. Mary guarded the Warrens with elven archers. Vesper and Finn stood watch over the city center.","@mary"],
+      ["vesper","Vesper","Rest if you can. When it starts, it won’t stop."]],
+    story:"Silent Hand scouts test the city’s defenses in the dark. Don’t let any slip through.",
+    turns:[["assassin"],["crossbow","zealot"],["assassin","zealot"],["zealot","zealot"],["crossbow"]]}],
+  after:[["","Narrator","No war horn sounded all night. Then, as the first pale light of dawn broke, a deep roar tore through Kingston."],
+    ["","Narrator","Soldiers ran in every direction. But Vesper and Finn stood still, like two trees rooted in the earth."],
+    ["vesper","Vesper","It’s here."],
+    ["finn","Finn","I’m ready."]]},
+ {book:"finn", title:"The Crimson Tide", era:"Finn, age 10", dark:0, card:"fs_courage",
+  before:[["","Narrator","The Silent Hand crashed into the city center like a wave of iron. Rain poured down, and everywhere Finn looked there was chaos.","@volley"],
+    ["finn","Finn","I can’t breathe… Vesper, I can’t…"],
+    ["vesper","Vesper","I know this feeling, Finn. I felt it on my first battlefield too. Panic is human. But surviving takes courage. Hold your ground, and fight."],
+    ["finn","Finn","I’m small and scared, Vesper, but I’m not backing down. Not while you’re beside me."]],
+  deck:["finn","vesper","mary","cassidy","velerius","guard","archer","volley","dagger","stitches"],
+  waves:[
+   {name:"The Vanguard", story:"Zealots and shieldbearers storm the city center. Hold the square, with your whole family beside you.",
+    turns:[["zealot","zealot"],["shieldb","zealot"],["zealot","crossbow"],["marauder","zealot"]]},
+   {name:"The Harbor Alarm",
+    scene:[["","Narrator","Mary leapt down from a wagon roof with her bow singing. Cassidy came out of the dark like a ghost of her own.","@cassidy"],
+      ["","Narrator","Then a scout came running: a second army was landing at the harbor."],
+      ["vesper","Vesper","Rally the garrison to the harbor! Leave us a squad to hold this square!"]],
+    story:"Most of the army has gone to the harbor. Hold the square with what’s left. A Silent Hand Captain leads the last charge.",
+    turns:[["marauder","crossbow"],["brute","crossbow"],["captain"],["zealot","marauder"]]}],
+  after:[["","Narrator","Finn was exhausted. Every breath burned. As he stepped toward one more enemy, a hidden blade came out of the dark and struck his shoulder."],
+    ["","Narrator","He fell to the wet stones, and the noise of the battle faded away."],
+    ["","Narrator","The last thing he heard was Vesper’s voice, roaring his name across the square."]]},
+ {book:"finn", title:"Father and Son", era:"Finn, age 10", dark:0, card:"fs_nyx",
+  before:[["","Narrator","When Finn fell, ten years of holding the monster back came to an end. The Ghost of High-Reach was awake.","@oldvesper"],
+    ["velerius","Commander Velerius","Vesper, wait!"],
+    ["","Narrator","Vesper didn’t hear him. He tore through the Silent Hand toward the man who had planned the whole attack: Renault, a traitor in the high court.","@b_renault"]],
+  deck:["vesper","mary","cassidy","velerius","frederick","guard","guard","archer","fury","volley"],
+  waves:[
+   {name:"The Ghost’s Wrath", story:"Vesper storms the plaza to reach Renault’s balcony. Renault’s elite guard stands in the way.",
+    turns:[["elite","elite"],["shieldb","elite"],["elite","crossbow"]]},
+   {name:"Renault, the Traitor",
+    scene:[["b_renault","Renault","Stay back! I’ll give you the treasury! Anything you want!"],
+      ["vesper","Vesper","You brought an army to my city. You hurt my boy. There is nothing you can give me."]],
+    story:"End the war. Defeat Renault, the traitor who led the Silent Hand to Kingston.",
+    turns:[["elite"],["renault"],["elite"]]}],
+  after:[["","Narrator","Renault fell, and the Silent Hand fell with him. Kingston was saved. But Vesper only knelt in the rain, afraid he had lost the one thing that mattered.","@oldvesper"],
+    ["velerius","Commander Velerius","You haven’t lost him, Vesper. He’s stable. He’s going to live."],
+    ["","Narrator","For weeks, Vesper never left Finn’s bedside. When Finn finally opened his eyes, Vesper was right there.","@hug"],
+    ["vesper","Vesper","I love you, Finn. From now on, I’m going to tell you that every single day."],
+    ["","Narrator","In the throne room, King Frederick read the papers aloud. Finn had chosen his new name himself.","@frederick"],
+    ["frederick","King Frederick","From this day forward, he shall be known as Finn Arthur Nyx, son of Vesper Nyx."],
+    ["finn","Finn","Father… what waits for us in Kael-Suun?"],
+    ["vesper","Vesper","A very grumpy man named Titus, my best friend. And a lot more adventure. Whatever comes, we face it together."],
+    ["belden","Belden","As a family!"],
+    ["","Narrator","The end of Book One. The story continues in Kael-Suun…","@hug"]]}
+);
+
 /* Movie shots: which still image each story line shows (scenes/<shot>.webp) */
 var LORE_SHOTS = [
   {before:["c1a","c1a","c1b","c1b","c1b"], after:["c1c","c1c","c1c"]},
@@ -1827,20 +2026,20 @@ function openPack(run, rng, heroesUnlocked){
     opts = opts.filter(function(id){ return out.indexOf(id) < 0; });
     return opts.length ? opts[Math.floor(rng()*opts.length)] : null;
   }
-  var luck = run.luck || 0, legendChance = 0.15 + Math.min(w,5)*0.03 + luck + (run.event==="heroes" ? 0.1 : 0), roll = rng(), hero;
+  var luck = run.luck || 0, legendChance = 0.08 + Math.min(w,5)*0.015 + luck + (run.event==="heroes" ? 0.08 : 0), roll = rng(), hero;
   var baneOK = !run.baneUsed && run.deck.indexOf("bane") < 0;
-  if (baneOK && roll < 0.015) hero = "mystic";
-  else if (roll < 0.015 + 0.07 + luck/2) hero = "boss";
-  else if (roll < 0.085 + luck/2 + legendChance) hero = "legend";
+  if (baneOK && roll < 0.008) hero = "mystic";
+  else if (roll < 0.008 + 0.04 + luck/2) hero = "boss";
+  else if (roll < 0.048 + luck/2 + legendChance) hero = "legend";
   else hero = "rare";
   var cr = rng(); if (run.noCursed) cr = 1; else if (run.event === "cursed") cr = cr / 4;
-  if (run.deck.indexOf("arundel") < 0 && cr < 0.006) hero = "arundel";
-  else if (cr < 0.021 && CURSED_COMMON.some(function(id){ return run.deck.indexOf(id) < 0; })) hero = "cursed";
+  if (run.deck.indexOf("arundel") < 0 && cr < 0.004) hero = "arundel";
+  else if (cr < 0.016 && CURSED_COMMON.some(function(id){ return run.deck.indexOf(id) < 0; })) hero = "cursed";
   if (run.forceHero && hero === "rare"){ hero = rng() < 0.75 ? "legend" : "boss"; }
   run.forceHero = false;
-  var slots = ["common", rng()<0.35?"uncommon":"common", rng()<0.35?"rare":"uncommon", hero];
+  var slots = ["common", rng()<0.3?"uncommon":"common", rng()<0.25?"rare":"uncommon", hero];
   slots.forEach(function(r){ var id = pickFrom(r); if (id) out.push(id); });
-  if (run.deck.indexOf("hug") < 0 && rng() < 0.004 && out.length) out[out.length-1] = "hug";
+  if (run.deck.indexOf("hug") < 0 && rng() < 0.0025 && out.length) out[out.length-1] = "hug";
   return out;
 }
 function mkEnemy(id, level, wave, run){
@@ -2004,7 +2203,7 @@ function unitAtk(b, i){
   a -= (u.chill||0);
   return Math.max(1, a);
 }
-function isFinn(id){ id = baseId(id); return id==="finn" || id==="oldfinn"; }
+function isFinn(id){ id = baseId(id); return id==="finn" || id==="oldfinn" || id==="fs_trained" || id==="fs_nyx"; }
 function isVesper(id){ id = baseId(id); return id==="vesper" || id==="oldvesper" || id==="vesper10" || id==="vesper12"; }
 function finnNextTo(b, i){ return adj(b.allies, i).some(function(n){return isFinn(n.id);}); }
 function addDark(run, n){ run.darkness = Math.max(0, Math.min(10, run.darkness + n)); }
@@ -2102,6 +2301,11 @@ function playCard(run, idx, target, rng){
     case "asc_wrath": damageEnemy(run, b, target.lane, 12, c.name); addDark(run, 1); break;
     case "asc_inferno": for (var ai=0;ai<LANES;ai++) damageEnemy(run, b, ai, 7, c.name); addDark(run, 1); break;
     case "asc_memory": b.allies.forEach(function(x, j){ if (x){ x.temp += 4; var hm = x.hp; x.hp = Math.min(x.maxHp, x.hp + 4); x.fx = "buff"; if (x.hp > hm) fx(b, "a", j, x.hp - hm); } }); addDark(run, -2); break;
+    case "fs_hilt": var fh = b.allies[target.lane]; fh.atk += 2; fh.hp += 2; fh.maxHp += 2; (fh.items = fh.items||[]).push("Leather Hilt"); fh.fx = "buff"; break;
+    case "fs_table": b.allies.forEach(function(x, j){ if (x){ var ht = x.hp; x.hp = Math.min(x.maxHp, x.hp + 3); x.fx = "heal"; if (x.hp > ht) fx(b, "a", j, x.hp - ht); } }); run.walls = Math.min(run.maxWalls, run.walls + 4); fx(b, "w", 0, 4); break;
+    case "fs_recurve": var fr = b.allies[target.lane]; fr.atk += 1; fr.hp += 3; fr.maxHp += 3; fr.ranged = true; (fr.items = fr.items||[]).push("Tulipwood Recurve"); fr.fx = "buff"; break;
+    case "fs_promise": b.allies.forEach(function(x){ if (x){ x.temp += 2; x.fx = "buff"; } }); drawN(b, 1, rng); break;
+    case "fs_courage": var fc = b.allies[target.lane]; fc.temp += 3; var hc = fc.hp; fc.hp = Math.min(fc.maxHp, fc.hp + 3); fc.fx = "buff"; if (fc.hp > hc) fx(b, "a", target.lane, fc.hp - hc); break;
     case "lore_lullaby": b.allies.forEach(function(x, j){ if (x){ var hl = x.hp; x.hp = Math.min(x.maxHp, x.hp + 3); x.fx = "heal"; if (x.hp > hl) fx(b, "a", j, x.hp - hl); } }); addDark(run, -2); break;
     case "lore_brothers": for (var lb=0;lb<LANES;lb++) damageEnemy(run, b, lb, 3, c.name); b.allies.forEach(function(x){ if (x && (isVesper(x.id) || baseId(x.id) === "demetrius")){ x.temp += 2; x.fx = "buff"; } }); break;
     case "lore_raid": damageEnemy(run, b, target.lane, 5, c.name); for (var lr=0;lr<LANES;lr++) if (lr !== target.lane) damageEnemy(run, b, lr, 2, c.name); addDark(run, 1); break;
@@ -2409,6 +2613,8 @@ for (var dk in DEFAULTS) if (progress[dk] == null) progress[dk] = JSON.parse(JSO
 ["wins","best"].forEach(function(k){ while (progress[k].length < 4) progress[k].push(0); });
 for (var bk in DEFAULTS.bounty) if (progress.bounty[bk] == null) progress.bounty[bk] = JSON.parse(JSON.stringify(DEFAULTS.bounty[bk]));
 for (var sk in DEFAULTS.settings) if (progress.settings[sk] == null) progress.settings[sk] = DEFAULTS.settings[sk];
+/* players who were already playing before step-by-step unlocks keep every tab open */
+if (!progress.feat){ progress.feat = (progress.totalWaves > 0 || progress.tutDone || progress.wins.some(function(x){ return x > 0; })) ? {all:1} : {}; }
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch(e){} if (typeof cloudQueue === "function") cloudQueue(); }
 if (CFG.soundOff){ progress.settings.sfx = false; progress.settings.music = false; }
 
@@ -2898,7 +3104,8 @@ function rarityClass(c){ return " rar-"+c.rarity + ({ascendant:" ascendcard", cu
 var ART = {"lore_finn":1,"lore_thorin":1,"lore_unchained":1,"lore_watchers":1,"lore_crown":1,"lore_ghost":1,"lore_promise":1,"lore_raid":1,"lore_brothers":1,"lore_mary":1,"lore_lullaby":1,"alex":1,"archer":1,"arundel":1,"b_azog":1,"b_frost":1,"b_renault":1,"b_stalker":1,"b_terry":1,"b_toreb":1,"b_ursula":1,"bandit":1,"bane":1,"belden":1,"blacksmith":1,"bloodpact":1,"brigade":1,"cassidy":1,"d_archer":1,"d_crystal":1,"d_golem":1,"d_hollow":1,"d_knight":1,"d_mimic":1,"d_raider":1,"d_shaman":1,"d_wardenA":1,"d_wardenB":1,"d_wolf":1,"d_yorm":1,"dagger":1,"decree":1,"demetrius":1,"elf":1,"elias":1,"eq_leather":1,"eq_pendant":1,"eq_silkbow":1,"eq_willow":1,"felix":1,"finn":1,"frederick":1,"fury":1,"guard":1,"horalt":1,"hug":1,"joric":1,"ledger":1,"lyla":1,"mary":1,"militia":1,"nighttoll":1,"nomercy":1,"oldfinn":1,"oldvesper":1,"passage":1,"pike":1,"ranger":1,"second":1,"shield":1,"stew":1,"stitches":1,"titus":1,"vaerindil":1,"velerius":1,"vesper":1,"vesper10":1,"vesper12":1,"volley":1,"w_alex":1,"w_brothers":1,"w_finn":1,"w_gift":1,"w_hearth":1,"w_horalt":1,"w_lyla":1,"w_mary":1,"w_snowball":1,"w_vesper":1,"weaver":1};
 var ENEMY_ART = {l_arundel:"arundel", frostwraith:"b_frost", azog:"b_azog", ursula:"b_ursula", terry:"b_terry", toreb:"b_toreb", stalker:"b_stalker", renault:"b_renault", arundel_e:"arundel"};
 var ART_POS = {lore_finn:"center 35%",lore_thorin:"center 20%",lore_unchained:"center 20%",lore_watchers:"center 40%",lore_crown:"center 20%",lore_ghost:"center 30%",lore_promise:"center 30%",lore_raid:"center 35%",lore_brothers:"center 30%",lore_mary:"center 30%",lore_lullaby:"center 45%",demetrius:"center 30%", vesper10:"center 25%", vesper12:"center 25%", elias:"center 40%", fury:"center 25%", hug:"center 30%", w_gift:"center 65%", w_snowball:"center 35%", b_frost:"center 30%", w_brothers:"center 45%", w_lyla:"center 40%", bane:"center 45%", eq_silkbow:"center 50%", eq_pendant:"center 50%", eq_willow:"center 50%", eq_leather:"center 40%", pike:"center 45%", volley:"center 35%", decree:"center 40%", second:"center 55%", nomercy:"center 50%", ledger:"center 60%", dagger:"center 50%", shield:"center 40%", stitches:"center 60%", stew:"center 55%", passage:"center 55%", bloodpact:"center 45%", weaver:"center 40%", b_stalker:"center 45%", lyla:"center 45%", brigade:"center 30%", militia:"center 35%"};
-function artId(id){ if (ART[id]) return id; var c = CARDS[id]; if (c && c.base) id = c.base; return ART[id] ? id : null; }
+var ART_ALIAS = {fs_hilt:"eq_willow", fs_table:"stitches", fs_recurve:"eq_silkbow", fs_promise:"frederick", fs_ravens:"ranger", fs_trained:"finn", fs_courage:"w_finn", fs_nyx:"hug"};
+function artId(id){ if (ART[id]) return id; if (ART_ALIAS[id] && ART[ART_ALIAS[id]]) return ART_ALIAS[id]; var c = CARDS[id]; if (c && c.base) id = c.base; return ART[id] ? id : null; }
 function artBox(id, cls){ var a = artId(id); return a ? '<div class="cart art-'+a+(cls?" "+cls:"")+'" style="background-position:'+(ART_POS[a]||"center 22%")+'" aria-hidden="true"></div>' : ''; }
 var FULL_ART_TIERS = {mythic:1, mystic:1, secret:1, cursed:1};
 var FULL_POS = {bane:"center 40%", bloodpact:"center 35%", weaver:"center 30%", lyla:"center 35%"};
@@ -2934,7 +3141,7 @@ function deckList(deck){
   var cnt = {}; deck.forEach(function(id){ cnt[id]=(cnt[id]||0)+1; });
   return '<ul class="decklist">'+Object.keys(cnt).map(function(id){ return '<li><span class="dl-n">'+cnt[id]+'×</span> '+esc(cardName(id))+'</li>'; }).join("")+'</ul>';
 }
-function waveLabel(r){ if (r.lore){ var LW = LORE[r.lore-1].waves; return "Chapter " + r.lore + " · Part " + Math.min(r.wave+1, LW.length) + " of " + LW.length; } if (r.dungeon) return "Dungeon room " + Math.min(r.wave+1, DUNGEON_WAVES.length) + " of " + DUNGEON_WAVES.length; return r.wave < STORY_WAVES ? "Wave "+(r.wave+1)+" of "+STORY_WAVES : "Endless wave "+(r.wave-STORY_WAVES+1); }
+function waveLabel(r){ if (r.lore){ var LW = LORE[r.lore-1].waves; return (loreBook(r.lore-1) === "finn" ? "Finn’s Story · " : "") + "Chapter " + loreNum(r.lore-1) + " · Part " + Math.min(r.wave+1, LW.length) + " of " + LW.length; } if (r.dungeon) return "Dungeon room " + Math.min(r.wave+1, DUNGEON_WAVES.length) + " of " + DUNGEON_WAVES.length; return r.wave < STORY_WAVES ? "Wave "+(r.wave+1)+" of "+STORY_WAVES : "Endless wave "+(r.wave-STORY_WAVES+1); }
 function modeName(r){ return r.lore ? "Lore" : r.daily ? "Daily" : LEVELS[r.level].name; }
 function howTo(){
   return '<div class="help"><h3>How to play</h3><ol>'+
@@ -3017,8 +3224,78 @@ function devBar(){
 }
 var TABS = [["play","Play"],["life","Kingston Life"],["heroes","Heroes & Perks"],["collection","Collection"],["binder","Card Binder"],["achievements","Achievements"],["guide","Card Guide"],["leaderboard","🏆 Leaderboard"],["trade","🤝 Trade"],["class","⚔️ Class"],["lore","📜 Lore"],["legends","Hall of Legends"],["settings","Settings & Saves"]];
 function todayKey(){ var d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+/* ---------- step-by-step unlocks: new players meet one feature at a time ---------- */
+function wavesHeld(){ return progress.totalWaves || 0; }
+function winsAll(){ return progress.wins.reduce(function(a, x){ return a + (x||0); }, 0); }
+var FEATURES = [
+  {tab:"heroes", ok:function(){ return progress.tutDone || wavesHeld() >= 1; }, how:"Finish the tutorial or hold 1 wave", icon:"🛡️",
+    text:"Spend the Glory you earn on <b>Perks</b> that make every siege easier. Here you also choose your <b>Loadout</b>: the extra cards you bring into every siege and every duel."},
+  {tab:"collection", ok:function(){ return wavesHeld() >= 2; }, how:"Hold 2 waves in total", n:2, icon:"🃏",
+    text:"Every card you win from packs is kept here. You can sell spare cards for Silver, and the best ones go in your Loadout."},
+  {tab:"life", ok:function(){ return wavesHeld() >= 4; }, how:"Hold 4 waves in total", n:4, icon:"🏘️",
+    text:"Life goes on inside the Walls. Spend Silver around Kingston, visit friends from the book, buy packs and build up the town between sieges."},
+  {tab:"binder", ok:function(){ return wavesHeld() >= 6; }, how:"Hold 6 waves in total", n:6, icon:"📒",
+    text:"Your Card Binder shows every card in the game. Fill the pages as you find new cards. Can you complete it?"},
+  {tab:"leaderboard", server:1, ok:function(){ return wavesHeld() >= 6; }, how:"Hold 6 waves in total", n:6, icon:"🏆",
+    text:"See how you rank against your class, and who is playing right now."},
+  {tab:"achievements", ok:function(){ return wavesHeld() >= 8; }, how:"Hold 8 waves in total", n:8, icon:"🏅",
+    text:"Achievements are special goals. Each one you finish earns a reward and a badge."},
+  {tab:"lore", ok:function(){ return wavesHeld() >= 10 || winsAll() > 0; }, how:"Hold 10 waves in total", n:10, icon:"📜",
+    text:"Story mode! Play through the history of Havenreach, chapter by chapter, with movie scenes. Every chapter you finish earns a card you can’t get anywhere else."},
+  {tab:"class", server:1, ok:function(){ return wavesHeld() >= 12; }, how:"Hold 12 waves in total", n:12, icon:"⚔️",
+    text:"Join a House, help your class beat the Raid Boss, and challenge classmates to live duels."},
+  {tab:"trade", server:1, ok:function(){ return wavesHeld() >= 15; }, how:"Hold 15 waves in total", n:15, icon:"🤝",
+    text:"Trade cards and Silver with classmates who are playing right now."},
+  {tab:"legends", ok:function(){ return winsAll() > 0 || wavesHeld() >= 20; }, how:"Win a siege, or hold 20 waves in total", n:20, icon:"👑",
+    text:"The Hall of Legends remembers your greatest sieges and the heroes who fought in them."}
+];
+function featOf(tab){ return FEATURES.filter(function(f){ return f.tab === tab; })[0]; }
+function featOpen(tab){ var f = featOf(tab); return !f || S.dev.on || !!progress.feat.all || !!progress.feat[tab] || f.ok(); }
+function featLive(f){ return !f.server || !!CFG.leaderboardUrl; }
+function featCheck(){
+  if (progress.feat.all || S.dev.on || S.run) return;
+  var fresh = FEATURES.filter(function(f){ return featLive(f) && !progress.feat[f.tab] && f.ok(); });
+  if (!fresh.length) return;
+  fresh.forEach(function(f){ progress.feat[f.tab] = 1; }); save();
+  if (progress.feat.any || fresh.length <= 3){ S.featNew = fresh; }
+  progress.feat.any = 1;
+}
+function featNext(){ if (progress.feat.all || S.dev.on) return null; return FEATURES.filter(function(f){ return featLive(f) && !featOpen(f.tab); })[0] || null; }
+function featBox(){
+  var L = S.featNew; if (!L || !L.length) return "";
+  var names = L.map(function(f){ var t = TABS.filter(function(x){ return x[0] === f.tab; })[0]; return t ? t[1] : f.tab; });
+  return '<div class="lightbox" role="dialog" aria-modal="true" aria-label="New feature unlocked"><div class="lb-back" data-a="featclose"></div><div class="savepanel featpanel">'+
+    '<p class="kicker">🔓 New '+(L.length > 1 ? "features" : "feature")+' unlocked!</p>'+
+    L.map(function(f, i){ return '<div class="featrow"><span class="featicon" aria-hidden="true">'+f.icon+'</span><div><h3>'+esc(names[i].replace(/^[^A-Za-z]+/, ""))+'</h3><p>'+f.text+'</p></div></div>'; }).join("")+
+    '<div class="row"><button type="button" class="btn" data-a="featgo" data-id="'+L[0].tab+'">Show me</button> <button type="button" class="btn ghost" data-a="featclose">Later</button></div></div></div>';
+}
+function featBanner(){
+  var f = featNext(); if (!f) return "";
+  var t = TABS.filter(function(x){ return x[0] === f.tab; })[0], have = f.n ? Math.min(f.n, wavesHeld()) : 0;
+  return '<div class="featnext"><span aria-hidden="true">🔒</span> <b>Next unlock: '+esc(t ? t[1].replace(/^[^A-Za-z]+/, "") : f.tab)+'</b> · '+esc(f.how)+(f.n ? ' <span class="featbar"><i style="width:'+(100*have/f.n).toFixed(0)+'%"></i></span> '+have+'/'+f.n : '')+'</div>';
+}
+/* ---------- battle tips: each mechanic explained the first time it shows up ---------- */
+var TIPS = [
+  ["courage", function(r, b){ return b.turn === 1; }, "Every card costs <b>Courage</b> ⚡. You get fresh Courage each turn, so try to spend it all. Cards you don’t play come back later."],
+  ["walls", function(r, b){ return b.enemies.some(function(e, i){ return e && !b.allies[i]; }); }, "An enemy with nobody in its lane will hit your <b>Walls</b> at the end of the turn. Put a unit in front of it to block it!"],
+  ["armor", function(r, b){ return b.enemies.some(function(e){ return e && e.armor > 0; }); }, "This enemy has <b>Armor</b>. Armor takes that much damage off every hit, so use your strongest attackers on it."],
+  ["ranged", function(r, b){ return b.enemies.some(function(e){ return e && e.ranged; }) || b.hand.some(function(id){ return CARDS[id] && CARDS[id].ranged; }); }, "<b>Ranged</b> units strike first, and they can shoot enemies in other lanes when their own lane is empty."],
+  ["boss", function(r, b){ return b.enemies.some(function(e){ return e && e.boss; }); }, "A <b>boss</b>! Bosses are tough and have special powers. Hit it with everything you have."],
+  ["ability", function(r, b){ return b.allies.some(function(u){ return u && u.ability && !u.abilUsed; }); }, "Heroes have a gold <b>ability</b> button. Each hero can use it once per wave, so save it for the right moment."],
+  ["equip", function(r, b){ return b.hand.some(function(id){ return CARDS[id] && CARDS[id].equip; }); }, "<b>Equipment</b> like The Willow attaches to one of your units and makes it stronger for the whole wave."],
+  ["dark", function(r, b){ return r.darkness > 0 && !r.lore; }, "<b>Vesper’s Darkness</b> rises when you use ghostly or cursed cards. If it reaches 10, the siege is lost. Finn’s cards bring it back down."],
+  ["hazard", function(r, b){ return !!b.hazard; }, "This wave has a <b>hazard</b>. Read the banner at the top of the battle to see what it does."]
+];
+function tipBox(){
+  var r = S.run, b = r && r.battle; if (!b || r.tutorial || progress.feat.all || progress.settings.noTips) return "";
+  progress.tips = progress.tips || {};
+  var t = TIPS.filter(function(x){ return !progress.tips[x[0]] && x[1](r, b); })[0]; if (!t) return "";
+  S.tipNow = t[0];
+  return '<div class="tipbox" role="note"><span class="tipicon" aria-hidden="true">💡</span><p>'+t[2]+'</p><button type="button" class="btn small" data-a="tipok">Got it</button><button type="button" class="link" data-a="tipoff">Turn off tips</button></div>';
+}
 function vTitle(){
-  var tabs = '<div class="tabs" role="tablist">'+TABS.concat(S.dev.on && CFG.leaderboardUrl ? [["teacher","🍎 Teacher"]] : []).concat(S.dev.on ? [["dev","Developer"]] : []).map(function(t){ return '<button type="button" role="tab" aria-selected="'+(S.tab===t[0])+'" class="tab'+(S.tab===t[0]?" on":"")+'" data-a="tab" data-id="'+t[0]+'">'+t[1]+(t[0]==="trade" && tradeBadge() ? ' <span class="trbadge">'+tradeBadge()+'</span>' : '')+(t[0]==="class" && classBadge() ? ' <span class="trbadge">'+classBadge()+'</span>' : '')+'</button>'; }).join("")+'</div>';
+  if (!featOpen(S.tab)) S.tab = "play";
+  var tabs = '<div class="tabs" role="tablist">'+TABS.concat(S.dev.on && CFG.leaderboardUrl ? [["teacher","🍎 Teacher"]] : []).concat(S.dev.on ? [["dev","Developer"]] : []).map(function(t){ return '<button type="button" role="tab" aria-selected="'+(S.tab===t[0])+'" class="tab'+(S.tab===t[0]?" on":"")+(featOpen(t[0])?"":" locked")+'" data-a="'+(featOpen(t[0])?"tab":"tablocked")+'" data-id="'+t[0]+'"'+(featOpen(t[0])?'':' aria-disabled="true" title="'+esc((featOf(t[0])||{}).how||"")+'"')+'>'+(featOpen(t[0])?'':'🔒 ')+t[1]+(t[0]==="trade" && tradeBadge() ? ' <span class="trbadge">'+tradeBadge()+'</span>' : '')+(t[0]==="class" && classBadge() ? ' <span class="trbadge">'+classBadge()+'</span>' : '')+'</button>'; }).join("")+'</div>';
   var body = {play:tPlay, life:tLife, heroes:tHeroes, collection:tCollection, binder:tBinder, leaderboard:tLeaderboard, teacher:(S.dev.on?tTeacher:tPlay), trade:tTrade, class:tClass, lore:tLore, achievements:tAch, guide:tGuide, legends:tLegends, settings:tSettings, dev:(S.dev.on?tDev:tPlay)}[S.tab]();
   return '<section class="title"><div class="titleart"><div class="tt-img" role="img" aria-label="Finn and Vesper watch fire rain down on Kingston from the snowy walls"></div>'+embers()+'<div class="tt-text"><p class="kicker" data-a="devtap">Chronicles of Havenreach</p><h1>Siege of Kingston</h1><p class="sub">Defend the Walls · a deck-building strategy game</p></div></div><div class="title-top"><div>'+playerChip()+'</div>'+
     '<div class="wallet"><button type="button" class="btn small dailybtn'+(loginState().claimed?'':' ready')+'" data-a="loginopen">🌅 Daily'+(loginState().claimed?'':' reward!')+'</button><button type="button" class="btn small savebtn" data-a="savebox">Save my progress</button><div class="glorybox">'+ICON.star+'<span><b>'+progress.glory+'</b> Glory</span></div><div class="glorybox silverbox">'+ICON.coin+'<span><b>'+progress.silver+'</b> Silver</span></div></div></div>'+tabs+'<div class="tabbody">'+body+'</div></section>';
@@ -3033,7 +3310,8 @@ var EVENTS = [
 ];
 function weekNum(){ var d = new Date(), j = new Date(d.getFullYear(),0,1); return Math.floor(((d - j)/86400000 + j.getDay())/7); }
 function currentEvent(){ var e = EVENTS[weekNum() % EVENTS.length]; if (CFG.noCursed && e.id==="cursed") e = EVENTS[1]; return e; }
-function tPlay(){
+function tPlay(){ return featBanner() + tPlay0(); }
+function tPlay0(){
   var order = CFG.lockEasy ? [3] : LEVEL_ORDER;
   var lv = order.map(function(i){
     var L = LEVELS[i], locked = i!==3 && i > progress.unlocked;
@@ -3061,7 +3339,11 @@ function tPlay(){
     : '<p class="note"><button type="button" class="link" data-a="tutorial">Replay the tutorial</button></p>';
   var evbox = '<div class="eventbox"><b>This week: '+esc(ev.name)+'.</b> '+esc(ev.text)+' <span class="note">(Applies to sieges, not the Daily Challenge.)</span></div>';
   if (CFG.lockEasy) daily = '';
-  return resume + raidMini + tut + dungeon + (CFG.className ? '<p class="classname">'+esc(CFG.className)+'</p>' : '') + evbox + '<label class="nick-l" for="nick">Your name for the Hall of Legends</label><input id="nick" class="nick" maxlength="16" placeholder="Type a nickname" value="'+esc(progress.settings.nick)+'">'+
+  /* new players see the basics first; extra modes appear as they play */
+  var early = !progress.feat.all && !S.dev.on, w = wavesHeld();
+  if (early){ if (w < 12) dungeon = ""; if (w < 3) evbox = ""; if (w < 6) daily = ""; if (!featOpen("class")) raidMini = ""; }
+  var nickBox = early && !featOpen("legends") ? "" : '<label class="nick-l" for="nick">Your name for the Hall of Legends</label><input id="nick" class="nick" maxlength="16" placeholder="Type a nickname" value="'+esc(progress.settings.nick)+'">';
+  return resume + raidMini + tut + dungeon + (CFG.className ? '<p class="classname">'+esc(CFG.className)+'</p>' : '') + evbox + nickBox +
     '<div class="levels">'+lv+'</div>'+champ+daily+howTo();
 }
 function tHeroes(){
@@ -3208,10 +3490,10 @@ function tradePoll(){
           if (t.status !== "cancelled") toast("Your trade with " + t.to + " was " + t.status + ". Your cards are back.", ""); }
         else if (t.status === "waiting" && h.cancel) sokSend({action:"tradeanswer", code:c.code, id:t.id, answer:"cancel"});
       } else {
-        if (t.status === "accepted" && T.acc[t.id]){ takeCards(t.want); progress.silver = Math.max(0, progress.silver - t.wantSilver); giveCards(t.give); progress.silver += t.giveSilver; T.done[t.id] = 1; delete T.acc[t.id]; changed = true; toast("🤝 Trade with " + t.from + " complete!", "legend"); }
+        if (t.status === "accepted" && T.acc[t.id]){ takeCards(t.want); progress.silver = Math.max(0, progress.silver - t.wantSilver); giveCards(t.give); progress.silver += t.giveSilver; T.done[t.id] = 1; delete T.acc[t.id]; changed = true; toast("🤝 Trade with " + t.from + " complete!", "legend"); S.trMsg = "🤝 Trade with " + t.from + " complete! The new cards are in your collection."; }
         else if (t.status === "waiting" && T.acc[t.id]) sokSend({action:"tradeanswer", code:c.code, id:t.id, answer:"accept"});
         else if (t.status === "waiting" && !(S.tradeSeen||{})[t.id]){ S.tradeSeen = S.tradeSeen || {}; S.tradeSeen[t.id] = 1; if (S.tradeSeenInit) toast("🤝 " + t.from + " sent you a trade offer! Open the Trade tab.", "legend"); }
-        else if (t.status !== "waiting" && T.acc[t.id]){ delete T.acc[t.id]; changed = true; }
+        else if (t.status !== "waiting" && T.acc[t.id]){ delete T.acc[t.id]; T.done[t.id] = 1; changed = true; if (t.status === "cancelled" || t.status === "expired") S.trMsg = "That trade was " + t.status + " before it went through."; }
       }
     });
     S.tradeSeenInit = true;
@@ -3236,18 +3518,20 @@ function tradeSend(){
 }
 function tradeAnswer(id, answer){
   var c = cloudState(), t = (S.trades||[]).filter(function(x){ return x.id === id; })[0]; if (!t) return;
+  if (TR().done[id] || (answer === "accept" && TR().acc[id])) return;
   if (answer === "accept"){ var why = canPay(t.want, t.wantSilver); if (why){ S.trMsg = why; render(); return; } TR().acc[id] = 1; save(); S.trMsg = "Accepting the trade…"; }
   if (answer === "cancel"){ var h = TR().hold[id]; if (h){ h.cancel = 1; save(); } S.trMsg = "Cancelling… your cards will come back in a moment."; }
-  if (answer === "decline"){ S.tradeHide = S.tradeHide || {}; S.tradeHide[id] = 1; S.trMsg = "Trade declined."; }
+  if (answer === "decline"){ TR().dec = TR().dec || {}; TR().dec[id] = 1; save(); S.trMsg = "Trade declined."; }
   sokSend({action:"tradeanswer", code:c.code, id:id, answer:answer}); render();
   setTimeout(tradePoll, 4000);
 }
-function tradeBadge(){ return (S.trades||[]).filter(function(t){ return !t.mine && t.status === "waiting" && !(S.tradeHide||{})[t.id] && !TR().acc[t.id]; }).length; }
+function tradeOpen(t){ var T = TR(); return !t.mine && t.status === "waiting" && !(T.dec||{})[t.id] && !T.done[t.id]; }
+function tradeBadge(){ return (S.trades||[]).filter(function(t){ return tradeOpen(t) && !TR().acc[t.id]; }).length; }
 function tTrade(){
   var c = cloudState();
   if (!CFG.leaderboardUrl || !c.code) return '<h3>🤝 Trade cards</h3><p class="note">Trading turns on when you’re playing with a player code from your teacher’s class server.</p>';
   var T = TR(), all = S.trades || [];
-  var incoming = all.filter(function(t){ return !t.mine && t.status === "waiting" && !(S.tradeHide||{})[t.id]; });
+  var incoming = all.filter(tradeOpen);
   var mine = all.filter(function(t){ return t.mine && t.status === "waiting"; }), mineIds = {}; mine.forEach(function(t){ mineIds[t.id] = 1; });
   var sending = Object.keys(T.hold).filter(function(id){ return !mineIds[id]; });
   var recent = all.filter(function(t){ return t.status !== "waiting"; }).slice(-6).reverse();
@@ -3362,7 +3646,7 @@ function duelFight(deckA, deckB, seed){
  * both screens replay the same fight from the same shuffled decks.
  */
 var PV_WALL = 30, PV_TURNS = 15, PV_TIME = 60;
-var PV_OK = {dagger:1,nomercy:1,shield:1,stitches:1,stew:1,passage:1,volley:1,pike:1,decree:1,second:1,ledger:1,lyla:1,eq_willow:1,eq_leather:1,eq_silkbow:1,eq_pendant:1,fury:1,hug:1,w_mary:1,w_horalt:1,w_brothers:1,w_hearth:1,w_snowball:1,w_gift:1,asc_kingsblade:1,asc_pikefire:1,asc_ashes:1,asc_step:1,asc_willow:1,asc_unbroken:1,asc_veil:1,asc_wrath:1,asc_inferno:1,asc_memory:1,lore_lullaby:1,lore_brothers:1,lore_raid:1,lore_promise:1};
+var PV_OK = {dagger:1,nomercy:1,shield:1,stitches:1,stew:1,passage:1,volley:1,pike:1,decree:1,second:1,ledger:1,lyla:1,eq_willow:1,eq_leather:1,eq_silkbow:1,eq_pendant:1,fury:1,hug:1,w_mary:1,w_horalt:1,w_brothers:1,w_hearth:1,w_snowball:1,w_gift:1,asc_kingsblade:1,asc_pikefire:1,asc_ashes:1,asc_step:1,asc_willow:1,asc_unbroken:1,asc_veil:1,asc_wrath:1,asc_inferno:1,asc_memory:1,lore_lullaby:1,lore_brothers:1,lore_raid:1,lore_promise:1,fs_hilt:1,fs_table:1,fs_recurve:1,fs_promise:1,fs_courage:1};
 function pvCardOk(id){ var c = CARDS[id]; if (!c) return false; if (c.type === "unit") return !!c.atk; return !!PV_OK[baseId(id)]; }
 function pvDeck(){ var d = STARTER.concat(progress.loadout || []).filter(pvCardOk).slice(0, 30); while (d.length < 8) d.push("militia"); return d; }
 function pvUnit(id){ var c = CARDS[id]; return {id:id, name:c.name, atk:c.atk||1, hp:c.hp||1, maxHp:c.hp||1, armor:c.armor||0, ranged:!!c.ranged, twice:!!c.twice, cleave:c.cleave||0, medic:c.medic||0, evasive:!!c.evasive, slippery:!!c.slippery, temp:0, items:[], fx:""}; }
@@ -3447,6 +3731,11 @@ function pvPlay(G, s, id, lane, later){
     case "lore_brothers": hitAll(3); break;
     case "lore_raid": later.push({s:s, lane:lane, n:5, src:c.name}); for (var lr = 0; lr < LANES; lr++) if (lr !== lane) later.push({s:s, lane:lr, n:2, src:c.name, quiet:1}); break;
     case "lore_promise": t.atk += 3; t.hp += 3; t.maxHp += 3; t.items.push("The Blacksmith’s Promise"); pvWall(G, s, 3); break;
+    case "fs_hilt": t.atk += 2; t.hp += 2; t.maxHp += 2; t.items.push("Leather Hilt"); break;
+    case "fs_table": all(function(x, i){ pvHeal(G, s, i, 3); }); pvWall(G, s, 4); break;
+    case "fs_recurve": t.atk += 1; t.hp += 3; t.maxHp += 3; t.ranged = true; t.items.push("Tulipwood Recurve"); break;
+    case "fs_promise": all(function(x){ x.temp += 2; }); pvDraw(p, 1); break;
+    case "fs_courage": t.temp += 3; pvHeal(G, s, lane, 3); break;
   }
   return true;
 }
@@ -3507,6 +3796,7 @@ function pvPlanned(M, me, plan){
   plan.forEach(function(pl){ if (pvPlay(G, me, pl.id, pl.lane, later)) ok.push(pl); });
   G.later = later; return {G:G, ok:ok};
 }
+function pvLive(d){ return d && (d.status === "accepted" || d.status === "finished"); }
 /* ---------- the duel window ---------- */
 function arOpen(id, side){
   if (S.match && S.match.id === id) return;
@@ -3515,7 +3805,9 @@ function arOpen(id, side){
   S.match.poll = setInterval(arPoll, 2500); S.match.tick = setInterval(arTick, 1000);
   arPoll(); sfx("magic"); render();
 }
-function arClose(quiet){ if (!S.match) return; clearInterval(S.match.poll); clearInterval(S.match.tick); S.match = null; if (!quiet){ S.duelMsg = ""; render(); } }
+function arClose(quiet){ if (!S.match) return; var id = S.match.id, fin = S.match.data && pvLive(S.match.data) && pvRun(S.match.data, S.match.side).over;
+  clearInterval(S.match.poll); clearInterval(S.match.tick); S.match = null;
+  if (!quiet){ S.arHidden = S.arHidden || {}; S.arHidden[id] = 1; if (fin){ var D = progress.duel = progress.duel || {w:0, l:0, done:{}, acc:{}}; (D.done = D.done || {})[id] = 1; if (D.acc) delete D.acc[id]; save(); } S.duelMsg = ""; render(); } }
 function arPoll(){
   var M = S.match, c = cloudState(); if (!M || M.busy) return; M.busy = true;
   sokGet("action=match&code=" + encodeURIComponent(c.code) + "&id=" + encodeURIComponent(M.id), function(d){ if (S.match === M){ M.busy = false; arApply(d); } });
@@ -3523,10 +3815,13 @@ function arPoll(){
 function arApply(d){
   var M = S.match; if (!M || !d) return;
   if (!d.ok){ if (d.error === "no-duel" || d.error === "not-yours"){ M.msg = "This duel isn’t on the class server any more."; render(); } return; }
+  if (!d.moves || !d.status){ M.msg = "The class server needs its newest update before live duels can start. (Teacher: paste the newest Code.gs into Apps Script, then Deploy › Manage deployments › ✏️ › New version › Deploy.)"; render(); return; }
+  /* still waiting for the accept to reach the server: send it again every 15 seconds */
+  if (d.status === "waiting" && d.side === 1){ var cc = cloudState(); if (!M.accAt || Date.now() - M.accAt > 15000){ M.accAt = Date.now(); sokSend({action:"duelanswer", code:cc.code, id:M.id, answer:"accept", deck:pvDeck()}); } }
   var old = M.data, oldKey = old ? [old.moves.length, old.ready.join(), old.ff, old.status].join("|") : "", key = [d.moves.length, d.ready.join(), d.ff, d.status].join("|");
   M.data = d; M.side = d.side;
   if (d.status === "declined" || d.status === "cancelled" || d.status === "expired"){ M.msg = "The duel didn’t start: it was " + d.status + "."; render(); return; }
-  if (d.status !== "accepted") { if (!old) render(); return; }
+  if (!pvLive(d)) { if (!old) render(); return; }
   var G = pvRun(d, d.side);
   if (d.moves.length !== M.roundSeen){
     M.newRound = M.roundSeen >= 0 && d.moves.length > M.roundSeen; M.roundSeen = d.moves.length; M.roundStart = Date.now(); M.plan = []; M.pick = -1;
@@ -3542,11 +3837,12 @@ function arReward(d, G){
   var me = d.side, won = G.winner === me, draw = G.winner < 0;
   if (won){ D.w++; progress.silver += 40; } else if (draw){ progress.silver += 20; } else { D.l++; progress.silver += 10; }
   M.reward = won ? "You won! +40 Silver" : draw ? "It’s a draw! +20 Silver" : "You fought bravely. +10 Silver";
-  if (won) sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"result", winner:c.name});
+  sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"result", winner:won ? c.name : draw ? "Draw" : (d.side ? d.from : d.to)});
   save(); cloudSave(false); sfx(won ? "win" : "magic");
 }
 function arTick(){
-  var M = S.match; if (!M || !M.data || M.data.status !== "accepted") return;
+  var M = S.match; if (M && !M.data && !M.msg && Date.now() - M.roundStart > 30000){ M.msg = "Still can’t reach the class server. Check the internet connection, or close this and try the duel again."; render(); }
+  if (!M || !M.data || !pvLive(M.data)) return;
   var G = pvRun(M.data, M.side); if (G.over) return;
   var left = Math.max(0, PV_TIME - Math.floor((Date.now() - M.roundStart) / 1000)), el = document.getElementById("artimer");
   if (el){ el.textContent = left + "s"; el.className = "artimer" + (left <= 15 ? " low" : ""); }
@@ -3599,7 +3895,7 @@ function arenaBox(){
   var M = S.match, d = M.data;
   var head = '<div class="lightbox pvbox" role="dialog" aria-modal="true" aria-label="Live duel"><div class="lb-back"></div><div class="savepanel pvpanel">';
   if (!d || d.status === "waiting") return head + '<h3>⚔️ Live Duel</h3><p class="note" role="status">'+esc(M.msg || "Getting the armies ready… this takes a few seconds.")+'</p><div class="bar"><i></i></div><button type="button" class="btn small ghost" data-a="arleave">Close</button></div></div>';
-  if (d.status !== "accepted") return head + '<h3>⚔️ Live Duel</h3><p class="note">'+esc(M.msg)+'</p><button type="button" class="btn small" data-a="arleave">Close</button></div></div>';
+  if (!pvLive(d)) return head + '<h3>⚔️ Live Duel</h3><p class="note">'+esc(M.msg)+'</p><button type="button" class="btn small" data-a="arleave">Close</button></div></div>';
   var me = d.side, them = 1 - me, waiting = M.sent === d.moves.length || d.ready[me];
   var P = waiting ? {G:pvRun(d, me), ok:[]} : pvPlanned(d, me, M.plan), G = P.G, mp = G.P[me];
   if (!waiting && P.ok.length !== M.plan.length) M.plan = P.ok;
@@ -3646,9 +3942,9 @@ function classPoll(){
     /* duels */
     (res.duels||[]).forEach(function(d){
       if (D.done[d.id]) return;
-      if (d.status === "accepted" && (d.mine || D.acc[d.id])){
+      if ((d.status === "accepted" || d.status === "finished") && (d.mine || D.acc[d.id])){
         if (d.sent && Date.now() - d.sent > 2 * 3600000){ D.done[d.id] = 1; delete D.acc[d.id]; changed = true; }
-        else if (!S.match){ S.duelWaiting = 0; arOpen(d.id, d.mine ? 0 : 1); }
+        else if (!S.match && !(S.arHidden||{})[d.id]){ S.duelWaiting = 0; arOpen(d.id, d.mine ? 0 : 1); }
       } else if (d.status === "waiting" && !d.mine && D.acc[d.id]) sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"accept", deck:pvDeck()});
       else if (d.status === "waiting" && !d.mine && !(S.duelSeen||{})[d.id]){ S.duelSeen = S.duelSeen || {}; S.duelSeen[d.id] = 1; if (S.duelSeenInit) toast("⚔️ " + d.from + " challenged you to a duel! Open the Class tab.", "legend"); }
       else if (d.status !== "waiting" && d.status !== "accepted"){ D.done[d.id] = 1; changed = true; }
@@ -3727,6 +4023,7 @@ function tClass(){
     (S.duelMsg ? '<p class="legend-banner" role="status">'+esc(S.duelMsg)+'</p>' : '')+
     (inc.length ? inc.map(function(d){ return '<div class="trrow"><p><b>'+esc(d.from)+'</b> challenges you to a duel!</p>'+((D.acc||{})[d.id] ? '<p class="note">Starting the duel…</p>' : '<div class="row"><button type="button" class="btn small" data-a="duelacc" data-id="'+d.id+'">Accept</button> <button type="button" class="btn small ghost" data-a="dueldec" data-id="'+d.id+'">Decline</button></div>')+'</div>'; }).join("") : '')+
     (out.length ? '<p class="note">Waiting for: '+out.map(function(d){ return esc(d.to); }).join(", ")+'</p>' : '')+
+    ds.filter(function(d){ return pvLive(d) && !(D.done||{})[d.id] && (d.mine || (D.acc||{})[d.id]) && (S.arHidden||{})[d.id]; }).map(function(d){ return '<div class="trrow"><p>Your duel with <b>'+esc(d.mine ? d.to : d.from)+'</b> is still going.</p><button type="button" class="btn small" data-a="arrejoin" data-id="'+d.id+'" data-i="'+(d.mine?0:1)+'">Rejoin the duel</button></div>'; }).join("")+
     '<p class="note">Your duel deck: your starting cards plus your Loadout ('+pvDeck().length+' cards). Change your Loadout in Heroes &amp; Perks.</p>'+
     (others.length ? '<div class="row">'+others.map(function(p){ return '<button type="button" class="btn small" data-a="duelsend" data-id="'+esc(p.pid)+'">'+avatarImg(p.av, 24)+' Challenge '+esc(p.user)+'</button>'; }).join(" ")+'</div>' : '<p class="note">'+(S.onlineData ? 'Nobody else is playing right now.' : 'Loading who’s playing…')+'</p>')+
     ' <button type="button" class="link" data-a="classrefresh">Refresh</button></div>';
@@ -3801,21 +4098,39 @@ var CODEX = [
  [8,"The Pike and the Fire","The Ghost’s calling card. At twenty-three, Vesper decided stealing from the nobles wasn’t enough. He burned their estates and left a warning on pikes at their gates. Kingston has whispered about it ever since."],
  [6,"The Ironclad Bandits","A gang that rules a fort of black iron plates to the north of Kingston, past Yorvin’s Keep. As King Felix’s blade, young Vesper broke their hold on the northern road."],
  [9,"The House That Burned","The night a child died in a burning estate Vesper had set alight. The child said someone had taken them from their home. Vesper has never forgiven himself."],
- [10,"Finn Rinbourne","A ten-year-old from the Warrens who steals bread to feed his little brother Alex and sister Lyla. His story begins the day the Ghost catches him."]
+ [10,"Finn Rinbourne","A ten-year-old from the Warrens who steals bread to feed his little brother Alex and sister Lyla. His story begins the day the Ghost catches him."],
+ [11,"The Ghost’s Apprentice","Mary sent Finn to learn from Vesper, not as a punishment but as a chance to grow. His first lesson was apologizing to the bread vendor he stole from."],
+ [12,"The Syndicate","A gang of enforcers that squeezed the merchants of the Mercantile District for coin. Terry and Ursula ran its streets for a noble named Toreb."],
+ [12,"Mary’s kitchen table","Where the Ghost of High-Reach and his apprentice got scolded together after their first big fight. Mary stitched them both up."],
+ [13,"The Noble Quarter","Kingston’s richest district, behind a gate gilded in gold leaf. Its crooked guards sold fake permits to anyone who looked poor enough to fool."],
+ [14,"King Frederick","Felix’s son, who wants to heal Kingston instead of squeezing it. He asked the Ghost of High-Reach for help, and taught Finn diplomacy in his study."],
+ [14,"Horalt and Drake’s Inn","Horalt fed the Nyx brothers when they were boys. Years later, he fed Finn by the same fire, and told him to stay behind Vesper’s shield."],
+ [15,"Ravens Keep","A village outside Kingston that survived the war. After Vesper and Finn slew the Gloomhollow Stalker, it swore to guard the Forgotten Woods."],
+ [16,"Three teachers","Velerius taught Finn the short sword, Cassidy taught him stealth and tracking, and Vesper taught him the bow and dagger. Frederick added diplomacy, which Finn did not enjoy."],
+ [17,"The Silent Hand","The army that attacked Kingston at dawn: zealots, shieldbearers and mercenaries, with a second force landing at the harbor."],
+ [18,"Renault, the Traitor","A noble of the high court who led the Silent Hand to Kingston. The war ended when the Ghost of High-Reach reached him."],
+ [18,"Finn Arthur Nyx","The name Finn chose for himself when Vesper became his father. With Belden beside them, they sailed for Kael-Suun."]
 ];
 function LP(){ if (!progress.lore) progress.lore = {done:{}, v:2}; if (!progress.lore.done) progress.lore.done = {};
   if (progress.lore.v !== 2){ var od = progress.lore.done, nd = {}; Object.keys(od).forEach(function(k){ var n = +k; nd[n === 6 ? 7 : n === 7 ? 10 : n] = od[k]; }); progress.lore.done = nd; progress.lore.v = 2; }
   return progress.lore; }
-function loreOpen(i){ return i === 0 || !!LP().done[i-1] || S.dev.on; }
+function loreBook(i){ return (LORE[i] && LORE[i].book) || "vesper"; }
+function loreFirst(book){ for (var i = 0; i < LORE.length; i++) if (loreBook(i) === book) return i; return 0; }
+function loreNum(i){ return i - loreFirst(loreBook(i)) + 1; }
+function loreOpen(i){ return i === loreFirst(loreBook(i)) || !!LP().done[i-1] || S.dev.on; }
 function loreLines(V){ var ch = LORE[V.ch]; return V.part === "mid" ? ch.waves[V.wave].scene : ch[V.part]; }
-function loreShots(V){ var sh = LORE_SHOTS[V.ch] || {}; return sh[V.part] || []; }
+function loreShots(V){
+  var sh = LORE_SHOTS[V.ch]; if (sh) return sh[V.part] || [];
+  /* Finn's Story: a line can name its own backdrop; otherwise keep the last one */
+  var last = "c11a"; return loreLines(V).map(function(L){ if (L[3]) last = L[3]; else if (L[0] && L[0] !== "finn" && L[0] !== "vesper") last = "@" + L[0]; return last; });
+}
 function loreScene(){
   var V = S.loreView, ch = LORE[V.ch];
   setTimeout(movieInit, 0);
   return '<div class="movie" id="movie" role="dialog" aria-modal="true" aria-label="Story: '+esc(ch.title)+'" data-a="mvnext">'+
     '<div class="mv-stage"><div class="mv-img" id="mvA"></div><div class="mv-img" id="mvB"></div><div class="mv-vignette"></div></div>'+
     '<div class="mv-bar top"></div><div class="mv-bar bottom"></div>'+
-    (V.part === "before" && V.i === 0 ? '<div class="mv-title" id="mvTitle"><small>📜 Before the Siege · Chapter '+(V.ch+1)+'</small><b>'+esc(ch.title)+'</b><span>'+esc(ch.era)+'</span></div>' : '')+
+    (V.part === "before" && V.i === 0 ? '<div class="mv-title" id="mvTitle"><small>'+(loreBook(V.ch) === "finn" ? "🏹 Finn’s Story" : "📜 Before the Siege")+' · Chapter '+loreNum(V.ch)+'</small><b>'+esc(ch.title)+'</b><span>'+esc(ch.era)+'</span></div>' : '')+
     '<div class="mv-box" id="mvBox"><div class="mv-port" id="mvPort"></div><div class="mv-words"><b class="mv-name" id="mvName"></b><p class="mv-text" id="mvText" aria-live="polite"></p></div><span class="mv-next" id="mvNext">▼</span></div>'+
     '<button type="button" class="mv-skip" data-a="mvskip">Skip ⏭</button><span class="mv-count" id="mvCount"></span>'+(CFG.soundOff ? '' : '<button type="button" class="mv-voice" id="mvVoice" data-a="mvvoice" aria-pressed="'+(progress.settings.voice !== false)+'">'+(progress.settings.voice !== false ? '🔊 Voices' : '🔇 Voices')+'</button>')+'</div>';
 }
@@ -3836,7 +4151,9 @@ var CAST = {
   finn:{g:"b", p:1.18, r:1.03}, child:{g:"b", p:1.25, r:1.05},
   marychild:{g:"f", p:1.18, r:1.02, kid:1}, mary:{g:"f", p:1.0, r:0.95, slot:2}, cassidy:{g:"f", p:0.92, r:0.92, slot:1},
   felix:{g:"m", p:0.84, r:0.88, slot:2}, smith:{g:"m", p:0.78, r:0.88, slot:2}, horalt:{g:"m", p:0.9, r:0.93, slot:3},
-  arundel:{g:"m", p:0.82, r:0.9, slot:3}, velerius:{g:"m", p:1.04, r:1.0, slot:3}
+  arundel:{g:"m", p:0.82, r:0.9, slot:3}, velerius:{g:"m", p:1.04, r:1.0, slot:3},
+  frederick:{g:"m", p:0.92, r:0.92, slot:2}, commander:{g:"m", p:0.86, r:0.94, slot:3}, terry:{g:"m", p:0.74, r:0.9, slot:2}, toreb:{g:"m", p:0.96, r:0.96, slot:1},
+  renault:{g:"m", p:1.02, r:1.04, slot:3}, ursula:{g:"f", p:0.88, r:0.96, slot:2}, belden:{g:"b", p:1.26, r:1.06}
 };
 function castKey(L, ch){
   var who = L[1] || "", art = L[0] || "";
@@ -3849,6 +4166,8 @@ function castKey(L, ch){
   if (who === "Finn") return "finn"; if (who === "Cassidy") return "cassidy"; if (who === "King Felix") return "felix";
   if (who === "The Blacksmith") return "smith"; if (who === "Horalt") return "horalt"; if (who === "King Arundel") return "arundel";
   if (who === "Young Velerius") return "velerius";
+  if (who === "King Frederick") return "frederick"; if (who === "Commander Velerius") return "commander"; if (who === "Terry") return "terry";
+  if (who === "Toreb") return "toreb"; if (who === "Renault") return "renault"; if (who === "Ursula") return "ursula"; if (who === "Belden") return "belden";
   return "narrator";
 }
 function voiceFor(key){
@@ -3893,7 +4212,7 @@ function movieImage(){
   if (k === MV.shot) return;
   var back = MV.front === "mvA" ? "mvB" : "mvA", nb = document.getElementById(back), nf = document.getElementById(MV.front);
   if (!nb) return;
-  nb.className = "mv-img sc-" + k; void nb.offsetWidth; nb.classList.add("zoom"); nb.classList.add("on");
+  nb.className = k.charAt(0) === "@" ? "mv-img artshot art-" + artId(k.slice(1)) : "mv-img sc-" + k; void nb.offsetWidth; nb.classList.add("zoom"); nb.classList.add("on");
   if (MV.shot && nf) nf.classList.remove("on");
   MV.front = back; MV.shot = k;
 }
@@ -3937,19 +4256,28 @@ function startLore(i, from){
   S.sel = null; S.abil = null; S.loreView = null; S.screen = "intro";
 }
 function tLore(){
-  var P = LP(), done = LORE.filter(function(_, i){ return P.done[i]; }).length;
-  var html = '<div class="lorehead"><h3>📜 Before the Siege</h3><p class="note">The story of Havenreach before the siege: the Warrens, the War of Blood and Iron, and how a boy named Vesper became the Ghost of High-Reach. Every chapter plays like a movie, then a battle, and gives you a <b>card you can only earn here</b>.</p><ul class="lorerules"><li>🛡️ <b>No walls in Lore.</b> Win by defeating every enemy. Enemies charge your heroes, and fallen heroes don’t come back this chapter.</li><li>⚔️ <b>Vesper fights every boss 1 on 1</b>, helped by <b>Ascendant</b> action cards, the highest rank in the game. Beat the boss to keep that Ascendant card forever. Ascendant cards can <b>only</b> be earned in Lore, and they <b>can’t be traded</b>.</li><li>🔥 <b>Vesper’s Darkness grows</b> as his story goes on. In Lore, reaching 10 doesn’t end the battle. The story goes on.</li></ul><p>Chapters complete: <b>'+done+' / '+LORE.length+'</b></p></div><ol class="loreline">';
+  var P = LP(), book = S.loreBook || "vesper";
+  var books = [["vesper","📜 Before the Siege","Vesper’s story"],["finn","🏹 Finn’s Story","Book 1: The Siege of Kingston"]];
+  var count = function(b){ var n = 0, d = 0; LORE.forEach(function(_, i){ if (loreBook(i) === b){ n++; if (P.done[i]) d++; } }); return d + "/" + n; };
+  var html = '<div class="lbtabs lorebooks">'+books.map(function(b){ return '<button type="button" class="chip'+(book===b[0]?" on":"")+'" data-a="lorebook" data-id="'+b[0]+'">'+b[1]+' <small>('+count(b[0])+')</small></button>'; }).join("")+'</div>';
+  if (book === "finn"){
+    html += '<div class="lorehead"><h3>🏹 Finn’s Story: The Siege of Kingston</h3><p class="note">Book 1, told from Finn’s side. Follow a ten-year-old from the Warrens as he becomes the Ghost’s apprentice: the syndicate, the king, the Gloomhollow Stalker, and the night the Silent Hand came for Kingston. Every chapter plays like a movie, then a battle, and gives you a <b>card you can only earn here</b>.</p>'+
+      '<ul class="lorerules"><li>🛡️ <b>No walls in Lore.</b> Win by defeating every enemy. Fallen heroes don’t come back this chapter.</li><li>🎬 Chapter 1 is open now. Finish a chapter to unlock the next one.</li></ul><p>Chapters complete: <b>'+count("finn")+'</b></p></div><ol class="loreline">';
+  } else {
+    html += '<div class="lorehead"><h3>📜 Before the Siege</h3><p class="note">The story of Havenreach before the siege: the Warrens, the War of Blood and Iron, and how a boy named Vesper became the Ghost of High-Reach. Every chapter plays like a movie, then a battle, and gives you a <b>card you can only earn here</b>.</p><ul class="lorerules"><li>🛡️ <b>No walls in Lore.</b> Win by defeating every enemy. Enemies charge your heroes, and fallen heroes don’t come back this chapter.</li><li>⚔️ <b>Vesper fights every boss 1 on 1</b>, helped by <b>Ascendant</b> action cards, the highest rank in the game. Beat the boss to keep that Ascendant card forever. Ascendant cards can <b>only</b> be earned in Lore, and they <b>can’t be traded</b>.</li><li>🔥 <b>Vesper’s Darkness grows</b> as his story goes on. In Lore, reaching 10 doesn’t end the battle. The story goes on.</li></ul><p>Chapters complete: <b>'+count("vesper")+'</b></p></div><ol class="loreline">';
+  }
   html += LORE.map(function(ch, i){
-    var open = loreOpen(i), d = P.done[i], c = CARDS[ch.card];
-    return '<li class="lorech'+(d?" done":"")+(open?"":" locked")+'"><span class="lnum">'+(d?"✓":(i+1))+'</span><div class="linfo"><p class="kicker">'+esc(ch.era)+'</p><h4>'+esc(ch.title)+'</h4>'+
+    if (loreBook(i) !== book) return "";
+    var open = loreOpen(i), d = P.done[i], c = CARDS[ch.card], n = loreNum(i);
+    return '<li class="lorech'+(d?" done":"")+(open?"":" locked")+'"><span class="lnum">'+(d?"✓":n)+'</span><div class="linfo"><p class="kicker">'+esc(ch.era)+'</p><h4>'+esc(ch.title)+'</h4>'+
       '<p class="note">Reward: <b>'+esc(c.name)+'</b>'+(ch.asc?' + <b class="asctxt">✦ '+esc(CARDS[ch.asc].name)+'</b>':'')+(d?' ✓ earned':'')+'</p></div><div class="lbtns">'+
-      (open ? '<button type="button" class="btn small" data-a="lorego" data-id="'+i+'">'+(d?"🎬 Play again":"🎬 Watch & play")+'</button>'+(d?' <button type="button" class="btn small ghost" data-a="loreread" data-id="'+i+'">Watch the ending</button>':'') : '<span class="note">🔒 Finish chapter '+i+' first</span>')+'</div></li>';
+      (open ? '<button type="button" class="btn small" data-a="lorego" data-id="'+i+'">'+(d?"🎬 Play again":"🎬 Watch & play")+'</button>'+(d?' <button type="button" class="btn small ghost" data-a="loreread" data-id="'+i+'">Watch the ending</button>':'') : '<span class="note">🔒 Finish chapter '+(n-1)+' first</span>')+'</div></li>';
   }).join("") + '</ol>';
-  html += '<div class="trsec ascsec"><h4>✦ Ascendant cards</h4><p class="note">The best cards in the game. Each one is earned by beating Vesper’s 1-on-1 boss fight in a chapter. Only Lore gives them, and they can’t be traded.</p><div class="row offer lorecards">'+ASCENDANT.map(function(id, k){ return P.done[k] ? cardHTML(id) : '<div class="card hidden-card ascl">✦<span class="cname">Chapter '+(k+1)+' boss</span></div>'; }).join("")+'</div></div>';
-  html += '<div class="trsec"><h4>📜 Lore cards</h4><div class="row offer lorecards">'+LORE_CARDS.map(function(id, i){ return P.done[i] ? cardHTML(id) : '<div class="card hidden-card">'+ICON.lock+'<span class="cname">Chapter '+(i+1)+'</span></div>'; }).join("")+'</div></div>';
-  var found = CODEX.filter(function(e){ return P.done[e[0]]; });
-  html += '<div class="trsec"><h4>📖 Lore Codex ('+found.length+' / '+CODEX.length+')</h4><p class="note">Finish chapters to fill in the history of Havenreach.</p><div class="codex">'+
-    CODEX.map(function(e){ return P.done[e[0]] ? '<details class="codexe"><summary>'+esc(e[1])+'</summary><p>'+esc(e[2])+'</p></details>' : '<div class="codexe locked">🔒 ??? <small>(Chapter '+(e[0]+1)+')</small></div>'; }).join("")+'</div></div>';
+  if (book === "vesper") html += '<div class="trsec ascsec"><h4>✦ Ascendant cards</h4><p class="note">The best cards in the game. Each one is earned by beating Vesper’s 1-on-1 boss fight in a chapter. Only Lore gives them, and they can’t be traded.</p><div class="row offer lorecards">'+ASCENDANT.map(function(id, k){ return P.done[k] ? cardHTML(id) : '<div class="card hidden-card ascl">✦<span class="cname">Chapter '+(k+1)+'</span></div>'; }).join("")+'</div></div>';
+  html += '<div class="trsec"><h4>📜 Lore cards</h4><div class="row offer lorecards">'+LORE_CARDS.map(function(id, i){ if (loreBook(i) !== book) return ""; return P.done[i] ? cardHTML(id) : '<div class="card hidden-card">'+ICON.lock+'<span class="cname">Chapter '+loreNum(i)+'</span></div>'; }).join("")+'</div></div>';
+  var codex = CODEX.filter(function(e){ return loreBook(e[0]) === book; }), found = codex.filter(function(e){ return P.done[e[0]]; });
+  html += '<div class="trsec"><h4>📖 Lore Codex ('+found.length+' / '+codex.length+')</h4><p class="note">Finish chapters to fill in the history of Havenreach.</p><div class="codex">'+
+    codex.map(function(e){ return P.done[e[0]] ? '<details class="codexe"><summary>'+esc(e[1])+'</summary><p>'+esc(e[2])+'</p></details>' : '<div class="codexe locked">🔒 ??? <small>(Chapter '+loreNum(e[0])+')</small></div>'; }).join("")+'</div></div>';
   return html;
 }
 function loreWin(r){
@@ -3961,10 +4289,10 @@ function loreWin(r){
 function vLoreEnd(){
   var r = S.run, i = r.lore - 1, ch = LORE[i], won = S.result === "won";
   if (!won){ var LWv = ch.waves[Math.min(r.wave, ch.waves.length-1)], duelLost = !!LWv.duel;
-    return '<section class="panel end"><p class="kicker">📜 Chapter '+(i+1)+' · '+esc(ch.title)+' · Part '+(r.wave+1)+'</p><h2>'+(duelLost ? 'Vesper falls… this time' : (S.result === "lost-dark" ? 'The darkness wins… this time' : 'Your army has fallen'))+'</h2>'+
+    return '<section class="panel end"><p class="kicker">'+(loreBook(i) === "finn" ? "🏹" : "📜")+' Chapter '+loreNum(i)+' · '+esc(ch.title)+' · Part '+(r.wave+1)+'</p><h2>'+(duelLost ? 'Vesper falls… this time' : (S.result === "lost-dark" ? 'The darkness wins… this time' : 'Your army has fallen'))+'</h2>'+
       '<p class="story">'+(duelLost ? 'Every legend loses a fight sometimes. Use your Ascendant actions wisely: Shadow Veil blocks a whole turn of attacks, and Unbroken heals Vesper to full.' : 'Every legend falls down sometimes. Try this part again!')+'</p>'+
       '<div class="row"><button type="button" class="btn big" data-a="loreretry" data-id="'+i+'">'+(duelLost ? '⚔️ Try the 1-on-1 again' : 'Try this part again')+'</button> <button type="button" class="btn ghost" data-a="lorego" data-id="'+i+'">Restart the chapter</button> <button type="button" class="link" data-a="loreback">Back to the timeline</button></div></section>'; }
-  return '<section class="panel end loreend"><p class="kicker">📜 Chapter '+(i+1)+' complete</p><h2>'+esc(ch.title)+'</h2>'+
+  return '<section class="panel end loreend"><p class="kicker">'+(loreBook(i) === "finn" ? "🏹 Finn’s Story · " : "📜 ")+'Chapter '+loreNum(i)+' complete</p><h2>'+esc(ch.title)+'</h2>'+
     (r.loreFirst ? '<p class="legend-banner">New cards earned! They’re in your Reserve, and only Lore can give them.</p><div class="row offer">'+cardHTML(ch.card)+(ch.asc ? cardHTML(ch.asc) : '')+'</div>'+(ch.asc ? '<p class="ascnote">✦ <b>'+esc(CARDS[ch.asc].name)+'</b> is an <b>Ascendant</b> card, the highest rank in the game.</p>' : '')+'<p class="glory-earned">'+ICON.coin+' <b>+100 Silver</b> · '+ICON.star+' <b>+25 Glory</b> · New entries in the Lore Codex</p>' : '<p class="note">You already earned this chapter’s cards.</p>')+
     '<button type="button" class="btn big" data-a="loreread" data-id="'+i+'">🎬 Watch the ending</button></section>';
 }
@@ -4695,7 +5023,7 @@ function vBattle(){
   var incTxt = b.hazard==="fog" && inc ? "The fog hides what’s coming." : inc ? "Next turn: "+inc+" more enem"+(inc===1?"y arrives":"ies arrive")+"." : "No more enemies are coming. Finish them!";
   return '<section class="battle"><div class="topline"><p class="kicker">'+waveLabel(r)+' · '+esc(W.name)+' · Turn '+b.turn+'</p>'+
     '<div class="topbtns">'+(CFG.soundOff?'':'<button type="button" class="iconbtn" data-a="sfx" aria-label="Sound effects '+(progress.settings.sfx?"on":"off")+'" aria-pressed="'+progress.settings.sfx+'">'+ICON.sound+'</button><button type="button" class="iconbtn" data-a="music" aria-label="Music '+(progress.settings.music?"on":"off")+'" aria-pressed="'+progress.settings.music+'">'+ICON.music+'</button>')+'<button type="button" class="link" data-a="savebox">Save</button><button type="button" class="link" data-a="help">'+(S.help?"Hide":"How to play")+'</button></div></div>'+
-    devBar()+tutBox()+(S.help?howTo():"")+statusBar()+
+    devBar()+tutBox()+tipBox()+(S.help?howTo():"")+statusBar()+
     (b.hazard?'<p class="hazard hz-'+b.hazard+'"><b>'+HAZARD[b.hazard][0]+':</b> '+HAZARD[b.hazard][1]+'</p>':'')+
     (b.wallShield?'<p class="hazard hz-shield"><b>Shielded:</b> the Walls take no damage this turn.</p>':'')+
     '<p class="incoming">'+incTxt+'</p>'+
@@ -4765,7 +5093,7 @@ function render(){
     return;
   }
   if (S.screen === "title" && !S.loginChecked && !S.run){ S.loginChecked = true; if (!loginState().claimed && CFG.leaderboardUrl && cloudState().code) S.loginOpen = true; }
-  app.innerHTML = (S.dev.gate ? devGate() : "") + (S.artView ? artViewer() : "") + (S.saveOpen ? saveBox() : "") + (S.logoffOpen ? logoffBox() : "") + (S.duelShow ? duelViewer() : "") + (S.match ? arenaBox() : "") + (S.avatarOpen ? avatarBox() : "") + (S.loginOpen ? loginBox() : "") + (S.loreView ? loreScene() : "") + {title:vTitle, draft:vDraft, road:vRoad, intro:vIntro, battle:vBattle, reward:vReward, end:vEnd, tutend:vTutEnd}[S.screen]();
+  app.innerHTML = (S.dev.gate ? devGate() : "") + (S.artView ? artViewer() : "") + (S.saveOpen ? saveBox() : "") + (S.logoffOpen ? logoffBox() : "") + (S.duelShow ? duelViewer() : "") + (S.match ? arenaBox() : "") + (S.screen === "title" && !S.loginOpen ? (featCheck(), featBox()) : "") + (S.avatarOpen ? avatarBox() : "") + (S.loginOpen ? loginBox() : "") + (S.loreView ? loreScene() : "") + {title:vTitle, draft:vDraft, road:vRoad, intro:vIntro, battle:vBattle, reward:vReward, end:vEnd, tutend:vTutEnd}[S.screen]();
 }
 
 /* ---------- run flow ---------- */
@@ -5226,9 +5554,16 @@ app.addEventListener("click", function(ev){
   if (a === "pvlane"){ pvLane(t.getAttribute("data-side"), i); return; }
   if (a === "pvundo"){ if (S.match){ S.match.plan.pop(); S.match.pick = -1; S.match.msg = ""; render(); } return; }
   if (a === "pvend"){ arSend(false); return; }
+  if (a === "lorebook"){ S.loreBook = id; render(); return; }
+  if (a === "tablocked"){ var lf = featOf(id); toast("🔒 " + (lf ? lf.how : "Keep playing") + " to unlock this.", ""); return; }
+  if (a === "featclose"){ S.featNew = null; render(); return; }
+  if (a === "featgo"){ S.featNew = null; S.tab = id; render(); return; }
+  if (a === "tipok"){ progress.tips = progress.tips || {}; progress.tips[S.tipNow] = 1; save(); render(); return; }
+  if (a === "tipoff"){ progress.settings.noTips = true; save(); render(); return; }
+  if (a === "arrejoin"){ if (S.arHidden) delete S.arHidden[id]; arOpen(id, i); return; }
   if (a === "arquit"){ if (S.match && window.confirm("Give up this duel? Your opponent wins.")) arForfeit(true); return; }
   if (a === "arclaim"){ arForfeit(false); return; }
-  if (a === "arleave"){ var MM = S.match; if (MM && MM.data && MM.data.status === "accepted" && !pvRun(MM.data, MM.side).over){ if (!window.confirm("Leave the duel? You’ll lose it.")) return; arForfeit(true); return; } arClose(); return; }
+  if (a === "arleave"){ var MM = S.match; if (MM && MM.data && pvLive(MM.data) && !pvRun(MM.data, MM.side).over){ if (!window.confirm("Leave the duel? You’ll lose it.")) return; arForfeit(true); return; } arClose(); return; }
   if (a === "duelacc"){ duelAnswer(id, "accept"); return; }
   if (a === "dueldec"){ duelAnswer(id, "decline"); return; }
   if (a === "duelskip"){ if (S.duelShow) S.duelShow.skip = true; return; }
