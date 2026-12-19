@@ -1,0 +1,29 @@
+{
+  "name": "Siege of Kingston: Defend the Walls",
+  "short_name": "Kingston",
+  "description": "A deck-building strategy game based on the novel Siege of Kingston.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15121a",
+  "theme_color": "#15121a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
