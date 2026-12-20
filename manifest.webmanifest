@@ -1,7 +1,7 @@
 {
-  "name": "Siege of Kingston: Defend the Walls",
-  "short_name": "Kingston",
-  "description": "A deck-building strategy game based on the novel Siege of Kingston.",
+  "name": "Havenreach Legends",
+  "short_name": "Havenreach",
+  "description": "A deck-building strategy game set in the world of the Chronicles of Havenreach, featuring the Siege of Kingston.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
