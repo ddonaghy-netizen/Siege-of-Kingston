@@ -2802,6 +2802,7 @@ function openFullArtPack(run, rng){
 /* ===== UI ===== */
 (function(){
 var CFG = window.SOK_CONFIG || {};
+var GAME_BUILD = "2026-12-20";
 var BUILTIN_SERVER = "https://script.google.com/macros/s/AKfycbxZX4bu7-xGYgsltpKiFBfOqpaNDEnZkMyXEF5UT9MkPC5oouQYZqgFO23Ti4OwkEk_0g/exec";   /* your class server (Apps Script /exec link) goes here */
 if (!CFG.leaderboardUrl && BUILTIN_SERVER) CFG.leaderboardUrl = BUILTIN_SERVER;
 var SESSION_START = Date.now();
@@ -4034,7 +4035,11 @@ function arPoll(){
 function arApply(d){
   var M = S.match; if (!M || !d) return;
   if (!d.ok){ if (d.error === "no-duel" || d.error === "not-yours"){ M.msg = "This duel isn’t on the class server any more."; render(); } return; }
-  if (!d.moves || !d.status){ M.msg = "The class server needs its newest update before live duels can start. (Teacher: paste the newest Code.gs into Apps Script, then Deploy › Manage deployments › ✏️ › New version › Deploy.)"; render(); return; }
+  if (!d.moves || !d.status){
+    var sid = (CFG.leaderboardUrl.match(/\/s\/([^\/]+)/) || [,"?"])[1];
+    M.msg = "The class server needs its newest update before live duels can start. (Teacher: paste the newest Code.gs into Apps Script, then Deploy › Manage deployments › ✏️ › New version › Deploy.) Server in use: " + sid.slice(0, 10) + "…" + sid.slice(-6) + (M.srvVer ? ", version " + M.srvVer : "") + ". Game build: " + GAME_BUILD + ".";
+    if (!M.srvAsk){ M.srvAsk = 1; sokGet("action=ping", function(v){ if (S.match === M && v){ M.srvVer = v.version || "old (no number)"; arApply(d); } }); }
+    render(); return; }
   /* still waiting for the accept to reach the server: send it again every 15 seconds */
   if (d.status === "waiting" && d.side === 1){ var cc = cloudState(); if (!M.accAt || Date.now() - M.accAt > 15000){ M.accAt = Date.now(); sokSend({action:"duelanswer", code:cc.code, id:M.id, answer:"accept", deck:pvDeck()}); } }
   var old = M.data, oldKey = old ? [old.moves.length, old.ready.join(), old.ff, old.status].join("|") : "", key = [d.moves.length, d.ready.join(), d.ff, d.status].join("|");
