@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siege of Kingston: Defend the Walls</title>
+<title>Havenreach Legends</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15121a">
 <link rel="icon" href="icon-192.png">
@@ -3627,7 +3627,7 @@ function vTitle(){
   if (!featOpen(S.tab)) S.tab = "play";
   var tabs = '<div class="tabs" role="tablist">'+TABS.concat(S.dev.on && CFG.leaderboardUrl ? [["teacher","🍎 Teacher"]] : []).concat(S.dev.on ? [["dev","Developer"]] : []).map(function(t){ return '<button type="button" role="tab" aria-selected="'+(S.tab===t[0])+'" class="tab'+(S.tab===t[0]?" on":"")+(featOpen(t[0])?"":" locked")+'" data-a="'+(featOpen(t[0])?"tab":"tablocked")+'" data-id="'+t[0]+'"'+(featOpen(t[0])?'':' aria-disabled="true" title="'+esc((featOf(t[0])||{}).how||"")+'"')+'>'+(featOpen(t[0])?'':'🔒 ')+t[1]+(t[0]==="trade" && tradeBadge() ? ' <span class="trbadge">'+tradeBadge()+'</span>' : '')+(t[0]==="class" && classBadge() ? ' <span class="trbadge">'+classBadge()+'</span>' : '')+'</button>'; }).join("")+'</div>';
   var body = {play:tPlay, life:tLife, heroes:tHeroes, collection:tCollection, binder:tBinder, leaderboard:tLeaderboard, teacher:(S.dev.on?tTeacher:tPlay), trade:tTrade, class:tClass, lore:tLore, achievements:tAch, guide:tGuide, legends:tLegends, settings:tSettings, dev:(S.dev.on?tDev:tPlay)}[S.tab]();
-  return '<section class="title"><div class="titleart"><div class="tt-img" role="img" aria-label="Finn and Vesper watch fire rain down on Kingston from the snowy walls"></div>'+embers()+'<div class="tt-text"><p class="kicker" data-a="devtap">Chronicles of Havenreach</p><h1>Siege of Kingston</h1><p class="sub">Defend the Walls · a deck-building strategy game</p></div></div><div class="title-top"><div>'+playerChip()+'</div>'+
+  return '<section class="title"><div class="titleart"><div class="tt-img" role="img" aria-label="Finn and Vesper watch fire rain down on Kingston from the snowy walls"></div>'+embers()+'<div class="tt-text"><p class="kicker" data-a="devtap">Chronicles of Havenreach</p><h1>Havenreach Legends</h1><p class="sub">Featuring the Siege of Kingston · a deck-building strategy game</p></div></div><div class="title-top"><div>'+playerChip()+'</div>'+
     '<div class="wallet"><button type="button" class="btn small dailybtn'+(loginState().claimed?'':' ready')+'" data-a="loginopen">🌅 Daily'+(loginState().claimed?'':' reward!')+'</button><button type="button" class="btn small savebtn" data-a="savebox">Save my progress</button><button type="button" class="btn small ghost iconbtn" data-a="redopen" title="Redeem a code" aria-label="Redeem a code">🎁</button><button type="button" class="btn small ghost iconbtn" data-a="optopen" title="Options" aria-label="Options">⚙️</button><div class="glorybox">'+ICON.star+'<span><b>'+progress.glory+'</b> Glory</span></div><div class="glorybox silverbox">'+ICON.coin+'<span><b>'+progress.silver+'</b> Silver</span></div></div></div>'+tabs+'<div class="tabbody">'+body+'</div></section>';
 }
 var EVENTS = [
@@ -4741,7 +4741,7 @@ function printCardHTML(id){
     '<div class="pc-art'+(a?' art-'+a:'')+'" style="background-position:'+(a?(ART_POS[a]||"center 20%"):"center")+'">'+(a?'':crest(id,60))+'</div>'+
     '<div class="pc-type">'+esc(RNAME[c.rarity])+' '+(st?"Unit":"Tactic")+(c.title?' · '+esc(c.title):'')+'</div>'+body+
     (traits?'<div class="pc-traits">'+esc(traits)+'</div>':'')+(text?'<div class="pc-text">'+text+'</div>':'')+
-    '<div class="pc-flav">“'+esc(c.flavor||"")+'”</div><div class="pc-foot">Siege of Kingston · Chronicles of Havenreach</div></div>';
+    '<div class="pc-flav">“'+esc(c.flavor||"")+'”</div><div class="pc-foot">Havenreach Legends · Chronicles of Havenreach</div></div>';
 }
 function doPrint(){
   var ids = Object.keys(S.printSel||{}); if (!ids.length) return;
@@ -5462,7 +5462,7 @@ function devTopUp(){ if (S.dev && S.dev.on && S.dev.courage && S.run && S.run.ba
   if (progress.settings && progress.settings.noSplash) return;
   try { if (sessionStorage.getItem("sok-splash")) return; sessionStorage.setItem("sok-splash", "1"); } catch(e){}
   var calm = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || !!(progress.settings && progress.settings.calm);
-  var sp = document.createElement("div"); sp.id = "soksplash"; sp.setAttribute("role", "img"); sp.setAttribute("aria-label", "Havenreach Studios presents Siege of Kingston");
+  var sp = document.createElement("div"); sp.id = "soksplash"; sp.setAttribute("role", "img"); sp.setAttribute("aria-label", "Havenreach Studios presents Havenreach Legends");
   sp.innerHTML = '<div class="mv-img sc-studio spbg"></div><div class="spshade"></div>'+
     '<div class="spbook" aria-hidden="true"><div class="spinside l"></div><div class="spinside r"></div>'+
       '<div class="spleaf" style="--d:0"></div><div class="spleaf" style="--d:1"></div><div class="spleaf" style="--d:2"></div>'+
@@ -5527,10 +5527,10 @@ function redeemBox(){
 }
 function creditsBox(){
   return '<div class="lightbox" role="dialog" aria-modal="true" aria-label="Credits"><div class="lb-back" data-a="credclose"></div><div class="savepanel credpanel">'+
-    '<p class="kicker">Havenreach Studios</p><h3>Siege of Kingston</h3><p class="note">Defend the Walls</p>'+
+    '<p class="kicker">Havenreach Studios</p><h3>Havenreach Legends</h3><p class="note">Featuring the Siege of Kingston</p>'+
     '<p><b>Story &amp; game by</b><br>Donald Donaghy, author of <i>Siege of Kingston</i> (Chronicles of Havenreach, Book 1)</p>'+
     '<p><b>Made with</b><br>Claude (Anthropic) for code, Gemini for art</p>'+
-    '<p class="note">Thank you for defending Kingston!</p><button type="button" class="btn" data-a="credclose">Close</button></div></div>';
+    '<p class="note">Thank you for playing!</p><button type="button" class="btn" data-a="credclose">Close</button></div></div>';
 }
 function menuButtons(){
   return '<div class="menubtns"><button type="button" class="mbtn" data-a="redopen"><span>🎁</span>Redeem a code</button><button type="button" class="mbtn" data-a="optopen"><span>⚙️</span>Options</button><button type="button" class="mbtn" data-a="credopen"><span>📜</span>Credits</button></div>';
@@ -5541,7 +5541,7 @@ function render(){
   setTimeout(function(){ var g = document.getElementById("devcode"); if (g && document.activeElement !== g) g.focus(); }, 0);
   if (S.artView) setTimeout(function(){ var lc = document.getElementById("lbclose"); if (lc) lc.focus(); }, 0);
   if (CFG.leaderboardUrl && !cloudState().code && S.screen === "title" && !S.dev.on){
-    app.innerHTML = (S.dev.gate ? devGate() : "") + '<section class="panel gatepanel"><div class="gateart" role="img" aria-label="Finn and Vesper on the walls of Kingston"></div><p class="kicker" data-a="devtap">Chronicles of Havenreach</p><h1>Siege of Kingston</h1><p class="story">Welcome! Type your first name and last initial to start. You’ll get a code that keeps your progress.</p>'+cloudSection()+menuButtons()+'</section>' + (S.optOpen ? optionsBox() : "") + (S.redOpen ? redeemBox() : "") + (S.credOpen ? creditsBox() : "");
+    app.innerHTML = (S.dev.gate ? devGate() : "") + '<section class="panel gatepanel"><div class="gateart" role="img" aria-label="Finn and Vesper on the walls of Kingston"></div><p class="kicker" data-a="devtap">Chronicles of Havenreach</p><h1>Havenreach Legends</h1><p class="story">Welcome! Type your first name and last initial to start. You’ll get a code that keeps your progress.</p>'+cloudSection()+menuButtons()+'</section>' + (S.optOpen ? optionsBox() : "") + (S.redOpen ? redeemBox() : "") + (S.credOpen ? creditsBox() : "");
     setTimeout(function(){ var n = document.getElementById("pl_name"); if (n && !document.activeElement.id) n.focus(); }, 0);
     return;
   }
@@ -5658,7 +5658,7 @@ S.locked = false;
 function showLock(all){
   var el = document.getElementById("soklock");
   if (!el){ el = document.createElement("div"); el.id = "soklock"; el.setAttribute("role", "alertdialog"); el.setAttribute("aria-modal", "true"); document.body.appendChild(el); }
-  el.innerHTML = '<div class="lockcard"><div class="lockicon" aria-hidden="true">⏸️</div><h2>Game paused by your teacher</h2><p>'+(all ? "Siege of Kingston is paused for the whole class right now." : "Your teacher has paused your game for now.")+'</p><p class="note">Your progress is saved. The game will open again by itself when your teacher unpauses it.</p></div>';
+  el.innerHTML = '<div class="lockcard"><div class="lockicon" aria-hidden="true">⏸️</div><h2>Game paused by your teacher</h2><p>'+(all ? "Havenreach Legends is paused for the whole class right now." : "Your teacher has paused your game for now.")+'</p><p class="note">Your progress is saved. The game will open again by itself when your teacher unpauses it.</p></div>';
   el.style.display = "flex"; narrStop(); try { clearInterval(MV.timer); } catch(e){}
 }
 function showDeleted(){
