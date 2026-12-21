@@ -9,6 +9,7 @@
  *   Trades       - card trades between players
  *   Raid         - the Class Raid Boss: everyone's damage, round by round
  *   Duels        - head-to-head duels between players
+ *   Suggestions  - ideas and bug reports students send from the Suggestion box
  * The Players tab also shows each student's House.
  *
  * This file lives on GitHub next to index.html. The small Code.gs in Apps Script loads it,
@@ -47,8 +48,10 @@ function SOK_doGet(e) {
     else if (p.action === "online") out = online_();
     else if (p.action === "trades") out = trades_(p.code);
     else if (p.action === "class") out = classInfo_(p.code);
+    else if (p.action === "suggestions") out = teacher_(p.key) ? suggestions_() : { ok: false, error: "teacher" };
+    else if (p.action === "sugmark") out = teacher_(p.key) ? sugMark_(p.row, p.status) : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 11 };
+    else out = { ok: true, server: "Siege of Kingston", version: 12 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -69,6 +72,7 @@ function SOK_doPost(e) {
     if (b.action === "raid") raidHit_(b);
     if (b.action === "duel") duelOffer_(b);
     if (b.action === "duelanswer") duelAnswer_(b);
+    if (b.action === "suggest") suggest_(b);
   } catch (err) {
     return send_({ ok: false, detail: String(err && err.message || err) });
   } finally {
@@ -535,4 +539,50 @@ function duels_(code) {
       fromDeck: JSON.parse(r[8] || "[]"), toDeck: JSON.parse(r[9] || "[]"), seed: Number(r[10]) || 1 });
   });
   return out;
+}
+
+/* ---------- Suggestion box ---------- */
+var SUGGEST = "Suggestions";
+var SUG_KINDS = ["Idea", "Card idea", "Story idea", "Bug"];
+function suggestTab_() { return tab_(SUGGEST, ["Sent", "Name", "Code", "Type", "Suggestion", "Status"]); }
+function sugText_(s, max) {
+  s = String(s || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  if (/^[=+\-@]/.test(s)) s = "'" + s; /* never let a suggestion run as a spreadsheet formula */
+  return s;
+}
+function suggest_(b) {
+  var code = cleanCode_(b.code), name = cleanName_(b.name), text = sugText_(b.text, 500);
+  if (code.length < 4 || !name || text.length < 3 || isDeleted_(code)) return;
+  var kind = SUG_KINDS.indexOf(b.kind) >= 0 ? b.kind : "Idea";
+  var sh = suggestTab_(), last = sh.getLastRow(), today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd"), count = 0;
+  if (last >= 2) {
+    var start = Math.max(2, last - 300);
+    sh.getRange(start, 1, last - start + 1, 3).getValues().forEach(function (r) {
+      var d = r[0] instanceof Date ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), "yyyy-MM-dd") : String(r[0]).slice(0, 10);
+      if (String(r[2]) === showCode_(code) && d === today) count++;
+    });
+  }
+  if (count >= 5) return; /* 5 a day per student keeps the box readable */
+  sh.appendRow([new Date(), name, showCode_(code), kind, text, "New"]);
+}
+function suggestions_() {
+  var sh = suggestTab_(), last = sh.getLastRow(), list = [];
+  if (last >= 2) {
+    var start = Math.max(2, last - 99);
+    sh.getRange(start, 1, last - start + 1, 6).getValues().forEach(function (r, i) {
+      if (String(r[5]) === "Hidden") return;
+      list.push({ row: start + i, sent: r[0] instanceof Date ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), "MMM d, h:mm a") : String(r[0]),
+        name: String(r[1]), kind: String(r[3]), text: String(r[4]).replace(/^'/, ""), status: String(r[5] || "New") });
+    });
+  }
+  list.reverse();
+  return { ok: true, suggestions: list };
+}
+function sugMark_(row, status) {
+  row = parseInt(row, 10);
+  if (["New", "Planned", "Done", "Hidden"].indexOf(status) < 0) return { ok: false };
+  var sh = suggestTab_();
+  if (!(row >= 2 && row <= sh.getLastRow())) return { ok: false };
+  sh.getRange(row, 6).setValue(status);
+  return { ok: true };
 }
