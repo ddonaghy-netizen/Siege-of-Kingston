@@ -10,6 +10,7 @@
  *   Raid         - the Class Raid Boss: everyone's damage, round by round
  *   Duels        - head-to-head duels between players
  *   Suggestions  - ideas and bug reports students send from the Suggestion box
+ *   Moot         - damage each student dealt in the Dragon-Moot class event
  * The Players tab also shows each student's House.
  *
  * This file lives on GitHub next to index.html. The small Code.gs in Apps Script loads it,
@@ -48,10 +49,12 @@ function SOK_doGet(e) {
     else if (p.action === "online") out = online_();
     else if (p.action === "trades") out = trades_(p.code);
     else if (p.action === "class") out = classInfo_(p.code);
+    else if (p.action === "mootstart") out = teacher_(p.key) ? mootStart_(p.hp, p.days) : { ok: false, error: "teacher" };
+    else if (p.action === "mootstop") out = teacher_(p.key) ? mootStop_() : { ok: false, error: "teacher" };
     else if (p.action === "suggestions") out = teacher_(p.key) ? suggestions_() : { ok: false, error: "teacher" };
     else if (p.action === "sugmark") out = teacher_(p.key) ? sugMark_(p.row, p.status) : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 12 };
+    else out = { ok: true, server: "Siege of Kingston", version: 13 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -73,6 +76,7 @@ function SOK_doPost(e) {
     if (b.action === "duel") duelOffer_(b);
     if (b.action === "duelanswer") duelAnswer_(b);
     if (b.action === "suggest") suggest_(b);
+    if (b.action === "moothit") mootHit_(b);
   } catch (err) {
     return send_({ ok: false, detail: String(err && err.message || err) });
   } finally {
@@ -368,7 +372,7 @@ function trades_(code) {
 /* ---------- class info: houses, raid boss and duels in one request ---------- */
 function classInfo_(code) {
   code = cleanCode_(code);
-  return { ok: true, me: pid_(code), houses: houses_(), raid: raidState_(code), duels: duels_(code), duelsOn: duelsOn_() };
+  return { ok: true, me: pid_(code), houses: houses_(), raid: raidState_(code), duels: duels_(code), duelsOn: duelsOn_(), moot: mootState_(code) };
 }
 
 /* ---------- houses ---------- */
@@ -585,4 +589,52 @@ function sugMark_(row, status) {
   if (!(row >= 2 && row <= sh.getLastRow())) return { ok: false };
   sh.getRange(row, 6).setValue(status);
   return { ok: true };
+}
+
+/* ---------- Dragon-Moot: a class event the teacher starts from the Teacher tab ----------
+ * The whole class fights one dragon. Each student can send 3 fights a day (up to 400 damage each).
+ * If the class brings it down before time runs out, everyone who hit it gets a reward. */
+function mootTab_() { return tab_("Moot", ["Event", "Name", "Code", "Damage", "Fights today", "Last hit"]); }
+function mootProps_() {
+  var raw = PropertiesService.getScriptProperties().getProperty("MOOT"), st = null;
+  try { st = JSON.parse(raw || "null"); } catch (err) {}
+  return st || { on: false };
+}
+function mootSave_(st) { PropertiesService.getScriptProperties().setProperty("MOOT", JSON.stringify(st)); }
+function mootStart_(hp, days) {
+  hp = Math.max(200, Math.min(50000, Math.floor(Number(hp) || 6000)));
+  days = Math.max(1, Math.min(14, Math.floor(Number(days) || 7)));
+  var st = { on: true, id: "m" + Date.now(), max: hp, dmg: 0, beaten: false, started: Date.now(), ends: Date.now() + days * 86400000 };
+  mootSave_(st);
+  return { ok: true, moot: mootState_("") };
+}
+function mootStop_() { var st = mootProps_(); st.on = false; mootSave_(st); return { ok: true, moot: mootState_("") }; }
+function mootHit_(b) {
+  var code = cleanCode_(b.code), name = cleanName_(b.name), dmg = Math.max(0, Math.min(400, Math.floor(Number(b.dmg) || 0)));
+  if (code.length < 4 || !name || !dmg || isDeleted_(code)) return;
+  /* doPost already holds the script lock, so two hits can't clash */
+  {
+    var st = mootProps_(); if (!st.on || st.beaten || Date.now() > st.ends) return;
+    var sh = mootTab_(), last = sh.getLastRow(), row = 0, today = new Date().toDateString();
+    if (last >= 2) { var rows = sh.getRange(2, 1, last - 1, 6).getValues(); for (var i = 0; i < rows.length; i++) if (String(rows[i][0]) === st.id && cleanCode_(rows[i][2]) === code) { row = i + 2; break; } }
+    if (row) {
+      var r = sh.getRange(row, 1, 1, 6).getValues()[0], n = new Date(r[5]).toDateString() === today ? Number(r[4]) || 0 : 0;
+      if (n >= 3) return; /* 3 fights a day */
+      sh.getRange(row, 4, 1, 3).setValues([[Number(r[3]) + dmg, n + 1, new Date()]]);
+    } else sh.appendRow([st.id, name, showCode_(code), dmg, 1, new Date()]);
+    st.dmg += dmg; if (st.dmg >= st.max) { st.dmg = st.max; st.beaten = true; }
+    mootSave_(st);
+  }
+}
+function mootState_(code) {
+  var st = mootProps_(); if (!st.id) return { on: false };
+  var live = st.on && (st.beaten || Date.now() <= st.ends);
+  var sh = mootTab_(), last = sh.getLastRow(), top = {}, mine = 0;
+  if (last >= 2) sh.getRange(2, 1, last - 1, 4).getValues().forEach(function (r) {
+    if (String(r[0]) !== st.id) return;
+    top[r[1]] = (top[r[1]] || 0) + Number(r[3]);
+    if (code && cleanCode_(r[2]) === code) mine += Number(r[3]);
+  });
+  var list = Object.keys(top).map(function (n) { return { name: n, dmg: top[n] }; }).sort(function (a, b) { return b.dmg - a.dmg; }).slice(0, 3);
+  return { on: live, id: st.id, max: st.max, dmg: st.dmg, beaten: !!st.beaten, ends: st.ends, myDmg: mine, top: list };
 }
