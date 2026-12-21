@@ -1224,6 +1224,16 @@ button.arunit{cursor:pointer}
 #soksplash.sp-name .spline{opacity:.9;transform:none}
 #soksplash .sppres{font-family:Georgia,serif;font-style:italic;font-size:clamp(16px,2.4vw,22px);letter-spacing:.3em;color:#e9dcc4;opacity:0;transition:opacity 1.1s ease}
 #soksplash.sp-pres .sppres{opacity:.95}
+#soksplash .sptitle{margin-top:14px;font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:clamp(36px,7.6vw,80px);line-height:1.05;text-transform:uppercase;
+  background:linear-gradient(100deg,#9a6812 0%,#f2d27a 30%,#fff6d6 45%,#f2d27a 60%,#9a6812 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #4a2c08) drop-shadow(0 0 26px rgba(242,190,90,.55));opacity:0;transform:scale(.7);letter-spacing:.4em;
+  transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.9,.3,1.2),letter-spacing 1.6s ease}
+#soksplash.sp-title .sptitle{opacity:1;transform:scale(1);letter-spacing:.06em;animation:sptshine 2.6s ease .9s forwards}
+@keyframes sptshine{to{background-position:0 0}}
+#soksplash .sprise{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;transition:opacity 1.4s ease}
+#soksplash .sprise.out{opacity:0}
+#soksplash.sp-rise .sptitle{transform:none;letter-spacing:.06em;transition:opacity 1.1s ease}
+#soksplash .sptitle small{display:block;font-size:.32em;letter-spacing:.5em;margin-bottom:.25em}
 #soksplash .spskip{position:absolute;right:18px;bottom:14px;font:13px system-ui,sans-serif;color:rgba(255,255,255,.5);opacity:0;transition:opacity .6s}
 #soksplash.sp-opening .spskip,#soksplash.sp-calm .spskip{opacity:1}
 #soksplash.sp-calm *{transition:none!important;animation:none!important}
@@ -6034,7 +6044,7 @@ function devTopUp(){ if (S.dev && S.dev.on && S.dev.courage && S.run && S.run.ba
       '<div class="spleaf img-bookpages" style="--d:0"></div><div class="spleaf img-bookpages" style="--d:1"></div><div class="spleaf img-bookpages" style="--d:2"></div>'+
       '<div class="spcover"><div class="spfront img-bookcover"><div class="spct"><small>Chronicles of</small>Havenreach<br>Legends</div></div><div class="spback img-bookpages"></div></div></div>'+
     '<div class="sptap">Tap to open the book</div>'+
-    '<div class="sptext"><div class="spline"></div><div class="spname">Havenreach Studios</div><div class="spline"></div><div class="sppres">presents</div></div><div class="spskip">Tap to skip</div>';
+    '<div class="sptext"><div class="spline"></div><div class="spname">Havenreach Studios</div><div class="spline"></div><div class="sppres">presents</div><div class="sptitle">Havenreach<br>Legends</div></div><div class="spskip">Tap to skip</div>';
   document.body.appendChild(sp);
   var gone = false, opened = false, timers = [];
   function at(ms, f){ timers.push(setTimeout(f, ms)); }
@@ -6044,6 +6054,7 @@ function devTopUp(){ if (S.dev && S.dev.on && S.dev.courage && S.run && S.run.ba
     else if (name === "thud"){ tone(70, .35, "sine", .16); noise(.12, .06); }
     else if (name === "page"){ tearNoise(.16, 2600, .07, 0, 5200); }
     else if (name === "magic"){ tearNoise(.7, 400, .05, 0, 2600); [523,659,784,1047,1319,1568].forEach(function(f,i){ tone(f, .5, "sine", .05, .15 + i*.09); }); }
+    else if (name === "title"){ tone(70, .6, "sine", .16); [196,262,330,392,523].forEach(function(f,i){ tone(f, 1.8, "triangle", .04, i*.06); }); tearNoise(.9, 500, .04, 0, 3000); }
     else if (name === "name"){ [262,392,523].forEach(function(f,i){ tone(f, 1.4, "triangle", .035, i*.04); }); }
   } catch(e){} }
   function open(){
@@ -6053,12 +6064,123 @@ function devTopUp(){ if (S.dev && S.dev.on && S.dev.courage && S.run && S.run.ba
     at(2000, function(){ sp.classList.add("sp-scene"); bookSfx("magic"); });
     at(3100, function(){ sp.classList.add("sp-name"); bookSfx("name"); });
     at(4500, function(){ sp.classList.add("sp-pres"); });
-    at(7600, end);
+    at(5500, rise);
+    at(10800, end);
+  }
+  /* ---- title sound: shimmering rise, then a big cinematic hit ---- */
+  var FXB = null;
+  function fxBus(){
+    var c = ac(); if (!c) return null;
+    if (FXB) return FXB;
+    var comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(c.destination);
+    var master = c.createGain(); master.gain.value = .9; master.connect(comp);
+    var dl = c.createDelay(1), fb = c.createGain(), wet = c.createGain(), lp = c.createBiquadFilter();
+    dl.delayTime.value = .21; fb.gain.value = .38; wet.gain.value = .32; lp.type = "lowpass"; lp.frequency.value = 3800;
+    master.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(comp);
+    var len = Math.floor(c.sampleRate * 3), nb = c.createBuffer(1, len, c.sampleRate), d = nb.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    FXB = { c: c, out: master, nb: nb }; return FXB;
+  }
+  function fxOsc(b, f, type, at, dur, vol, o){
+    o = o || {}; var c = b.c, t = c.currentTime + at, osc = c.createOscillator(), g = c.createGain(), node = g;
+    osc.type = type; osc.frequency.setValueAtTime(f, t); if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + (o.glide || dur));
+    if (o.detune) osc.detune.value = o.detune;
+    var atk = o.atk || .01;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + atk); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    osc.connect(g);
+    if (o.lp){ var f2 = c.createBiquadFilter(); f2.type = "lowpass"; f2.frequency.value = o.lp; g.connect(f2); node = f2; }
+    if (o.pan !== undefined && c.createStereoPanner){ var pn = c.createStereoPanner(); pn.pan.value = o.pan; node.connect(pn); node = pn; }
+    node.connect(b.out); osc.start(t); osc.stop(t + dur + .05);
+  }
+  function fxNoise(b, at, dur, vol, type, f1, f2, atk){
+    var c = b.c, t = c.currentTime + at, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = b.nb; f.type = type; f.frequency.setValueAtTime(f1, t); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (atk || .02)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(b.out); s.start(t); s.stop(t + dur + .05);
+  }
+  function titleFx(part){
+    if (!progress.settings.sfx) return;
+    try {
+      var b = fxBus(); if (!b) return;
+      if (part === "rise"){
+        fxNoise(b, 0, 2.3, .17, "bandpass", 350, 6500, 1.6);                    // magic wind sweeping upward
+        fxOsc(b, 196, "sine", 0, 2.2, .09, { to: 784, glide: 2.1, atk: 1.2 });   // rising hum
+        fxOsc(b, 294, "sine", 0, 2.2, .055, { to: 1175, glide: 2.1, atk: 1.2 });
+        [523,587,659,784,880,1047,1175,1319,1568,1760,2093].forEach(function(f, i){   // harp glissando
+          fxOsc(b, f, "triangle", .15 + i * .12, .9, .085, { pan: -.6 + i * .12 }); });
+        for (var k = 0; k < 34; k++)                                             // sparkle twinkles
+          fxOsc(b, 1600 + Math.random() * 2800, "sine", .2 + Math.random() * 2.1, .25, .035 + Math.random() * .03, { pan: Math.random() * 2 - 1 });
+      } else {
+        fxOsc(b, 130, "sine", 0, 1.4, .5, { to: 36, glide: .9 });               // deep boom
+        fxNoise(b, 0, .6, .25, "lowpass", 400, 60);                              // thump
+        fxNoise(b, 0, 3.2, .07, "highpass", 6000, 0, .03);                       // shimmering crash
+        [131,196,262,330,392].forEach(function(f){                               // brass chord
+          fxOsc(b, f, "sawtooth", .02, 3.4, .045, { atk: .12, lp: 1600 });
+          fxOsc(b, f, "sawtooth", .02, 3.4, .03, { atk: .12, lp: 1600, detune: 9 }); });
+        [523,659,784].forEach(function(f, i){                                    // choir pad
+          fxOsc(b, f, "triangle", .15, 4, .04, { atk: .7, detune: i * 4 - 4 }); });
+        fxOsc(b, 1047, "sine", .05, 3.5, .07); fxOsc(b, 2093, "sine", .05, 2.6, .035);   // bell
+        for (var j = 0; j < 14; j++)                                             // settling glitter
+          fxOsc(b, 2000 + Math.random() * 2500, "sine", .3 + j * .12, .3, .018, { pan: Math.random() * 2 - 1 });
+      }
+    } catch(e){}
+  }
+  /* sparks rise from the castle and gather into the title */
+  function rise(){
+    try {
+      var el = sp.querySelector(".sptitle"), cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+      sp.classList.add("sp-rise");
+      var r = el.getBoundingClientRect();
+      var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      var cv = document.createElement("canvas"); cv.className = "sprise"; cv.width = W * dpr; cv.height = H * dpr; sp.appendChild(cv);
+      var c = cv.getContext("2d"); c.scale(dpr, dpr);
+      var off = document.createElement("canvas"); off.width = W; off.height = H; var o = off.getContext("2d");
+      o.font = "bold " + fs + "px Georgia, 'Times New Roman', serif"; try { o.letterSpacing = (fs * .06) + "px"; } catch(e){}
+      o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#fff";
+      var lh = fs * 1.05;
+      ["HAVENREACH", "LEGENDS"].forEach(function(t, i){ o.fillText(t, r.left + r.width / 2, r.top + lh * (i + .5)); });
+      var data = o.getImageData(0, 0, W, H).data, pts = [], step = Math.max(3, Math.round(fs / 15));
+      for (var y = Math.max(0, Math.floor(r.top)); y < Math.min(H, r.bottom); y += step)
+        for (var x = Math.max(0, Math.floor(r.left)); x < Math.min(W, r.right); x += step)
+          if (data[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
+      for (var i = pts.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp; }
+      pts = pts.slice(0, 1700);
+      var cols = ["#fff6d6", "#f2d27a", "#ffd27a", "#ffb84a", "#ffe9a6"];
+      var P = pts.map(function(pt){
+        var sx = W * (.24 + Math.random() * .28), sy = H * (.50 + Math.random() * .28);
+        return { x: pt[0], y: pt[1], sx: sx, sy: sy,
+          cx: sx + (Math.random() - .5) * W * .45, cy: Math.min(sy, pt[1]) - H * (.08 + Math.random() * .22),
+          d: Math.random() * 900, u: 1300 + Math.random() * 800, s: .9 + Math.random() * 1.5,
+          col: cols[Math.floor(Math.random() * cols.length)], ph: Math.random() * 6.3 };
+      });
+      titleFx("rise");
+      var t0 = performance.now(), shown = false, stop = false;
+      (function frame(now){
+        if (gone || stop) return;
+        var t = now - t0, arrived = 0;
+        c.globalCompositeOperation = "destination-out"; c.globalAlpha = 1; c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(0, 0, W, H);
+        c.globalCompositeOperation = "lighter";
+        for (var k = 0; k < P.length; k++){
+          var p = P[k], q = (t - p.d) / p.u; if (q < 0) continue;
+          if (q >= 1){ q = 1; arrived++; }
+          var e = 1 - Math.pow(1 - q, 3), a = 1 - e;
+          var px = a * a * p.sx + 2 * a * e * p.cx + e * e * p.x, py = a * a * p.sy + 2 * a * e * p.cy + e * e * p.y;
+          c.globalAlpha = q < 1 ? .95 : .55 + .45 * Math.sin(now / 110 + p.ph);
+          c.fillStyle = p.col; c.fillRect(px - p.s / 2, py - p.s / 2, p.s, p.s);
+        }
+        if (!shown && arrived > P.length * .85){
+          shown = true; sp.classList.add("sp-title"); titleFx("title");
+          setTimeout(function(){ cv.classList.add("out"); }, 700);
+          setTimeout(function(){ stop = true; if (cv.parentNode) cv.parentNode.removeChild(cv); }, 2200);
+        }
+        requestAnimationFrame(frame);
+      })(t0);
+    } catch(e){ sp.classList.add("sp-title"); titleFx("title"); }
   }
   function tap(){ if (!opened){ try { ac(); } catch(e){} open(); } else end(); }
   function key(ev){ ev.preventDefault(); ev.stopImmediatePropagation(); tap(); }
   sp.addEventListener("click", tap); document.addEventListener("keydown", key, true);
-  if (calm){ sp.classList.add("sp-calm", "sp-scene", "sp-name", "sp-pres"); opened = true; at(2600, end); return; }
+  if (calm){ sp.classList.add("sp-calm", "sp-scene", "sp-name", "sp-pres", "sp-title"); opened = true; at(3200, end); return; }
   requestAnimationFrame(function(){ sp.classList.add("sp-in"); });
   at(6000, open);
 })();
