@@ -61,8 +61,9 @@ function SOK_doGet(e) {
     else if (p.action === "mootstop") out = teacher_(p.key) ? mootStop_() : { ok: false, error: "teacher" };
     else if (p.action === "suggestions") out = teacher_(p.key) ? suggestions_() : { ok: false, error: "teacher" };
     else if (p.action === "sugmark") out = teacher_(p.key) ? sugMark_(p.row, p.status) : { ok: false, error: "teacher" };
+    else if (p.action === "announce") out = teacher_(p.key) ? announce_(p.text, p.rcode, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 17 };
+    else out = { ok: true, server: "Siege of Kingston", version: 18 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -200,7 +201,17 @@ function status_(code) {
   var sh = playersTab_(), row = code.length >= 4 ? findRow_(sh, code) : 0, me = false;
   if (row) me = String(sh.getRange(row, pausedCol_(sh)).getValue()) === "yes";
   var tch = code.length >= 4 && isTeacherCode_(code);
-  return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch, invites: code.length >= 4 ? coopInvites_(code) : [] };
+  return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch, invites: code.length >= 4 ? coopInvites_(code) : [], ann: annGet_() };
+}
+/* Announcement banner shown at the top of every student's game */
+function annGet_() {
+  try { var a = JSON.parse(PropertiesService.getScriptProperties().getProperty("ANNOUNCE") || "null"); return a && a.on ? a : null; } catch (e) { return null; }
+}
+function announce_(text, rcode, on) {
+  var a = { on: !!on, text: String(text || "").replace(/[<>]/g, "").slice(0, 220), code: String(rcode || "").replace(/[^A-Za-z0-9 \-]/g, "").slice(0, 40), at: Date.now() };
+  if (a.on && !a.text && !a.code) return { ok: false, error: "empty" };
+  PropertiesService.getScriptProperties().setProperty("ANNOUNCE", JSON.stringify(a));
+  return { ok: true, ann: a.on ? a : null };
 }
 function roster_() {
   var sh = playersTab_(), last = sh.getLastRow(), col = pausedCol_(sh), list = [];
