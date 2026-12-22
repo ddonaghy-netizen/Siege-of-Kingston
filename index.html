@@ -4193,7 +4193,7 @@ function openFullArtPack(run, rng){
 /* ===== UI ===== */
 (function(){
 var CFG = window.SOK_CONFIG || {};
-var GAME_BUILD = "2026.12.22-1239"; /* build.py stamps the real build number here */
+var GAME_BUILD = "2026.12.22-1256"; /* build.py stamps the real build number here */
 var BUILTIN_SERVER = "https://script.google.com/macros/s/AKfycbyxrxqcKUswjeS23vmYzVeafv79pxFWAxaC14Pn7khgnMWFfMyz7ZXRbLyrTCpKpLHGIw/exec";   /* your class server (Apps Script /exec link) goes here */
 if (!CFG.leaderboardUrl && BUILTIN_SERVER) CFG.leaderboardUrl = BUILTIN_SERVER;
 var SESSION_START = Date.now();
@@ -6556,7 +6556,7 @@ function tLegends(){
     (rows ? '<div class="scroll"><table class="board"><thead><tr><th>#</th><th>Name</th><th>Mode</th><th>Waves</th><th class="num">Score</th><th>Date</th></tr></thead><tbody>'+rows+'</tbody></table></div>' : '<p class="note">No sieges yet. Play one to get on the board!</p>')+
     '<h3>Records</h3><ul class="recs">'+recs+'<li><b>Total waves held:</b> '+progress.totalWaves+' · <b>Bosses defeated:</b> '+progress.totalBosses+' · <b>Book questions right:</b> '+progress.qRight+'</li></ul>'+
     (CFG.leaderboardUrl ? classBoard()
-      : '<p class="note">This board only shows games played on this computer. Your teacher can connect a class leaderboard in Teacher tools.</p>');
+      : '<p class="note">This board only shows games played on this computer. Ask your teacher about the class leaderboard.</p>');
 }
 function tSettings(){
   return cloudSection() + (CFG.soundOff ? '<p class="note">Sound is turned off for this class.</p><div class="toggles" hidden>' : '<h3>Sound</h3><div class="toggles">')+
@@ -6567,7 +6567,7 @@ function tSettings(){
     '<p class="note">Your progress code holds your Glory, perks, collection, achievements, secret heroes and records. Copy it somewhere safe. On a new device, paste it below.</p>'+
     '<label for="pcode" class="note">Your progress code</label><textarea id="pcode" class="pcode" readonly rows="3">'+progressCode()+'</textarea>'+(cloudState().code ? '</details>' : '')+
     '<form data-a="code" class="codeform"><label for="code">Enter a code</label><input id="code" name="code" autocomplete="off" placeholder="LITTLE-GHOST or SOK2-…"><button type="submit" class="btn">Use code</button></form>'+
-    (S.codeMsg?'<p class="note" role="status">'+esc(S.codeMsg)+'</p>':'') + teacherTools();
+    (S.codeMsg?'<p class="note" role="status">'+esc(S.codeMsg)+'</p>':'') + (isTeacher() ? teacherTools() : '');
 }
 function teacherTools(){
   var t = progress.teacher || {};
@@ -8541,7 +8541,7 @@ app.addEventListener("click", function(ev){
       fetch(pu + (pu.indexOf("?")>=0?"&":"?") + "action=ping").then(function(r){ return r.json(); }).then(function(j){ S.pingMsg = j && j.ok ? "Connected! Usernames and the leaderboard will work. Now click “Create my class version”." : "The server answered, but not correctly. Check that you pasted the new Code.gs."; render(); })
         .catch(function(){ S.pingMsg = "Couldn’t connect. In Apps Script, check Deploy › Manage deployments: Execute as Me, Who has access Anyone, and use the /exec link."; render(); });
       return;
-    case "export": var tt = readTeacherForm(); S.exported = buildExport(tt); S.teacherOpen = true; S.copyMsg = ""; break;
+    case "export": if (!isTeacher()) break; var tt = readTeacherForm(); S.exported = buildExport(tt); S.teacherOpen = true; S.copyMsg = ""; break;
     case "copyexport": S.teacherOpen = true;
       try { navigator.clipboard.writeText(S.exported).then(function(){ S.copyMsg = "Copied! Paste it into your Google Site."; render(); }).catch(function(){ S.copyMsg = "Couldn’t copy automatically. Click in the box, select everything (Ctrl+A or Cmd+A) and copy."; render(); }); }
       catch(e){ S.copyMsg = "Click in the box, select everything (Ctrl+A or Cmd+A) and copy."; }
