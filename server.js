@@ -61,9 +61,10 @@ function SOK_doGet(e) {
     else if (p.action === "mootstop") out = teacher_(p.key) ? mootStop_() : { ok: false, error: "teacher" };
     else if (p.action === "suggestions") out = teacher_(p.key) ? suggestions_() : { ok: false, error: "teacher" };
     else if (p.action === "sugmark") out = teacher_(p.key) ? sugMark_(p.row, p.status) : { ok: false, error: "teacher" };
+    else if (p.action === "seasonstart") out = teacher_(p.key) ? seasonStart_() : { ok: false, error: "teacher" };
     else if (p.action === "announce") out = teacher_(p.key) ? announce_(p.text, p.rcode, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 18 };
+    else out = { ok: true, server: "Siege of Kingston", version: 19 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -201,7 +202,16 @@ function status_(code) {
   var sh = playersTab_(), row = code.length >= 4 ? findRow_(sh, code) : 0, me = false;
   if (row) me = String(sh.getRange(row, pausedCol_(sh)).getValue()) === "yes";
   var tch = code.length >= 4 && isTeacherCode_(code);
-  return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch, invites: code.length >= 4 ? coopInvites_(code) : [], ann: annGet_() };
+  return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch, invites: code.length >= 4 ? coopInvites_(code) : [], ann: annGet_(), season: seasonGet_() };
+}
+/* League seasons: the teacher starts a new one; each game pays out the old season when it sees the new id */
+function seasonGet_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty("SEASON") || "null"); } catch (e) { return null; }
+}
+function seasonStart_() {
+  var old = seasonGet_(), n = (old && old.n || 0) + 1, s = { id: "s" + n + "-" + Date.now(), n: n, at: Date.now() };
+  PropertiesService.getScriptProperties().setProperty("SEASON", JSON.stringify(s));
+  return { ok: true, season: s };
 }
 /* Announcement banner shown at the top of every student's game */
 function annGet_() {
@@ -268,7 +278,9 @@ var CATS = [
   ["bounties", function (s) { return s.bounties || 0; }, function (s) { return (s.bounties || 0) + " bounties"; }, function (s) { return s.brank ? s.brank + " rank" : ""; }],
   ["quiz", function (s) { return s.quiz || 0; }, function (s) { return (s.quiz || 0) + " correct"; }, function (s) { return ""; }],
   ["week", function (s) { return s.wk === weekKey_() ? (s.week || 0) : 0; }, function (s) { return (s.wk === weekKey_() ? (s.week || 0) : 0) + " waves"; }, function (s) { return ""; }],
-  ["duels", function (s) { return s.duels || 0; }, function (s) { return (s.duels || 0) + " duels won"; }, function (s) { return ""; }]
+  ["duels", function (s) { return s.duels || 0; }, function (s) { return (s.duels || 0) + " duels won"; }, function (s) { return ""; }],
+  ["level", function (s) { return (s.lvl || 0) * 1000000 + (s.xp || 0); }, function (s) { return "Level " + (s.lvl || 1); }, function (s) { return s.ti || ""; }],
+  ["league", function (s) { var se = seasonGet_(); return se && s.sea && s.sea !== se.id ? 0 : (s.lp || 0); }, function (s) { return (s.lp || 0) + " LP"; }, function (s) { return s.lgn || ""; }]
 ];
 
 function weekKey_() {
@@ -288,11 +300,11 @@ function players_() {
 function board_() {
   var ps = players_().filter(function (p) { return p.code !== "OWNER1000"; }), out = { updated: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "MMM d, h:mm a") };
   CATS.forEach(function (c) {
-    out[c[0]] = ps.map(function (p) { return { user: p.name, av: String(p.stats.av || ""), score: c[1](p.stats), value: c[2](p.stats), extra: c[3](p.stats) }; })
+    out[c[0]] = ps.map(function (p) { return { user: p.name, av: String(p.stats.av || ""), score: c[1](p.stats), value: c[2](p.stats), extra: c[3](p.stats), lvl: p.stats.lvl || 0, lg: p.stats.lg || 0, ti: String(p.stats.ti || "") }; })
       .filter(function (e) { return e.score > 0; })
       .sort(function (a, b) { return b.score - a.score; })
       .slice(0, 10)
-      .map(function (e) { return { user: e.user, av: e.av, value: e.value, extra: e.extra }; });
+      .map(function (e) { return { user: e.user, av: e.av, value: e.value, extra: e.extra, lvl: e.lvl, lg: e.lg, ti: e.ti }; });
   });
   return out;
 }
