@@ -53,6 +53,8 @@ function SOK_doGet(e) {
     else if (p.action === "coopjoin") out = coopJoin_(p.code, p.name, p.host);
     else if (p.action === "coopview") out = coopView_(p.code, p.host);
     else if (p.action === "coopact") out = coopAct_(p.code, p.name, p.host, p.act);
+    else if (p.action === "coopinvite") out = coopInvite_(p.code, p.name, p.to);
+    else if (p.action === "coopinvx") out = coopInviteDone_(p.code, p.from);
     else if (p.action === "coopleave") out = coopLeave_(p.code, p.host);
     else if (p.action === "setteacher") out = owner_(p.key) ? setTeacher_(p.pid, p.on === "1") : { ok: false, error: "owner" };
     else if (p.action === "mootstart") out = teacher_(p.key) ? mootStart_(p.hp, p.days) : { ok: false, error: "teacher" };
@@ -60,7 +62,7 @@ function SOK_doGet(e) {
     else if (p.action === "suggestions") out = teacher_(p.key) ? suggestions_() : { ok: false, error: "teacher" };
     else if (p.action === "sugmark") out = teacher_(p.key) ? sugMark_(p.row, p.status) : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 15 };
+    else out = { ok: true, server: "Siege of Kingston", version: 17 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -198,7 +200,7 @@ function status_(code) {
   var sh = playersTab_(), row = code.length >= 4 ? findRow_(sh, code) : 0, me = false;
   if (row) me = String(sh.getRange(row, pausedCol_(sh)).getValue()) === "yes";
   var tch = code.length >= 4 && isTeacherCode_(code);
-  return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch };
+  return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch, invites: code.length >= 4 ? coopInvites_(code) : [] };
 }
 function roster_() {
   var sh = playersTab_(), last = sh.getLastRow(), col = pausedCol_(sh), list = [];
@@ -665,6 +667,7 @@ function mootState_(code) {
 /* ---------- Hop in: classmates help each other in Siege mode ----------
  * The player in a siege (the host) sends a small picture of their battle every few seconds.
  * Helpers see it and send one helping action per host turn. The host's game applies it.
+ * Up to 2 helpers in a siege, up to 5 in the Winter Dungeon.
  * Everything lives in the script cache for a few minutes, so nothing is written to the Sheet. */
 function coopKey_(hostPid) { return "coop:" + String(hostPid || "").replace(/[^a-f0-9]/g, "").slice(0, 12); }
 function coopGet_(hostPid) { try { return JSON.parse(CacheService.getScriptCache().get(coopKey_(hostPid)) || "null"); } catch (err) { return null; } }
@@ -688,7 +691,8 @@ function coopJoin_(code, name, host) {
   return coopLock_(function () {
     var st = coopGet_(host); if (!st || !st.snap || Date.now() - st.at > 30000) return { ok: false, error: "gone" };
     var me = pid_(code); if (me === String(host)) return { ok: false, error: "self" };
-    if (!st.helpers[me] && Object.keys(st.helpers).length >= 2) return { ok: false, error: "full" };
+    var cap = st.snap && st.snap.d ? 5 : 2; /* the Winter Dungeon takes a whole team of helpers */
+    if (!st.helpers[me] && Object.keys(st.helpers).length >= cap) return { ok: false, error: "full", cap: cap };
     st.helpers[me] = { name: name, t: Date.now(), used: st.helpers[me] ? st.helpers[me].used : -1 };
     coopPut_(host, st);
     return { ok: true };
@@ -718,4 +722,36 @@ function coopAct_(code, name, host, act) {
 function coopLeave_(code, host) {
   code = cleanCode_(code); var me = pid_(code);
   return coopLock_(function () { var st = coopGet_(host); if (st && st.helpers[me]) { delete st.helpers[me]; coopPut_(host, st); } return { ok: true }; });
+}
+
+/* ---------- Party invites: a player in a siege or the Winter Dungeon asks a classmate to hop in ---------- */
+function invKey_(pid) { return "inv:" + String(pid || "").replace(/[^a-f0-9]/g, "").slice(0, 12); }
+function coopInvites_(code) {
+  var c = CacheService.getScriptCache(), list = [];
+  try { list = JSON.parse(c.get(invKey_(pid_(cleanCode_(code)))) || "[]"); } catch (err) {}
+  var now = Date.now();
+  return list.filter(function (x) { return now - x.at < 120000; });
+}
+function coopInvite_(code, name, to) {
+  code = cleanCode_(code); name = cleanName_(name); to = String(to || "").replace(/[^a-f0-9]/g, "").slice(0, 12);
+  if (code.length < 4 || !name || !to || isDeleted_(code)) return { ok: false };
+  var me = pid_(code); if (me === to) return { ok: false, error: "self" };
+  return coopLock_(function () {
+    var c = CacheService.getScriptCache(), list = [];
+    try { list = JSON.parse(c.get(invKey_(to)) || "[]"); } catch (err) {}
+    var st = coopGet_(me), now = Date.now();
+    list = list.filter(function (x) { return x.from !== me && now - x.at < 120000; }).slice(-4);
+    list.push({ from: me, name: name, d: st && st.snap && st.snap.d ? 1 : 0, at: now });
+    c.put(invKey_(to), JSON.stringify(list), 300);
+    return { ok: true };
+  });
+}
+function coopInviteDone_(code, from) {
+  code = cleanCode_(code); if (code.length < 4) return { ok: false };
+  return coopLock_(function () {
+    var c = CacheService.getScriptCache(), key = invKey_(pid_(code)), list = [];
+    try { list = JSON.parse(c.get(key) || "[]"); } catch (err) {}
+    c.put(key, JSON.stringify(list.filter(function (x) { return x.from !== String(from); })), 300);
+    return { ok: true };
+  });
 }
