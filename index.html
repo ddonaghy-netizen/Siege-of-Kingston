@@ -4193,7 +4193,7 @@ function openFullArtPack(run, rng){
 /* ===== UI ===== */
 (function(){
 var CFG = window.SOK_CONFIG || {};
-var GAME_BUILD = "2026.12.22-1223"; /* build.py stamps the real build number here */
+var GAME_BUILD = "2026.12.22-1239"; /* build.py stamps the real build number here */
 var BUILTIN_SERVER = "https://script.google.com/macros/s/AKfycbyxrxqcKUswjeS23vmYzVeafv79pxFWAxaC14Pn7khgnMWFfMyz7ZXRbLyrTCpKpLHGIw/exec";   /* your class server (Apps Script /exec link) goes here */
 if (!CFG.leaderboardUrl && BUILTIN_SERVER) CFG.leaderboardUrl = BUILTIN_SERVER;
 var SESSION_START = Date.now();
@@ -5939,10 +5939,11 @@ function loreShots(V){
   /* Finn's Story: a line can name its own backdrop; otherwise keep the last one */
   var last = "c11a", wi = ["whatif","kaelsuun","torelius"].indexOf(loreBook(V.ch)) >= 0; return loreLines(V).map(function(L){ if (L[3]) last = L[3]; else if (!wi && L[0] && L[0] !== "finn" && L[0] !== "vesper") last = "@" + L[0]; return last; });
 }
+var MV_SEQ = 0;
 function loreScene(){
-  var V = S.loreView, ch = LORE[V.ch];
+  var V = S.loreView, ch = LORE[V.ch]; V._mk = V._mk || ++MV_SEQ;
   setTimeout(movieInit, 0);
-  return '<div class="movie'+(ch.book === "whatif" ? " mv-dark" : "")+'" id="movie" role="dialog" aria-modal="true" aria-label="Story: '+esc(ch.title)+'" data-a="mvnext">'+
+  return '<div class="movie'+(ch.book === "whatif" ? " mv-dark" : "")+'" id="movie" data-mk="'+V._mk+'" role="dialog" aria-modal="true" aria-label="Story: '+esc(ch.title)+'" data-a="mvnext">'+
     '<div class="mv-stage"><div class="mv-img" id="mvA"></div><div class="mv-img" id="mvB"></div><div class="mv-vignette"></div></div>'+
     '<div class="mv-bar top"></div><div class="mv-bar bottom"></div>'+
     (V.part === "before" && V.i === 0 ? '<div class="mv-title" id="mvTitle"><small>'+bookIcon(V.ch)+' '+bookName(V.ch)+(loreBook(V.ch) === "torelmap" ? '' : ' · Chapter '+loreNum(V.ch))+'</small><b>'+esc(ch.title)+'</b><span>'+esc(ch.era)+'</span></div>' : '')+
@@ -7762,11 +7763,20 @@ function menuButtons(){
   return '<div class="menubtns"><button type="button" class="mbtn" data-a="redopen"><span>🎁</span>Redeem a code</button><button type="button" class="mbtn" data-a="optopen"><span>⚙️</span>Options</button><button type="button" class="mbtn" data-a="credopen"><span>📜</span>Credits</button><button type="button" class="mbtn" data-a="roadopen"><span>🗺️</span>Road map</button><button type="button" class="mbtn" data-a="sugopen"><span>💡</span>Suggestion box</button><button type="button" class="mbtn" data-a="newsopen"><span>📰</span>What’s new'+(newsUnseen()?'<i class="newsdot" aria-label="new"></i>':'')+'</button></div>';
 }
 function applyLook(){ var s = progress.settings, b = document.body; if (!b) return; b.classList.toggle("sok-calm", !!s.calm); b.classList.toggle("sok-big", !!s.big); b.classList.toggle("sok-font", !!s.easyFont); }
+var KEEP_INPUTS = ["tanntext","tanncode","tmoothp","tmootdays"];
 function render(){
+  /* A story movie that is already playing is never redrawn by background updates (banner checks, saves, class status):
+     redrawing it would replay the chapter title, the picture and the narration from the start. */
+  if (S.loreView && S.loreView._mk){ var mvo = document.getElementById("movie"); if (mvo && mvo.getAttribute("data-mk") === String(S.loreView._mk)) return; }
   if (progress.hero) syncHeroCard();
   var sgx = document.getElementById("sugtext"), sgFocus = sgx && document.activeElement === sgx, sgPos = sgx ? sgx.selectionStart : 0;
   if (sgx) S.sugDraft = sgx.value;
   if (sgFocus) setTimeout(function(){ var y = document.getElementById("sugtext"); if (y){ y.focus(); try { y.setSelectionRange(sgPos, sgPos); } catch(e){} } }, 0);
+  /* keep what a teacher is typing when the screen redraws (the game refreshes every few seconds) */
+  var keepVals = {}, keepFocus = null, keepPos = 0;
+  KEEP_INPUTS.forEach(function(k){ var el = document.getElementById(k); if (el){ keepVals[k] = el.value; if (document.activeElement === el){ keepFocus = k; try { keepPos = el.selectionStart; } catch(e){} } } });
+  if (Object.keys(keepVals).length) setTimeout(function(){ Object.keys(keepVals).forEach(function(k){ var el = document.getElementById(k); if (el && !S.keepReset) el.value = keepVals[k]; }); S.keepReset = false;
+    if (keepFocus){ var f = document.getElementById(keepFocus); if (f){ f.focus(); try { f.setSelectionRange(keepPos, keepPos); } catch(e){} } } }, 0);
   devTopUp(); saveRunState();
   setTimeout(function(){ var g = document.getElementById("devcode"); if (g && document.activeElement !== g) g.focus(); }, 0);
   if (S.artView) setTimeout(function(){ var lc = document.getElementById("lbclose"); if (lc) lc.focus(); }, 0);
@@ -7932,7 +7942,7 @@ function tAnnounce(){
 function tAnnCall(q, keep){
   S.tann = {busy:true, text:keep && keep.text, code:keep && keep.code};
   sokGet(q + "&key=" + encodeURIComponent(tKey()), function(j){
-    if (j && j.ok && "ann" in j){ S.tann = {state:j.ann || null}; annSet(j.ann || null); toast(j.ann ? "📣 Banner posted!" : "Banner taken down.", "good"); }
+    if (j && j.ok && "ann" in j){ S.tann = {state:j.ann || null}; S.keepReset = true; annSet(j.ann || null); toast(j.ann ? "📣 Banner posted!" : "Banner taken down.", "good"); }
     else S.tann = {text:keep && keep.text, code:keep && keep.code, err: (j && j.error === "teacher") ? "The class server didn’t accept your teacher access." : (j && j.error === "empty") ? "Type a message or a code first." : (j && j.ok) ? "Your class server needs its newest update (version 18) for the banner. Upload the new server.js to GitHub, wait about 5 minutes, then try again." : "Couldn’t reach the class server. Try again in a moment."};
     render();
   });
