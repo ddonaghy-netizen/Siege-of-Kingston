@@ -40,7 +40,7 @@ function SOK_doGet(e) {
     else if (p.action === "roster") out = teacher_(p.key) ? roster_() : { ok: false, error: "teacher" };
     else if (p.action === "lock") out = teacher_(p.key) ? lock_(p.pid, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "duels") out = teacher_(p.key) ? setDuels_(p.on === "1") : { ok: false, error: "teacher" };
-    else if (p.action === "delplayer") out = teacher_(p.key) ? deletePlayer_(p.pid) : { ok: false, error: "teacher" };
+    else if (p.action === "delplayer") out = teacher_(p.key) ? (owner_(p.key) || teacherList_().indexOf(String(p.pid)) < 0 ? deletePlayer_(p.pid) : { ok: false, error: "owner" }) : { ok: false, error: "teacher" };
     else if (p.action === "lockall") out = teacher_(p.key) ? lockAll_(p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "match") out = match_(p.code, p.id);
     else if (p.action === "dmove") out = matchMove_(p.code, p.id, p.round, p.m);
@@ -49,12 +49,13 @@ function SOK_doGet(e) {
     else if (p.action === "online") out = online_();
     else if (p.action === "trades") out = trades_(p.code);
     else if (p.action === "class") out = classInfo_(p.code);
+    else if (p.action === "setteacher") out = owner_(p.key) ? setTeacher_(p.pid, p.on === "1") : { ok: false, error: "owner" };
     else if (p.action === "mootstart") out = teacher_(p.key) ? mootStart_(p.hp, p.days) : { ok: false, error: "teacher" };
     else if (p.action === "mootstop") out = teacher_(p.key) ? mootStop_() : { ok: false, error: "teacher" };
     else if (p.action === "suggestions") out = teacher_(p.key) ? suggestions_() : { ok: false, error: "teacher" };
     else if (p.action === "sugmark") out = teacher_(p.key) ? sugMark_(p.row, p.status) : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 13 };
+    else out = { ok: true, server: "Siege of Kingston", version: 14 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -168,7 +169,22 @@ function devHash_(str) {
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
-function teacher_(key) { return !!key && devHash_(key) === TEACHER_HASH; }
+/* The owner code always works. Players the owner has made teachers send "t:" + their own player code. */
+function owner_(key) { return !!key && devHash_(key) === TEACHER_HASH; }
+function teacherList_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty("TEACHERS") || "[]"); } catch (err) { return []; } }
+function isTeacherCode_(code) { code = cleanCode_(code); return code.length >= 4 && !isDeleted_(code) && teacherList_().indexOf(pid_(code)) >= 0; }
+function teacher_(key) {
+  key = String(key || "");
+  if (owner_(key)) return true;
+  return key.indexOf("t:") === 0 && isTeacherCode_(key.slice(2));
+}
+function setTeacher_(pid, on) {
+  pid = String(pid || ""); if (!pid) return { ok: false };
+  var list = teacherList_().filter(function (x) { return x !== pid; });
+  if (on) list.push(pid);
+  PropertiesService.getScriptProperties().setProperty("TEACHERS", JSON.stringify(list));
+  return { ok: true, teachers: list };
+}
 function pausedCol_(sh) { if (sh.getRange(1, 8).getValue() !== "Paused") sh.getRange(1, 8).setValue("Paused"); return 8; }
 function status_(code) {
   code = cleanCode_(code);
@@ -176,16 +192,17 @@ function status_(code) {
   var all = PropertiesService.getScriptProperties().getProperty("LOCK_ALL") === "1";
   var sh = playersTab_(), row = code.length >= 4 ? findRow_(sh, code) : 0, me = false;
   if (row) me = String(sh.getRange(row, pausedCol_(sh)).getValue()) === "yes";
-  return { ok: true, locked: me || all, all: all };
+  var tch = code.length >= 4 && isTeacherCode_(code);
+  return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch };
 }
 function roster_() {
   var sh = playersTab_(), last = sh.getLastRow(), col = pausedCol_(sh), list = [];
-  var online = {};
+  var online = {}, teachers = teacherList_();
   online_().players.forEach(function (o) { online[o.pid] = o; });
   if (last >= 2) sh.getRange(2, 1, last - 1, col).getValues().forEach(function (r) {
     if (!r[0]) return;
     var pid = pid_(cleanCode_(r[1])), o = online[pid];
-    list.push({ user: String(r[0]), pid: pid, paused: String(r[col - 1]) === "yes", online: !!o, doing: o ? o.doing : "", minutes: o ? o.minutes : 0,
+    list.push({ user: String(r[0]), pid: pid, teacher: teachers.indexOf(pid) >= 0, paused: String(r[col - 1]) === "yes", online: !!o, doing: o ? o.doing : "", minutes: o ? o.minutes : 0,
       last: r[2] ? Utilities.formatDate(new Date(r[2]), Session.getScriptTimeZone(), "MMM d, h:mm a") : "" });
   });
   list.sort(function (a, b) { return (b.online - a.online) || a.user.localeCompare(b.user); });
