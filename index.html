@@ -1551,6 +1551,36 @@ body.sok-calm .tpin.moot .tdot{animation:none}
 .promo-legend .prsub{animation-delay:4.6s}.promo-legend .prgo{animation-delay:4.9s}
 @media (prefers-reduced-motion:reduce){.promo *,.promo{animation-duration:.01s!important;animation-delay:0s!important}}
 .promo-legend .prstatue{bottom:13vh}.promo-legend .prgo{bottom:4vh}
+/* ===== Phase 3b: quests, achievements, forge, profiles ===== */
+.questpanel{margin:0 0 16px;padding:12px 16px;border-radius:14px;border:1px solid rgba(241,199,91,.35);background:linear-gradient(135deg,rgba(241,199,91,.10),rgba(0,0,0,.15))}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.qhead h3{margin:0}
+.qlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.qlist li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.2)}
+.qlist li.done{opacity:.75}.qlist li.done b{text-decoration:line-through}
+.qicon{font-size:22px;text-align:center}.qtext{display:grid;gap:5px}.qtext .xpbar{width:100%}
+.qcount{font-weight:700;font-variant-numeric:tabular-nums}
+.achcat{margin:18px 0 6px;display:flex;gap:10px;align-items:baseline}
+.achprog{display:flex;align-items:center;gap:6px;margin-top:4px}.achprog .xpbar{width:90px}
+.forgesec{margin:22px 0;padding:16px;border-radius:16px;border:1px solid rgba(120,180,255,.3);background:rgba(40,80,140,.12)}
+.forgesec h3{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.shards{font-size:.8em;padding:3px 10px;border-radius:10px;background:rgba(120,180,255,.2);color:#cfe6ff}
+.forgecols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:800px){.forgecols{grid-template-columns:1fr}}
+.forgelist{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:420px;overflow:auto}
+.forgelist li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04)}
+.forgelist .note{display:block;font-size:.78em}
+.pfname{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:3px}
+.pfname:hover,.pfname:focus-visible{text-decoration-style:solid}
+.pfpanel{max-width:480px}
+.pfcard{border-radius:16px;padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 30%,#1b1626),#120f1a);border:2px solid color-mix(in srgb,var(--lc) 70%,#000);box-shadow:0 0 24px color-mix(in srgb,var(--lc) 35%,transparent)}
+.pftop{display:flex;gap:14px;align-items:center}.pftop h3{margin:0}
+.pfbadges{margin:6px 0 0;display:flex;align-items:center;gap:6px}
+.pftiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.pftile{display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;background:rgba(0,0,0,.25)}
+.pftile .note{display:block;font-size:.75em}
+.pfstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.pfstats div{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.05)}
+.pfstats dt{font-size:.72em;opacity:.75}.pfstats dd{margin:0;font-weight:700}
+.pffav{display:flex;gap:8px;align-items:center;margin-top:12px}.pffav select{flex:1;padding:6px;border-radius:8px}
 .art-alex{background-image:url(data:image/webp;base64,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)}
 .art-archer{background-image:url(data:image/webp;base64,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)}
 .art-arundel{background-image:url(data:image/webp;base64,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)}
@@ -3100,6 +3130,10 @@ function canPlay(run, idx, target){
   if (!c || c.cost > b.courage) return false;
   if (c.type === "unit") return target && target.lane!=null && !b.allies[target.lane];
   if (c.target === "enemy") return target && target.lane!=null && !!b.enemies[target.lane];
+  if (c.pet && target && target.lane!=null){ var pu0 = b.allies[target.lane];
+    if (pu0 && pu0.pet) return false;                 /* a unit can only have one companion */
+    if (b.petPlayed && !b.equipping) return false;    /* only one companion card from your hand per fight */
+  }
   if (c.target === "ally") return target && target.lane!=null && !!b.allies[target.lane];
   if (c.needVesper) return b.allies.some(function(x){ return x && isVesper(x.id); });
   return true;
@@ -3127,8 +3161,9 @@ function equipOnPlace(run, b, lane, rng){
   var g = (EQUIP_GET() || {})[baseId(u.id)]; if (!g) return;
   ["weapon","armor","companion"].forEach(function(s){
     var gid = g[s], gc = CARDS[gid]; if (!gc || !gc.equip || !b.allies[lane]) return;
-    var keep = b.courage; b.hand.push(gid); b.courage = 99;
-    if (!playCard(run, b.hand.length - 1, {lane:lane}, rng || Math.random)){ var k = b.hand.lastIndexOf(gid); if (k >= 0) b.hand.splice(k, 1); }
+    var keep = b.courage; b.hand.push(gid); b.courage = 99; b.equipping = true;
+    var okq = playCard(run, b.hand.length - 1, {lane:lane}, rng || Math.random); b.equipping = false;
+    if (!okq){ var k = b.hand.lastIndexOf(gid); if (k >= 0) b.hand.splice(k, 1); }
     else { var dk = b.discard.lastIndexOf(gid); if (dk >= 0) b.discard.splice(dk, 1); }
     b.courage = keep;
   });
@@ -3243,7 +3278,7 @@ function playCard(run, idx, target, rng){
       var pu = b.allies[target.lane], PB = {pet_coincat:[1,2,0], pet_magpie:[1,0,0,"r"], pet_tidepup:[0,4,1], pet_cindercat:[2,1,0], pet_stormhawk:[2,0,0,"r"], pet_emberwolf:[3,3,0], pet_moonhound:[2,5,0,"e"], pet_mosslion:[0,5,2], pet_kestrel:[3,0,0,"r"], pet_serpent:[3,0,0,"c"], pet_mintghost:[2,0,0,"e"]}[pid] || [1,1,0];
       pu.atk += PB[0]; pu.hp += PB[1]; pu.maxHp += PB[1]; pu.armor = (pu.armor||0) + PB[2];
       if (PB[3] === "r") pu.ranged = true; if (PB[3] === "e") pu.evasive = true; if (PB[3] === "c") pu.cleave = (pu.cleave||0) + 2;
-      (pu.items = pu.items||[]).push(c.name); pu.pet = c.name; pu.fx = "buff"; if (pid === "pet_mintghost") drawN(b, 1, rng); break;
+      (pu.items = pu.items||[]).push(c.name); pu.pet = c.name; pu.fx = "buff"; if (!b.equipping) b.petPlayed = true; if (pid === "pet_mintghost") drawN(b, 1, rng); break;
     case "fs_table": b.allies.forEach(function(x, j){ if (x){ var ht = x.hp; x.hp = Math.min(x.maxHp, x.hp + 3); x.fx = "heal"; if (x.hp > ht) fx(b, "a", j, x.hp - ht); } }); run.walls = Math.min(run.maxWalls, run.walls + 4); fx(b, "w", 0, 4); break;
     case "fs_recurve": var fr = b.allies[target.lane]; fr.atk += 1; fr.hp += 3; fr.maxHp += 3; fr.ranged = true; (fr.items = fr.items||[]).push("Tulipwood Recurve"); fr.fx = "buff"; break;
     case "fs_promise": b.allies.forEach(function(x){ if (x){ x.temp += 2; x.fx = "buff"; } }); drawN(b, 1, rng); break;
@@ -4188,7 +4223,7 @@ function openFullArtPack(run, rng){
 /* ===== UI ===== */
 (function(){
 var CFG = window.SOK_CONFIG || {};
-var GAME_BUILD = "2026.12.22-1330"; /* build.py stamps the real build number here */
+var GAME_BUILD = "2026.12.23-1419"; /* build.py stamps the real build number here */
 var BUILTIN_SERVER = "https://script.google.com/macros/s/AKfycbyxrxqcKUswjeS23vmYzVeafv79pxFWAxaC14Pn7khgnMWFfMyz7ZXRbLyrTCpKpLHGIw/exec";   /* your class server (Apps Script /exec link) goes here */
 if (!CFG.leaderboardUrl && BUILTIN_SERVER) CFG.leaderboardUrl = BUILTIN_SERVER;
 var SESSION_START = Date.now();
@@ -4324,7 +4359,8 @@ function ach(id){
   if (progress.ach[id]) return;
   progress.ach[id] = true; progress.glory += ACH_GLORY; save();
   var a = ACH.filter(function(x){ return x[0]===id; })[0];
-  toast("Achievement: " + a[1] + " (+" + ACH_GLORY + " Glory)", "ach"); sfx("coin");
+  toast("Achievement: " + a[1] + " (+" + ACH_GLORY + " Glory, +" + ACH_XP + " XP)", "ach"); sfx("coin");
+  if (typeof addXP === "function") addXP(ACH_XP);
 }
 function checkCollection(){
   var n = COLLECTION.filter(function(id){ return progress.seen[id]; }).length;
@@ -4435,11 +4471,13 @@ function doRip(t, dragged){
   var a = t.getAttribute("data-a");
   ac();
   if (a === "openpack"){
+    questEvent("packs");
     ripPack(t, S.offer, function(){
       markSeen(S.offer); if (S.offer.indexOf("bane")>=0) ach("bane");
       startReveal(packOrder(S.offer), "draft"); render();
     }, dragged);
   } else if (a === "riplife"){
+    questEvent("packs");
     ripPack(t, S.lifeSealed, function(){ startReveal(packOrder(S.lifeSealed), "life"); S.lifeSealed = null; S.lifePack = null; packsSave(); render();
       var st = document.querySelector(".reveal-stage"); if (st && st.scrollIntoView) st.scrollIntoView({behavior:"smooth", block:"center"}); }, dragged);
   }
@@ -5092,7 +5130,7 @@ function heroClick(a, id, i){
   }
   return false;
 }
-function tPlay(){ return featBanner() + tPlay0(); }
+function tPlay(){ return featBanner() + (progress.tutDone ? questPanel() : "") + tPlay0(); }
 function tPlay0(){
   var order = CFG.lockEasy ? [3] : LEVEL_ORDER;
   var lv = order.map(function(i){
@@ -5151,7 +5189,8 @@ function tHeroes0(){
     '<div class="hall"><h3>'+ICON.star+' Hall of Heroes</h3><p class="note">Permanent perks for every future siege (not the Daily Challenge).</p><ul class="perks">'+perks+'</ul></div>'+
     '<h3>Pack designs</h3><div class="themes">'+themes+'</div>';
 }
-function tCollection(){
+function tCollection(){ return tCollection0() + forgeSection(); }
+function tCollection0(){
   var found = COLLECTION.filter(function(id){ return progress.seen[id]; }).length;
   var coll = COLLECTION.map(function(id){ var c = CARDS[id], got = progress.seen[id];
     var a = got && artId(id);
@@ -5174,7 +5213,7 @@ function tCollection(){
   return '<h3>Card collection: '+found+' of '+COLLECTION.length+'</h3><p class="note">Click a card’s picture to see it up close.</p>'+viewer+'<ul class="ctiles gallery">'+coll+'</ul>'+mwSec+faSec+
     '<h3>Bestiary</h3><ul class="bestiary">'+bes+'</ul>';
 }
-function tAch(){
+function tAch0(){
   var done = ACH.filter(function(a){ return progress.ach[a[0]]; }).length;
   return '<h3>Achievements: '+done+' of '+ACH.length+'</h3><p class="note">Each one gives '+ACH_GLORY+' Glory.</p><ul class="achs">'+ACH.map(function(a){
     var got = progress.ach[a[0]];
@@ -5207,7 +5246,7 @@ function classBoard(){
   if (!data) body = '<p class="note">'+(S.lbLoading ? "Loading the class leaderboard…" : (S.lbErr || ""))+'</p>';
   else {
     var rows = data[cat] || [];
-    body = rows.length ? '<ol class="lbrows">'+rows.map(function(e, i){ return '<li class="'+(e.user===me?"me ":"")+(i<3?"top"+(i+1):"")+'"><span class="lbpos">'+(i<3?["🥇","🥈","🥉"][i]:(i+1))+'</span><span class="lbname">'+avatarImg(e.av, 28)+' '+(e.lg != null && LEAGUES[e.lg] ? '<span class="lgemb" style="--lc:'+LEAGUES[e.lg][3]+'" title="'+esc(LEAGUES[e.lg][0])+'">'+LEAGUES[e.lg][2]+'</span> ' : '')+'<span class="'+((e.lvl||0) >= 10 ? 'goldname' : '')+(e.lg === LEAGUES.length - 1 ? ' legendname' : '')+'">'+esc(e.user)+'</span>'+(e.lvl ? ' <span class="lvtag">Lv '+e.lvl+'</span>' : '')+(e.user===me?' (you)':'')+(e.ti ? '<small class="pltitle">'+esc(e.ti)+'</small>' : '')+'</span><span class="lbval">'+esc(e.value)+'</span>'+(e.extra?'<span class="lbextra">'+esc(e.extra)+'</span>':'')+'</li>'; }).join("")+'</ol>'
+    body = rows.length ? '<ol class="lbrows">'+rows.map(function(e, i){ return '<li class="'+(e.user===me?"me ":"")+(i<3?"top"+(i+1):"")+'"><span class="lbpos">'+(i<3?["🥇","🥈","🥉"][i]:(i+1))+'</span><span class="lbname">'+avatarImg(e.av, 28)+' '+(e.lg != null && LEAGUES[e.lg] ? '<span class="lgemb" style="--lc:'+LEAGUES[e.lg][3]+'" title="'+esc(LEAGUES[e.lg][0])+'">'+LEAGUES[e.lg][2]+'</span> ' : '')+'<button type="button" class="pfname '+((e.lvl||0) >= 10 ? 'goldname' : '')+(e.lg === LEAGUES.length - 1 ? ' legendname' : '')+'" data-a="pfopen" data-id="'+esc(e.user)+'" title="See '+esc(e.user)+'’s profile card">'+esc(e.user)+'</button>'+(e.lvl ? ' <span class="lvtag">Lv '+e.lvl+'</span>' : '')+(e.user===me?' (you)':'')+(e.ti ? '<small class="pltitle">'+esc(e.ti)+'</small>' : '')+'</span><span class="lbval">'+esc(e.value)+'</span>'+(e.extra?'<span class="lbextra">'+esc(e.extra)+'</span>':'')+'</li>'; }).join("")+'</ol>'
       : '<p class="note">Nobody is on this board yet. Be the first!</p>';
     if (data.updated) body += '<p class="note">Updated '+esc(data.updated)+'.</p>';
   }
@@ -5626,7 +5665,7 @@ function arReward(d, G){
   M.rewarded = true; if (D.done[d.id]) return;
   D.done[d.id] = 1; delete D.acc[d.id];
   var me = d.side, won = G.winner === me, draw = G.winner < 0;
-  if (won){ D.w++; progress.silver += 40; addLP(40); addXP(20); } else if (draw){ progress.silver += 20; addXP(10); } else { D.l++; progress.silver += 10; addLP(-15); addXP(10); }
+  if (won){ D.w++; progress.silver += 40; addLP(40); addXP(20); questEvent("duels"); } else if (draw){ progress.silver += 20; addXP(10); } else { D.l++; progress.silver += 10; addLP(-15); addXP(10); }
   M.reward = won ? "You won! +40 Silver" : draw ? "It’s a draw! +20 Silver" : "You fought bravely. +10 Silver";
   sokSend({action:"duelanswer", code:c.code, id:d.id, answer:"result", winner:won ? c.name : draw ? "Draw" : (d.side ? d.from : d.to)});
   save(); cloudSave(false); sfx(won ? "win" : "magic");
@@ -6438,8 +6477,8 @@ function loreWin(r){
   if (first){ LP().done[i] = 1; var gotL = [ch.card].concat(ch.asc ? [ch.asc] : []); gotL.forEach(function(x){ progress.reserve.push(x); }); markSeen(gotL); progress.silver += 100; progress.glory += 25; r.loreFirst = true; }
   if (ch.book === "torelmap") r.torelMsg = torelWin(r, ch, first);
   }
-  if (ch.book === "torelmap"){ if (ch.dungeon){ addXP(150); addLP(25); } else if (!ch.moot){ addXP(40); addLP(25); } }
-  else addXP(first ? 100 : 25);
+  if (ch.book === "torelmap"){ if (ch.dungeon){ addXP(150); addLP(25); } else if (!ch.moot){ addXP(40); addLP(25); questEvent("torel"); } }
+  else { addXP(first ? 100 : 25); questEvent("lore"); }
   save(); cloudSave(false); sfx("legend"); S.screen = "end";
 }
 function vTorelEnd(r, i, ch, won){
@@ -7045,7 +7084,7 @@ function unlockEverything(){
 function progressCode(){
   var o = {u:progress.unlocked, g:progress.glory, p:progress.perks, s:COLLECTION.concat(FA_IDS).filter(function(id){return progress.seen[id];}), b:progress.best, w:progress.wins,
     a:Object.keys(progress.ach), x:Object.keys(progress.secret), t:Object.keys(progress.themes), tw:progress.totalWaves, tb:progress.totalBosses, q:progress.qRight, f:progress.flags, sl:progress.slain,
-    sv:progress.silver, dy:progress.day, ac:progress.actions, bd:progress.bond, fx:progress.finnXp, gr:progress.gear, fg:progress.finnGear, dr:progress.dread, rs:progress.reserve, lo:progress.loadout, ex:progress.explores, td:progress.tutDone, qs:progress.quests, stt:progress.stats, bt:progress.built, mv:progress.maryVisits, bty:progress.bounty, tr:progress.trade, hs:progress.house, du:progress.duel, rc:progress.raidClaimed, av:progress.avatar, lg:progress.login, lr:progress.lore, tl:progress.torel, hr:progress.hero, xp:progress.xp, xs:progress.lvlSeen, lgu:progress.league, eq:progress.equip};
+    sv:progress.silver, dy:progress.day, ac:progress.actions, bd:progress.bond, fx:progress.finnXp, gr:progress.gear, fg:progress.finnGear, dr:progress.dread, rs:progress.reserve, lo:progress.loadout, ex:progress.explores, td:progress.tutDone, qs:progress.quests, stt:progress.stats, bt:progress.built, mv:progress.maryVisits, bty:progress.bounty, tr:progress.trade, hs:progress.house, du:progress.duel, rc:progress.raidClaimed, av:progress.avatar, lg:progress.login, lr:progress.lore, tl:progress.torel, hr:progress.hero, xp:progress.xp, xs:progress.lvlSeen, lgu:progress.league, eq:progress.equip, p3:{sh:progress.shards||0, cr:progress.crafted||0, sv:progress.salvaged||0, qd:progress.questsDone||0, qw:progress.questWeeks||0, wq:progress.wq||null, fav:progress.fav||null, le:progress.lgEver||0}};
   try { return "SOK2-" + btoa(unescape(encodeURIComponent(JSON.stringify(o)))); } catch(e){ return ""; }
 }
 function loadProgressCode(code){
@@ -7059,7 +7098,7 @@ function loadProgressCode(code){
     if (o.sv != null){ progress.silver = o.sv|0; progress.day = o.dy||1; progress.actions = o.ac==null?3:o.ac; progress.bond = o.bd||{}; progress.finnXp = o.fx|0; progress.gear = o.gr||{}; progress.finnGear = o.fg||{}; progress.dread = o.dr||{}; progress.reserve = o.rs||[]; progress.loadout = o.lo||[]; progress.explores = o.ex|0; }
     if (o.bty) progress.bounty = o.bty;
     if (o.tr) progress.trade = o.tr;
-    if (o.hs) progress.house = o.hs; if (o.du) progress.duel = o.du; if (o.rc) progress.raidClaimed = o.rc; if (o.av) progress.avatar = o.av; if (o.lg) progress.login = o.lg; if (o.lr) progress.lore = o.lr; if (o.tl) progress.torel = o.tl; if (o.xp != null){ progress.xp = o.xp; progress.lvlSeen = o.xs || lvlFromXp(o.xp); } if (o.lgu) progress.league = o.lgu; if (o.eq) progress.equip = o.eq; if (o.hr){ progress.hero = o.hr; syncHeroCard(); }
+    if (o.hs) progress.house = o.hs; if (o.du) progress.duel = o.du; if (o.rc) progress.raidClaimed = o.rc; if (o.av) progress.avatar = o.av; if (o.lg) progress.login = o.lg; if (o.lr) progress.lore = o.lr; if (o.tl) progress.torel = o.tl; if (o.xp != null){ progress.xp = o.xp; progress.lvlSeen = o.xs || lvlFromXp(o.xp); } if (o.lgu) progress.league = o.lgu; if (o.eq) progress.equip = o.eq; if (o.p3){ progress.shards = o.p3.sh; progress.crafted = o.p3.cr; progress.salvaged = o.p3.sv; progress.questsDone = o.p3.qd; progress.questWeeks = o.p3.qw; if (o.p3.wq) progress.wq = o.p3.wq; progress.fav = o.p3.fav; progress.lgEver = o.p3.le; } if (o.hr){ progress.hero = o.hr; syncHeroCard(); }
     if (o.stt){ progress.tutDone = !!o.td; progress.quests = o.qs||[]; progress.stats = o.stt; progress.built = o.bt||{}; progress.maryVisits = o.mv|0; }
     save(); return true;
   } catch(e){ return false; }
@@ -7547,6 +7586,14 @@ function devTopUp(){ if (S.dev && S.dev.on && S.dev.courage && S.run && S.run.ba
  * Players see it once, the first time they open the game after it goes live.
  */
 var UPDATES = [
+  {id:"2026-12-23a", date:"December 23, 2026", title:"🐾 Companion fix",
+   items:["Fixed: companions could be stacked on the same unit over and over. Now each unit can have one companion, and you can play one companion card from your hand per fight.",
+          "Companions you equip on the Equipment screen still come along with their character."]},
+  {id:"2026-12-22n", date:"December 22, 2026", title:"📜 Quests, the Shard Forge and Profile cards",
+   items:["Weekly Quests on the Play tab: three goals for the whole class each week. Each gives 150 XP and 100 Silver, and finishing all three gives a Hero Pack.",
+          "The Shard Forge (bottom of the Collection tab): turn spare copies into Shards and craft the cards you’re missing.",
+          "Profile cards: tap any name on the Leaderboard to see their level, league, favorite character and rarest card. Pick your own favorite from the Lv badge › My profile card.",
+          "21 new achievements, sorted into groups with progress bars. Every achievement now gives 50 XP too."]},
   {id:"2026-12-22m", date:"December 22, 2026", title:"⭐ Levels, Leagues and Equipment",
    items:["Player levels: earn XP from everything you play and level up from 1 to 50. Every level gives a pack, and every 5th level a Hero Pack! Tap the Lv badge at the top to see your progress.",
           "Leagues: win to earn League Points and climb from Recruit all the way to Havenreach Legend. Every promotion has its own scene, and reaching Havenreach Legend carves your name beside Vesper’s golden statue.",
@@ -7780,6 +7827,7 @@ function menuButtons(){
 function applyLook(){ var s = progress.settings, b = document.body; if (!b) return; b.classList.toggle("sok-calm", !!s.calm); b.classList.toggle("sok-big", !!s.big); b.classList.toggle("sok-font", !!s.easyFont); }
 var KEEP_INPUTS = ["tanntext","tanncode","tmoothp","tmootdays"];
 function render(){
+  if (S.screen === "title" && typeof achCheck === "function" && progress.tutDone) achCheck();
   /* A story movie that is already playing is never redrawn by background updates (banner checks, saves, class status):
      redrawing it would replay the chapter title, the picture and the narration from the start. */
   if (S.loreView && S.loreView._mk){ var mvo = document.getElementById("movie"); if (mvo && mvo.getAttribute("data-mk") === String(S.loreView._mk)) return; }
@@ -7796,7 +7844,7 @@ function render(){
   setTimeout(function(){ var g = document.getElementById("devcode"); if (g && document.activeElement !== g) g.focus(); }, 0);
   if (S.artView) setTimeout(function(){ var lc = document.getElementById("lbclose"); if (lc) lc.focus(); }, 0);
   if (CFG.leaderboardUrl && !cloudState().code && S.screen === "title" && !S.dev.on){
-    app.innerHTML = (S.dev.gate ? devGate() : "") + '<section class="panel gatepanel"><div class="gateart" role="img" aria-label="Finn and Vesper on the walls of Kingston"></div><p class="kicker" data-a="devtap">Chronicles of Havenreach</p><h1>Havenreach Legends</h1>'+annBanner()+'<p class="story">Welcome! Type your first name and last initial to start. You’ll get a code that keeps your progress.</p>'+cloudSection()+menuButtons()+'</section>' + (S.optOpen ? optionsBox() : "") + (S.redOpen ? redeemBox() : "") + (S.credOpen ? creditsBox() : "") + (S.newsOpen ? newsBox() : "") + (S.roadOpen ? roadmapBox() : "") + (S.sugOpen ? suggestBox() : "") + (S.bagOpen ? packBox() : "") + (S.heroOpen ? heroBox() : "") + (S.plOpen ? plBox() : "") + ((S.lvlUps||[]).length && String(S.screen||"") !== "battle" && !S.loreView ? lvlBox() : "") + (S.help ? hopBox() : "") + (S.invite && !S.help && !(S.screen === "battle") ? inviteBox() : "") + (S.partyOpen && S.screen === "battle" ? partyBox() : "");
+    app.innerHTML = (S.dev.gate ? devGate() : "") + '<section class="panel gatepanel"><div class="gateart" role="img" aria-label="Finn and Vesper on the walls of Kingston"></div><p class="kicker" data-a="devtap">Chronicles of Havenreach</p><h1>Havenreach Legends</h1>'+annBanner()+'<p class="story">Welcome! Type your first name and last initial to start. You’ll get a code that keeps your progress.</p>'+cloudSection()+menuButtons()+'</section>' + (S.optOpen ? optionsBox() : "") + (S.redOpen ? redeemBox() : "") + (S.credOpen ? creditsBox() : "") + (S.newsOpen ? newsBox() : "") + (S.roadOpen ? roadmapBox() : "") + (S.sugOpen ? suggestBox() : "") + (S.bagOpen ? packBox() : "") + (S.heroOpen ? heroBox() : "") + (S.plOpen ? plBox() : "") + (S.profile ? profileBox() : "") + ((S.lvlUps||[]).length && (S.screen === "title" || S.screen === "end") && !S.loreView && !S.reveal && !S.lifeRipping ? lvlBox() : "") + (S.help ? hopBox() : "") + (S.invite && !S.help && !(S.screen === "battle") ? inviteBox() : "") + (S.partyOpen && S.screen === "battle" ? partyBox() : "");
     setTimeout(function(){ var n = document.getElementById("pl_name"); if (n && !document.activeElement.id) n.focus(); }, 0);
     return;
   }
@@ -7805,7 +7853,7 @@ function render(){
     if (!progress.tutDone) newsMark();
     else if (newsUnseen() && !progress.settings.noNews && !(navigator.webdriver && !window.SOK_NEWS_TEST)){ S.newsSeenAt = newsSeen(); S.newsOpen = true; } }
   applyLook(); redeemPendingApply(); promoCheck();
-  var extra = (S.optOpen ? optionsBox() : "") + (S.redOpen ? redeemBox() : "") + (S.credOpen ? creditsBox() : "") + (S.newsOpen ? newsBox() : "") + (S.roadOpen ? roadmapBox() : "") + (S.sugOpen ? suggestBox() : "") + (S.bagOpen ? packBox() : "") + (S.heroOpen ? heroBox() : "") + (S.plOpen ? plBox() : "") + ((S.lvlUps||[]).length && String(S.screen||"") !== "battle" && !S.loreView ? lvlBox() : "") + (S.help ? hopBox() : "") + (S.invite && !S.help && !(S.screen === "battle") ? inviteBox() : "") + (S.partyOpen && S.screen === "battle" ? partyBox() : "");
+  var extra = (S.optOpen ? optionsBox() : "") + (S.redOpen ? redeemBox() : "") + (S.credOpen ? creditsBox() : "") + (S.newsOpen ? newsBox() : "") + (S.roadOpen ? roadmapBox() : "") + (S.sugOpen ? suggestBox() : "") + (S.bagOpen ? packBox() : "") + (S.heroOpen ? heroBox() : "") + (S.plOpen ? plBox() : "") + (S.profile ? profileBox() : "") + ((S.lvlUps||[]).length && (S.screen === "title" || S.screen === "end") && !S.loreView && !S.reveal && !S.lifeRipping ? lvlBox() : "") + (S.help ? hopBox() : "") + (S.invite && !S.help && !(S.screen === "battle") ? inviteBox() : "") + (S.partyOpen && S.screen === "battle" ? partyBox() : "");
   app.innerHTML = extra + (S.dev.gate ? devGate() : "") + (S.artView ? artViewer() : "") + (S.saveOpen ? saveBox() : "") + (S.logoffOpen ? logoffBox() : "") + (S.duelShow ? duelViewer() : "") + (S.match ? arenaBox() : "") + (S.screen === "title" && !S.loginOpen && !S.newsOpen && !S.roadOpen && !S.sugOpen ? (featCheck(), featBox()) : "") + (S.avatarOpen ? avatarBox() : "") + (S.loginOpen ? loginBox() : "") + (S.loreView ? loreScene() : "") + {title:vTitle, draft:vDraft, road:vRoad, intro:vIntro, battle:vBattle, reward:vReward, end:vEnd, tutend:vTutEnd}[S.screen]();
 }
 
@@ -7876,7 +7924,7 @@ function lbStats(){
   return {endless: Math.max(0, best), wins: progress.wins.reduce(function(a,x){ return a + (x||0); }, 0), hardest: hard >= 0 ? LEVELS[order[hard]].name : "",
     hardRank: hard, bosses: progress.totalBosses||0, cards: COLLECTION.filter(function(id){ return progress.seen[id]; }).length, cardsMax: COLLECTION.length,
     fa: FA_IDS.filter(function(id){ return progress.seen[id]; }).length, faMax: FA_IDS.length, bounties: progress.bounty.won||0, brank: BOUNTY_RANKS[bountyRank()][0],
-    quiz: progress.qRight||0, week: wk, wk: weekKey(), glory: progress.glory, cls: CFG.className || "", tr: tradeable(), hpts: housePoints(), duels: (progress.duel||{}).w||0, lvl: playerLevel(), xp: progress.xp||0, lp: LG().lp, lg: leagueIdx(LG().lp), lgn: leagueName(LG().lp), sea: LG().season||"", ti: playerTitle(), av: progress.avatar||"finn"};
+    quiz: progress.qRight||0, week: wk, wk: weekKey(), glory: progress.glory, cls: CFG.className || "", tr: tradeable(), hpts: housePoints(), duels: (progress.duel||{}).w||0, pf: myProfile(), lvl: playerLevel(), xp: progress.xp||0, lp: LG().lp, lg: leagueIdx(LG().lp), lgn: leagueName(LG().lp), sea: LG().season||"", ti: playerTitle(), av: progress.avatar||"finn"};
 }
 function cloudSave(loud){
   var c = cloudState(); if (!CFG.leaderboardUrl || !c.code) return;
@@ -8026,7 +8074,7 @@ function plBox(){
     '<p><b>'+g.lp.toLocaleString()+' LP</b>'+(nx ? ' · '+(nx[1] - g.lp).toLocaleString()+' LP to '+esc(nx[0]) : ' · the highest league')+'</p>'+
     '<details class="plhow"><summary>How to earn League Points</summary><ul><li>Win a siege on Normal, Hard or Legend: 20, 35 or 50 LP</li><li>Win a live duel: 40 LP (a duel loss costs 15)</li><li>Win a Torel battle or clear a dungeon: 25 LP</li><li>You never drop out of a league during a season.</li></ul></details>'+
     '<ol class="lgladder">'+ladder+'</ol>'+
-    '<div class="row"><button type="button" class="btn small ghost" data-a="plclose">Close</button></div></div></div>';
+    '<div class="row"><button type="button" class="btn small" data-a="pfme">🪪 My profile card</button> <button type="button" class="btn small ghost" data-a="plclose">Close</button></div></div></div>';
 }
 
 /* ---------- the promotion scene (plays over everything, outside the game screen so nothing redraws it) ---------- */
@@ -8049,7 +8097,7 @@ function playPromo(p){
   setTimeout(function(){ var bt = d.querySelector(".prgo"); if (bt && !closed) bt.focus(); }, legend ? 4200 : 3600);
 }
 function promoCheck(){
-  if (!S.promos || !S.promos.length || String(S.screen||"") === "battle" || S.loreView || document.querySelector(".promo")) return;
+  if (!S.promos || !S.promos.length || (S.screen !== "title" && S.screen !== "end") || S.loreView || S.reveal || document.querySelector(".promo")) return;
   var p = S.promos.shift(); setTimeout(function(){ playPromo(p); }, 350);
 }
 
@@ -8126,6 +8174,196 @@ function eqClick(a, id){
     if (packed > haveCount(id) - eqCount(id)){ var k = progress.loadout.indexOf(id); if (k >= 0){ progress.loadout.splice(k, 1); toast("🎒 " + cardName(id) + " left your siege pack, since it’s equipped now.", "good"); } }
     save(); sfx("place"); toast("🗡️ " + cardName(id) + " equipped on " + cardName(ch) + "!", "good"); render(); return true;
   }
+  return false;
+}
+
+/* ==================== Phase 3b: Achievements+, Weekly Quests, Shard Forge, Profile cards ==================== */
+
+/* ---------- Achievements: new ones, categories, progress, and XP for every badge ---------- */
+var ACH_XP = 50;
+function bookDone(book){ var any = false, all = true; LORE.forEach(function(c, i){ if (c.book === book && !c.dungeon && !c.moot){ any = true; if (!LP().done[i]) all = false; } }); return any && all; }
+function lgEver(){ var g = LG(); progress.lgEver = Math.max(progress.lgEver||0, g.best||0, leagueIdx(g.lp)); return progress.lgEver; }
+function eqFull(){ var E = progress.equip || {}; return Object.keys(E).some(function(k){ return E[k].weapon && E[k].armor && E[k].companion; }); }
+/* [id, name, description, category, check, progress] — check() unlocks it automatically; progress() gives [now, goal] */
+var ACH_NEW = [
+  ["lvl5","Rising Star","Reach player level 5.","levels", function(){ return playerLevel() >= 5; }, function(){ return [playerLevel(), 5]; }],
+  ["lvl10","Golden Name","Reach player level 10.","levels", function(){ return playerLevel() >= 10; }, function(){ return [playerLevel(), 10]; }],
+  ["lvl25","Veteran of Havenreach","Reach player level 25.","levels", function(){ return playerLevel() >= 25; }, function(){ return [playerLevel(), 25]; }],
+  ["lvl50","Paragon","Reach player level 50.","levels", function(){ return playerLevel() >= 50; }, function(){ return [playerLevel(), 50]; }],
+  ["lgmilitia","Called to Arms","Reach the Militia league.","levels", function(){ return lgEver() >= 1; }],
+  ["lgknight","Sir Knight","Reach the Knight league.","levels", function(){ return lgEver() >= 4; }],
+  ["lgchamp","Champion of the Realm","Reach the Champion league.","levels", function(){ return lgEver() >= 6; }],
+  ["lglegend","Havenreach Legend","Reach the highest league of all.","levels", function(){ return lgEver() >= 7; }],
+  ["duel10","Duelist","Win 10 live duels.","levels", function(){ return ((progress.duel||{}).w||0) >= 10; }, function(){ return [(progress.duel||{}).w||0, 10]; }],
+  ["boss100","Monster Hunter","Defeat 100 bosses in total.","sieges", function(){ return (progress.totalBosses||0) >= 100; }, function(){ return [progress.totalBosses||0, 100]; }],
+  ["waves500","The Wall Holds","Hold 500 siege waves in total.","sieges", function(){ return (progress.totalWaves||0) >= 500; }, function(){ return [progress.totalWaves||0, 500]; }],
+  ["hero","A Legend Begins","Create your own hero.","stories", function(){ return !!progress.hero; }],
+  ["fivesons","Father of Five","Finish Vesper and the Five Sons.","stories", function(){ return bookDone("fivesons"); }],
+  ["legacy","Your Name in Stone","Finish the Legacy book.","stories", function(){ return bookDone("legacy"); }],
+  ["geared","Fully Equipped","Fill all three equipment slots on one character.","collection", function(){ return eqFull(); }],
+  ["crafter","Shardsmith","Craft a card at the Shard Forge.","collection", function(){ return (progress.crafted||0) >= 1; }],
+  ["salvage10","Waste Not","Salvage 10 spare cards into Shards.","collection", function(){ return (progress.salvaged||0) >= 10; }, function(){ return [progress.salvaged||0, 10]; }],
+  ["quest1","Quest Taker","Complete a weekly quest.","quests", function(){ return (progress.questsDone||0) >= 1; }],
+  ["quest10","Seasoned Adventurer","Complete 10 weekly quests.","quests", function(){ return (progress.questsDone||0) >= 10; }, function(){ return [progress.questsDone||0, 10]; }],
+  ["questweek","Week Warrior","Complete all three quests in one week.","quests", function(){ return (progress.questWeeks||0) >= 1; }],
+  ["profile","Face of the Class","Pick a favorite character for your profile card.","quests", function(){ return !!progress.fav; }]
+];
+ACH_NEW.forEach(function(a){ ACH.push([a[0], a[1], a[2]]); });
+var ACH_CAT = {easywin:"sieges", win0:"sieges", win1:"sieges", win2:"sieges", pure:"sieges", noghost:"sieges", daredevil:"sieges", boss25:"sieges", endless5:"sieges", endless10:"sieges", daily:"sieges", tutorial:"sieges", familyunited:"sieges", tyrant:"sieges",
+  elite:"collection", bane:"collection", collect20:"collection", collectall:"collection", family:"collection", dread:"collection",
+  scholar:"stories", inseparable:"life", explorer:"life", questor:"life", builder:"life", bountyhunter:"life", bountylegend:"life"};
+ACH_NEW.forEach(function(a){ ACH_CAT[a[0]] = a[3]; });
+var ACH_CATS = [["sieges","⚔️ Sieges"],["levels","⭐ Levels & Leagues"],["stories","📖 Stories"],["collection","🃏 Collection"],["quests","📜 Quests & Profile"],["life","🏘️ Kingston Life"]];
+var ACH_PROG = {collect20:function(){ return [COLLECTION.filter(function(id){ return progress.seen[id]; }).length, 20]; }, boss25:function(){ return [progress.totalBosses||0, 25]; }};
+ACH_NEW.forEach(function(a){ if (a[5]) ACH_PROG[a[0]] = a[5]; });
+function achCheck(){ if (S.achChecking) return; S.achChecking = true; try { ACH_NEW.forEach(function(a){ if (!progress.ach[a[0]]) { try { if (a[4]()) ach(a[0]); } catch(e){} } }); } finally { S.achChecking = false; } }
+function tAch(){
+  achCheck();
+  var done = ACH.filter(function(a){ return progress.ach[a[0]]; }).length, pct = Math.round(100*done/ACH.length);
+  var html = '<h3>🏅 Achievements: '+done+' of '+ACH.length+'</h3><div class="xpbar big" aria-hidden="true"><i style="width:'+pct+'%"></i></div><p class="note">Each achievement gives '+ACH_GLORY+' Glory and '+ACH_XP+' XP.</p>';
+  ACH_CATS.forEach(function(cat){
+    var list = ACH.filter(function(a){ return (ACH_CAT[a[0]] || "sieges") === cat[0]; }); if (!list.length) return;
+    var n = list.filter(function(a){ return progress.ach[a[0]]; }).length;
+    html += '<h4 class="achcat">'+cat[1]+' <span class="note">'+n+' / '+list.length+'</span></h4><ul class="achs">'+list.map(function(a){
+      var got = progress.ach[a[0]], pr = !got && ACH_PROG[a[0]] ? ACH_PROG[a[0]]() : null;
+      return '<li class="achv'+(got?" got":"")+'">'+(got?ICON.star:ICON.lock)+'<div><b>'+esc(a[1])+'</b><p class="note">'+esc(a[2])+'</p>'+
+        (pr ? '<div class="achprog"><span class="xpbar" aria-hidden="true"><i style="width:'+Math.min(100, Math.round(100*pr[0]/pr[1]))+'%"></i></span> <span class="note">'+Math.min(pr[0], pr[1])+' / '+pr[1]+'</span></div>' : '')+'</div></li>'; }).join("")+'</ul>';
+  });
+  return html;
+}
+
+/* ---------- Weekly quests: the same three for the whole class each week, reset on Monday ---------- */
+var QUEST_POOL = [
+  ["waves", 30, "Hold 30 siege waves", "🧱"], ["bosses", 8, "Defeat 8 bosses", "💀"], ["sieges", 2, "Win 2 sieges on Normal or harder", "🏰"],
+  ["lore", 2, "Finish 2 Lore chapters", "📖"], ["torel", 3, "Win 3 Torel battles", "🗺️"], ["duels", 1, "Win a live duel against a classmate", "⚔️"],
+  ["packs", 4, "Open 4 packs", "📦"], ["daily", 2, "Play 2 Daily Challenges", "📅"], ["craft", 1, "Craft a card at the Shard Forge", "🔨"],
+  ["elite", 1, "Merge three cards into an Elite", "✨"], ["waves2", 60, "Hold 60 siege waves", "🛡️"], ["bosses2", 15, "Defeat 15 bosses", "🐉"]];
+var QUEST_XP = 150, QUEST_SILVER = 100;
+function weekKey(d){ d = d || new Date(); var m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var day = (m.getDay() + 6) % 7; m.setDate(m.getDate() - day); return m.getFullYear() + "-" + (m.getMonth()+1) + "-" + m.getDate(); }
+function weekQuests(wk){
+  var h = 0; String(wk).split("").forEach(function(ch){ h = (h*31 + ch.charCodeAt(0)) >>> 0; });
+  var pool = QUEST_POOL.slice(), out = [], types = {};
+  while (out.length < 3 && pool.length){ h = (h*1103515245 + 12345) >>> 0; var q = pool.splice(h % pool.length, 1)[0], base = q[0].replace(/2$/, ""); if (types[base]) continue; types[base] = 1; out.push(q); }
+  return out;
+}
+function WQ(){
+  var wk = weekKey(), Q = progress.wq;
+  if (!Q || Q.wk !== wk) Q = progress.wq = {wk:wk, c:{}, done:{}};
+  return Q;
+}
+function questEvent(type, n){
+  n = n || 1; var Q = WQ(), qs = weekQuests(Q.wk), changed = false;
+  qs.forEach(function(q, i){
+    if (q[0].replace(/2$/, "") !== type || Q.done[i]) return;
+    Q.c[i] = (Q.c[i]||0) + n; changed = true;
+    if (Q.c[i] >= q[1]){
+      Q.done[i] = true; progress.silver += QUEST_SILVER; progress.questsDone = (progress.questsDone||0) + 1;
+      toast("📜 Weekly quest complete: " + q[2] + "! +" + QUEST_XP + " XP and " + QUEST_SILVER + " Silver", "good"); sfx("coin");
+      addXP(QUEST_XP);
+      if (qs.every(function(_, k){ return Q.done[k]; })){
+        progress.questWeeks = (progress.questWeeks||0) + 1;
+        var fk = {wave:4, deck:[], luck:0, secretsOwned:secretsOwned(), forceHero:true}, got = openPack(fk, baseRng, progress.unlocked >= 1).filter(function(x){ return x; });
+        got.forEach(function(x){ progress.reserve.push(x); }); markSeen(got); queuePack(got, "Hero Pack", null);
+        toast("🏆 All three weekly quests done! A Hero Pack is waiting in the Market.", "legend");
+      }
+    }
+  });
+  if (changed){ save(); achCheck(); }
+}
+function questPanel(){
+  var Q = WQ(), qs = weekQuests(Q.wk), n = qs.filter(function(_, i){ return Q.done[i]; }).length;
+  var now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (7 - ((now.getDay() + 6) % 7))), days = Math.max(1, Math.round((next - now)/86400000));
+  return '<section class="questpanel" aria-label="Weekly quests"><div class="qhead"><h3>📜 Weekly Quests <span class="note">'+n+' / 3</span></h3><span class="note">New quests in '+days+' day'+(days === 1 ? '' : 's')+' · each gives '+QUEST_XP+' XP and '+QUEST_SILVER+' Silver · all three: a Hero Pack</span></div><ol class="qlist">'+
+    qs.map(function(q, i){ var c = Math.min(Q.c[i]||0, q[1]), ok = Q.done[i];
+      return '<li class="'+(ok ? 'done' : '')+'"><span class="qicon" aria-hidden="true">'+(ok ? '✅' : q[3])+'</span><span class="qtext"><b>'+esc(q[2])+'</b><span class="xpbar" aria-hidden="true"><i style="width:'+Math.round(100*c/q[1])+'%"></i></span></span><span class="qcount">'+c+' / '+q[1]+'</span></li>'; }).join("")+'</ol></section>';
+}
+
+/* ---------- The Shard Forge: salvage spare copies into Shards, craft cards you're missing ---------- */
+var SHARD_VALUE = {common:5, uncommon:10, rare:20, legend:60, mythic:150};
+var CRAFT_COST = {common:30, uncommon:60, rare:120, legend:400};
+function salvageable(id){ var c = CARDS[id]; return !!(c && SHARD_VALUE[c.rarity] && !c.noTrade && !c.beta && !c.hero && id !== "hero_me"); }
+function spareCount(id){ return Math.max(0, haveCount(id) - progress.loadout.filter(function(x){ return x === id; }).length - eqCount(id) - 1); }
+function craftable(){
+  var seen = {}, out = [];
+  POOL.concat(Object.keys(progress.seen||{})).forEach(function(id){ var c = CARDS[id];
+    if (seen[id] || !c || !CRAFT_COST[c.rarity] || c.noTrade || c.beta || c.lore || c.winter || c.hero || c.gift || id === "hero_me" || haveCount(id) > 0) return;
+    seen[id] = 1; out.push(id); });
+  return out.sort(function(a, b){ return CRAFT_COST[CARDS[a].rarity] - CRAFT_COST[CARDS[b].rarity] || cardName(a).localeCompare(cardName(b)); });
+}
+function forgeSection(){
+  var sh = progress.shards||0, sp = {}; progress.reserve.forEach(function(id){ if (salvageable(id) && spareCount(id) > 0) sp[id] = spareCount(id); });
+  var spIds = Object.keys(sp).sort(function(a, b){ return SHARD_VALUE[CARDS[a].rarity] - SHARD_VALUE[CARDS[b].rarity]; });
+  var extra = spIds.reduce(function(t, id){ return t + Math.max(0, sp[id] - 2)*SHARD_VALUE[CARDS[id].rarity]; }, 0);
+  var cr = craftable();
+  return '<section class="forgesec"><h3>🔨 The Shard Forge <span class="shards">💎 '+sh+' Shards</span></h3>'+
+    '<p class="note">Turn spare copies into Shards, then spend Shards to craft cards you’re missing. Your last copy, cards in your siege pack and equipped cards are always kept safe.</p>'+
+    '<div class="forgecols"><div><h4>Salvage spares</h4>'+(spIds.length ? (extra ? '<p><button type="button" class="btn small" data-a="salvageall">Salvage extras beyond 3 copies (+'+extra+' 💎)</button></p>' : '')+
+      '<ul class="forgelist">'+spIds.map(function(id){ var c = CARDS[id];
+        return '<li>'+crest(id, 24)+'<span><b>'+esc(c.name)+'</b><span class="note">'+sp[id]+' spare · '+c.rarity+'</span></span><button type="button" class="btn small ghost" data-a="salvage" data-id="'+id+'">+'+SHARD_VALUE[c.rarity]+' 💎</button></li>'; }).join("")+'</ul>'
+      : '<p class="note">No spare copies right now. Keep opening packs!</p>')+
+    '</div><div><h4>Craft a card</h4>'+(cr.length ? '<ul class="forgelist">'+cr.map(function(id){ var c = CARDS[id], cost = CRAFT_COST[c.rarity];
+        return '<li>'+crest(id, 24)+'<span><b>'+esc(c.name)+'</b><span class="note">'+c.rarity+' · '+esc(c.text||"")+'</span></span><button type="button" class="btn small" data-a="craft" data-id="'+id+'"'+(sh < cost ? ' disabled' : '')+'>'+cost+' 💎</button></li>'; }).join("")+'</ul>'
+      : '<p class="note">You own every card the Forge can make. Impressive!</p>')+'</div></div></section>';
+}
+function forgeClick(a, id){
+  if (a === "salvage"){ if (!salvageable(id) || spareCount(id) < 1) return true; var k = progress.reserve.lastIndexOf(id); if (k < 0) return true;
+    progress.reserve.splice(k, 1); var v = SHARD_VALUE[CARDS[id].rarity]; progress.shards = (progress.shards||0) + v; progress.salvaged = (progress.salvaged||0) + 1;
+    sfx("coin"); toast("💎 +" + v + " Shards from " + cardName(id), "good"); save(); achCheck(); render(); return true; }
+  if (a === "salvageall"){ var got = 0, n = 0;
+    Object.keys(progress.reserve.reduce(function(o, x){ o[x] = 1; return o; }, {})).forEach(function(cid){ if (!salvageable(cid)) return; var extra = spareCount(cid) - 2;
+      for (var j = 0; j < extra; j++){ var kk = progress.reserve.lastIndexOf(cid); if (kk < 0) break; progress.reserve.splice(kk, 1); got += SHARD_VALUE[CARDS[cid].rarity]; n++; } });
+    progress.shards = (progress.shards||0) + got; progress.salvaged = (progress.salvaged||0) + n;
+    sfx("coin"); toast("💎 Salvaged " + n + " extra cards for " + got + " Shards", "good"); save(); achCheck(); render(); return true; }
+  if (a === "craft"){ var c = CARDS[id]; if (!c || craftable().indexOf(id) < 0) return true; var cost = CRAFT_COST[c.rarity]; if ((progress.shards||0) < cost) return true;
+    progress.shards -= cost; progress.reserve.push(id); markSeen([id]); progress.crafted = (progress.crafted||0) + 1;
+    sfx("legend"); toast("🔨 You crafted " + c.name + "!", "legend"); questEvent("craft"); save(); achCheck(); render(); return true; }
+  return false;
+}
+
+/* ---------- Profile cards: your level, league and best moments, viewable by classmates ---------- */
+var RARITY_RANK = {common:1, uncommon:2, rare:3, legend:4, boss:5, cursed:5, ascendant:6, secret:6, mystic:7, mythic:8};
+function rarestCard(){ var best = null, br = -1; progress.reserve.concat(progress.loadout||[]).forEach(function(id){ var c = CARDS[id]; if (!c) return; var r = (RARITY_RANK[c.rarity]||0)*100 + (c.cost||0); if (r > br){ br = r; best = id; } }); return best; }
+function bestSiege(){ var w = progress.wins || []; return w[2] ? "Won on Legend" : w[1] ? "Won on Hard" : w[0] ? "Won on Normal" : w[3] ? "Won on Easy" : "Still training"; }
+function myProfile(){
+  var c = cloudState(), fav = progress.fav && CARDS[progress.fav] ? progress.fav : (progress.hero ? "hero_me" : null), rc = rarestCard();
+  return {name: c.name || progress.settings.nick || "You", av: progress.avatar||"", lvl: playerLevel(), lg: leagueIdx(LG().lp), lgn: leagueName(LG().lp), ti: playerTitle(),
+    fav: fav, favn: fav ? cardName(fav) : "", rare: rc, rn: rc ? cardName(rc) : "", rr: rc ? CARDS[rc].rarity : "", best: bestSiege(),
+    boss: progress.totalBosses||0, waves: progress.totalWaves||0, lore: Object.keys(LP().done||{}).length, ach: ACH.filter(function(a){ return progress.ach[a[0]]; }).length, achN: ACH.length,
+    hero: progress.hero ? progress.hero.name : "", duels: (progress.duel||{}).w||0};
+}
+function profileCard(p, mine){
+  if (!p) return '<p class="note">Loading…</p>';
+  var L = LEAGUES[p.lg||0] || LEAGUES[0];
+  function tile(id, nm, sub){ return '<div class="pftile">'+(id && CARDS[id] ? crest(id, 34) : '<span class="crest none" style="width:34px;height:34px"></span>')+'<span><span class="note">'+sub+'</span><b>'+esc(nm || "Not picked yet")+'</b></span></div>'; }
+  return '<div class="pfcard" style="--lc:'+L[3]+'"><div class="pftop">'+avatarImg(p.av, 64)+'<div><h3 class="'+((p.lvl||0) >= 10 ? 'goldname' : '')+((p.lg||0) === LEAGUES.length - 1 ? ' legendname' : '')+'">'+esc(p.name)+'</h3>'+(p.ti ? '<small class="pltitle">'+esc(p.ti)+'</small>' : '')+
+    '<p class="pfbadges"><span class="lvtag">Lv '+(p.lvl||1)+'</span> <span class="lgemb" style="--lc:'+L[3]+'">'+L[2]+'</span> <b>'+esc(p.lgn || L[0])+'</b></p></div></div>'+
+    '<div class="pftiles">'+tile(p.fav, p.favn, "Favorite character")+tile(p.rare, p.rn, "Rarest card"+(p.rr ? " · "+esc(p.rr) : ""))+'</div>'+
+    '<dl class="pfstats"><div><dt>Best siege</dt><dd>'+esc(p.best||"")+'</dd></div><div><dt>Bosses defeated</dt><dd>'+(p.boss||0)+'</dd></div><div><dt>Waves held</dt><dd>'+(p.waves||0)+'</dd></div>'+
+    '<div><dt>Lore chapters</dt><dd>'+(p.lore||0)+'</dd></div><div><dt>Achievements</dt><dd>'+(p.ach||0)+' / '+(p.achN||ACH.length)+'</dd></div><div><dt>Duels won</dt><dd>'+(p.duels||0)+'</dd></div>'+
+    (p.hero ? '<div><dt>Hero</dt><dd>'+esc(p.hero)+'</dd></div>' : '')+'</dl>'+
+    (mine ? '<label class="pffav">Favorite character: <select id="pffav"><option value="">Choose…</option>'+eqChars().map(function(id){ return '<option value="'+id+'"'+(progress.fav === id ? ' selected' : '')+'>'+esc(cardName(id))+'</option>'; }).join("")+'</select></label>' : '')+'</div>';
+}
+function profileBox(){
+  var P = S.profile; if (!P) return "";
+  var body = P.mine ? profileCard(myProfile(), true) : P.err ? '<p class="note">'+esc(P.err)+'</p>' : profileCard(P.data, false);
+  return '<div class="lightbox" role="dialog" aria-modal="true" aria-label="Player profile"><div class="lb-back" data-a="pfclose"></div><div class="savepanel pfpanel">'+body+
+    '<div class="row"><button type="button" class="btn small ghost" data-a="pfclose">Close</button></div></div></div>';
+}
+function profileOpen(name){
+  var me = cloudState().name;
+  if (!name || name === me){ S.profile = {mine:true}; render(); return; }
+  S.profile = {name:name}; render();
+  sokGet("action=profile&user=" + encodeURIComponent(name), function(j){
+    if (!S.profile || S.profile.name !== name) return;
+    if (j && j.ok && j.profile) S.profile.data = j.profile;
+    else S.profile.err = (j && j.ok) ? "This player hasn’t saved a profile yet." : (j && j.error === "unknown action") ? "Your class server needs its newest update (version 20) for profile cards." : "Couldn’t load this profile. Try again in a moment.";
+    render();
+  });
+}
+function p3bClick(a, id, t){
+  if (forgeClick(a, id)) return true;
+  if (a === "pfopen"){ profileOpen(id || ""); return true; }
+  if (a === "pfclose"){ S.profile = null; render(); return true; }
   return false;
 }
 
@@ -8395,7 +8633,7 @@ function startRun(level, daily, dungeon){
 function addToDeck(id){
   var r = S.run; r.deck.push(id);
   var e = mergeCheck(r, id);
-  if (e){ toast("Three " + CARDS[id].name + " cards merged into " + CARDS[e].name + "!", "ach"); sfx("magic"); ach("elite"); }
+  if (e){ toast("Three " + CARDS[id].name + " cards merged into " + CARDS[e].name + "!", "ach"); sfx("magic"); ach("elite"); questEvent("elite"); }
 }
 function heroesOK(){ return !(S.run && S.run.daily) && progress.unlocked >= 1; }
 function nextScreenAfterPick(){ S.screen = S.run.wave >= 1 ? "road" : "intro"; }
@@ -8412,7 +8650,8 @@ function claimGlory(){
   var newWaves = r.wave - (r.wavesPaid||0); if (newWaves > 0){ progress.totalWaves += newWaves; r.wavesPaid = r.wave; }
   var nb = (r.bossKills||0) - (r.bossPaid||0); if (nb > 0){ progress.totalBosses += nb; r.bossPaid = r.bossKills; }
   if (!r.tutorial && !r.lore){ var xw = r.wave - (r.xpW||0), xb = (r.bossKills||0) - (r.xpB||0), em = (r.level === 3 && !r.daily && !r.dungeon) ? 0.5 : 1;
-    if (xw > 0 || xb > 0){ r.xpW = Math.max(r.xpW||0, r.wave); r.xpB = Math.max(r.xpB||0, r.bossKills||0); addXP((Math.max(0, xw)*10 + Math.max(0, xb)*20)*em); } }
+    if (xw > 0 || xb > 0){ r.xpW = Math.max(r.xpW||0, r.wave); r.xpB = Math.max(r.xpB||0, r.bossKills||0); addXP((Math.max(0, xw)*10 + Math.max(0, xb)*20)*em);
+      if (xw > 0) questEvent("waves", xw); if (xb > 0) questEvent("bosses", xb); } }
   r.slainPaid = r.slainPaid || {};
   Object.keys(r.slain||{}).forEach(function(id){ var d = r.slain[id] - (r.slainPaid[id]||0); if (d > 0){ progress.slain[id] = (progress.slain[id]||0) + d; r.slainPaid[id] = r.slain[id]; } });
   if (!r.daily && r.wave > STORY_WAVES){ var e = r.wave - STORY_WAVES; if (e > (progress.best[r.level]||0)) progress.best[r.level] = e; }
@@ -8440,7 +8679,7 @@ function finalizeRun(won){
   var prevTop = progress.board.length ? progress.board[0].score : 0;
   progress.board.push(entry); progress.board.sort(function(a,b){ return b.score - a.score; }); progress.board = progress.board.slice(0, 10);
   S.newBest = score > prevTop;
-  if (r.daily && progress.xpDaily !== r.dailyKey){ progress.xpDaily = r.dailyKey; addXP(60); }
+  if (r.daily && progress.xpDaily !== r.dailyKey){ progress.xpDaily = r.dailyKey; addXP(60); questEvent("daily"); }
   if (r.daily && (progress.daily.date !== r.dailyKey || score > progress.daily.best)) progress.daily = {date:r.dailyKey, best: progress.daily.date===r.dailyKey ? Math.max(progress.daily.best, score) : score};
   save();
 }
@@ -8479,7 +8718,7 @@ function afterWave(){
     S.result = "won"; sfx("win"); r.wonStory = true; claimGlory(); raidAdd(50);
     if (!r.daily){
       var L = r.level; progress.wins[L] = (progress.wins[L]||0) + 1;
-      addXP(L === 3 ? 25 : 50); addLP([20, 35, 50, 0][L] || 0);
+      addXP(L === 3 ? 25 : 50); addLP([20, 35, 50, 0][L] || 0); if (L !== 3) questEvent("sieges");
       if (L !== 3 && progress.unlocked < L+1 && L < 2){ progress.unlocked = L+1; S.newUnlock = true; }
       ach(["win0","win1","win2","easywin"][L]);
       if (r.darkness <= 2) progress.flags.belden = true;
@@ -8547,10 +8786,12 @@ app.addEventListener("click", function(ev){
   if (partyClick(a, id)) return;
   if (torelClick(a, id)) return;
   if (eqClick(a, id)) return;
+  if (p3bClick(a, id, t)) return;
   if (a === "lvlok"){ (S.lvlUps||[]).shift(); render(); return; }
   if (a === "lvlmarket"){ S.lvlUps = []; S.run = null; S.screen = "title"; S.tab = "life"; S.life = "market"; render(); window.scrollTo(0, 0); return; }
   if (a === "plopen"){ S.plOpen = true; render(); return; }
   if (a === "plclose"){ S.plOpen = false; render(); return; }
+  if (a === "pfme"){ S.plOpen = false; S.profile = {mine:true}; render(); return; }
   if (a === "tseason"){ if (!window.confirm || window.confirm("Start a new league season? The current season ends now, every student gets their season reward, and everyone drops back one league.")) tSeasonCall("action=seasonstart"); render(); return; }
   if (a === "tmootstart"){ var hpx = +(document.getElementById("tmoothp")||{}).value || 6000, dyx = +(document.getElementById("tmootdays")||{}).value || 7; S.tmootHp = hpx; tMootCall("action=mootstart&hp=" + hpx + "&days=" + dyx); render(); return; }
   if (a === "tmootstop"){ tMootCall("action=mootstop"); render(); return; }
@@ -8866,7 +9107,11 @@ app.addEventListener("click", function(ev){
       if (S.sel!=null && playCard(r, S.sel, {lane:i}, RNG())){ S.sel = null; sfx("place"); tutEvent((CARDS[playedId].type==="unit"?"place:":"play:") + playedId); if (r.playedArundel){ ach("tyrant"); sfx("horn"); }
         if (b.phaseEvent){ toast(b.phaseEvent + " changes tactics!", "ach"); b.phaseEvent = null; }
         if (b.familyEvent){ b.familyEvent = false; toast("FAMILY UNITED! Finn, Vesper, Joric and Belden become Mythic!", "secret"); sfx("legend"); ach("familyunited"); }
-        checkMid(); } break;
+        checkMid(); }
+      else if (playedId && CARDS[playedId] && CARDS[playedId].pet){ var pl = b.allies[i];
+        if (pl && pl.pet) toast("🐾 " + pl.name + " already has a companion: " + pl.pet + ". One companion per unit.", "bad");
+        else if (b.petPlayed) toast("🐾 You can only play one companion each fight.", "bad"); }
+      break;
     case "end":
       S.sel = null; S.abil = null; S.mv = null;
       var res = endTurn(r, RNG()); sfx("hit"); tutEvent("end");
@@ -8883,6 +9128,9 @@ app.addEventListener("click", function(ev){
     case "home": S.screen = "title"; S.run = null; break;
   }
   render();
+});
+app.addEventListener("change", function(ev){
+  var el = ev.target; if (el && el.id === "pffav"){ progress.fav = el.value || null; save(); achCheck(); render(); }
 });
 app.addEventListener("input", function(ev){
   if (ev.target.id === "nick"){ progress.settings.nick = ev.target.value.slice(0,16); save(); }
