@@ -21,10 +21,22 @@
 var GAME_URL = "https://ddonaghy-netizen.github.io/Siege-of-Kingston/";
 
 /* Sends the whole game page to the little loader on the Google Site. */
+/* A second home for the game (Cloudflare). If GitHub is slow or down, the server fetches the game from here instead. */
+var GAME_MIRROR = "";
 function game_() {
-  var r = UrlFetchApp.fetch(GAME_URL + "?v=" + Date.now(), { muteHttpExceptions: true, followRedirects: true });
-  if (r.getResponseCode() !== 200) return ContentService.createTextOutput("ERROR " + r.getResponseCode()).setMimeType(ContentService.MimeType.TEXT);
-  return ContentService.createTextOutput(r.getContentText("UTF-8")).setMimeType(ContentService.MimeType.TEXT);
+  var urls = [GAME_URL].concat(GAME_MIRROR ? [GAME_MIRROR] : []), html = "", code = 0;
+  for (var i = 0; i < urls.length && !html; i++) {
+    try { var r = UrlFetchApp.fetch(urls[i] + "?v=" + Date.now(), { muteHttpExceptions: true, followRedirects: true }); code = r.getResponseCode();
+      if (code === 200 && r.getContentText().indexOf("<html") >= 0) html = r.getContentText("UTF-8"); } catch (err) {}
+  }
+  /* Last resort: read index.html straight from the private GitHub repository. */
+  if (!html && typeof ghRaw_ === "function") html = ghRaw_("index.html");
+  if (!html) return ContentService.createTextOutput("ERROR " + code).setMimeType(ContentService.MimeType.TEXT);
+  var me = "";
+  try { me = ScriptApp.getService().getUrl() || ""; } catch (err) {}
+  /* Mark the page as loaded through this server, so the game always talks back to the server that sent it. */
+  html = html.replace(/<head>/i, "<head><script>window.SOK_SERVED_BY=" + JSON.stringify(String(me)) + ";</script>");
+  return ContentService.createTextOutput(html).setMimeType(ContentService.MimeType.TEXT);
 }
 
 var PLAYERS = "Players";
@@ -61,10 +73,11 @@ function SOK_doGet(e) {
     else if (p.action === "mootstop") out = teacher_(p.key) ? mootStop_() : { ok: false, error: "teacher" };
     else if (p.action === "suggestions") out = teacher_(p.key) ? suggestions_() : { ok: false, error: "teacher" };
     else if (p.action === "sugmark") out = teacher_(p.key) ? sugMark_(p.row, p.status) : { ok: false, error: "teacher" };
+    else if (p.action === "profile") out = profile_(p.user);
     else if (p.action === "seasonstart") out = teacher_(p.key) ? seasonStart_() : { ok: false, error: "teacher" };
     else if (p.action === "announce") out = teacher_(p.key) ? announce_(p.text, p.rcode, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 19 };
+    else out = { ok: true, server: "Siege of Kingston", version: 21 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -203,6 +216,16 @@ function status_(code) {
   if (row) me = String(sh.getRange(row, pausedCol_(sh)).getValue()) === "yes";
   var tch = code.length >= 4 && isTeacherCode_(code);
   return { ok: true, locked: tch ? false : (me || all), all: all, teacher: tch, invites: code.length >= 4 ? coopInvites_(code) : [], ann: annGet_(), season: seasonGet_() };
+}
+/* A classmate's profile card (only the fields the game chose to share) */
+function profile_(user) {
+  user = String(user || "").trim().toLowerCase(); if (!user) return { ok: false, error: "missing" };
+  var p = players_().filter(function (x) { return String(x.name).trim().toLowerCase() === user && x.code !== "OWNER1000"; })[0];
+  if (!p || !p.stats || !p.stats.pf) return { ok: true, profile: null };
+  var f = p.stats.pf, keep = ["name","av","lvl","lg","lgn","ti","fav","favn","rare","rn","rr","best","boss","waves","lore","ach","achN","hero","duels"], out = {};
+  keep.forEach(function (k) { if (f[k] !== undefined) out[k] = f[k]; });
+  out.name = p.name;
+  return { ok: true, profile: out };
 }
 /* League seasons: the teacher starts a new one; each game pays out the old season when it sees the new id */
 function seasonGet_() {
