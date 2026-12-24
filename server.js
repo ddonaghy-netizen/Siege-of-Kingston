@@ -53,6 +53,7 @@ function SOK_doGet(e) {
     else if (p.action === "lock") out = teacher_(p.key) ? lock_(p.pid, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "duels") out = teacher_(p.key) ? setDuels_(p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "delplayer") out = teacher_(p.key) ? (owner_(p.key) || teacherList_().indexOf(String(p.pid)) < 0 ? deletePlayer_(p.pid) : { ok: false, error: "owner" }) : { ok: false, error: "teacher" };
+    else if (p.action === "inspect") out = owner_(p.key) ? inspect_(p.pid) : { ok: false, error: "owner" };
     else if (p.action === "lockall") out = teacher_(p.key) ? lockAll_(p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "match") out = match_(p.code, p.id);
     else if (p.action === "dmove") out = matchMove_(p.code, p.id, p.round, p.m);
@@ -77,7 +78,7 @@ function SOK_doGet(e) {
     else if (p.action === "seasonstart") out = teacher_(p.key) ? seasonStart_() : { ok: false, error: "teacher" };
     else if (p.action === "announce") out = teacher_(p.key) ? announce_(p.text, p.rcode, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 21 };
+    else out = { ok: true, server: "Siege of Kingston", version: 22 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -169,6 +170,21 @@ function save_(b) {
   try { writeBoard_(); } catch (err) {}
 }
 
+/* Owner only: read one player's save to check it is healthy. Changes nothing. */
+function inspect_(pid) {
+  pid = String(pid || "").replace(/[^a-f0-9]/g, "").slice(0, 10);
+  var sh = playersTab_(), last = sh.getLastRow();
+  if (!pid || last < 2) return { ok: false, error: "not-found" };
+  var rows = sh.getRange(2, 1, last - 1, 7).getValues();
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (pid_(cleanCode_(r[1])) !== pid) continue;
+    var stats = {}; try { stats = JSON.parse(r[5] || "{}"); } catch (err) {}
+    return { ok: true, name: String(r[0]), code: String(r[1]), last: r[2] ? Utilities.formatDate(new Date(r[2]), Session.getScriptTimeZone(), "MMM d, h:mm a") : "",
+      data: String(r[4] || ""), size: String(r[4] || "").length, limit: 45000, stats: stats, house: String(r[6] || "") };
+  }
+  return { ok: false, error: "not-found" };
+}
 function load_(code) {
   code = cleanCode_(code);
   var sh = playersTab_(), row = findRow_(sh, code);
