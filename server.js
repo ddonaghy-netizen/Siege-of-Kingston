@@ -54,6 +54,7 @@ function SOK_doGet(e) {
     else if (p.action === "duels") out = teacher_(p.key) ? setDuels_(p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "delplayer") out = teacher_(p.key) ? (owner_(p.key) || teacherList_().indexOf(String(p.pid)) < 0 ? deletePlayer_(p.pid) : { ok: false, error: "owner" }) : { ok: false, error: "teacher" };
     else if (p.action === "inspect") out = owner_(p.key) ? inspect_(p.pid) : { ok: false, error: "owner" };
+    else if (p.action === "remove") out = teacher_(p.key) ? setRemoved_(p.pid, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "lockall") out = teacher_(p.key) ? lockAll_(p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "match") out = match_(p.code, p.id);
     else if (p.action === "dmove") out = matchMove_(p.code, p.id, p.round, p.m);
@@ -78,7 +79,7 @@ function SOK_doGet(e) {
     else if (p.action === "seasonstart") out = teacher_(p.key) ? seasonStart_() : { ok: false, error: "teacher" };
     else if (p.action === "announce") out = teacher_(p.key) ? announce_(p.text, p.rcode, p.on === "1") : { ok: false, error: "teacher" };
     else if (p.action === "sheet") out = { ok: true, sheet: book_().getUrl() };
-    else out = { ok: true, server: "Siege of Kingston", version: 22 };
+    else out = { ok: true, server: "Siege of Kingston", version: 23 };
   } catch (err) {
     out = { ok: false, error: "server", detail: String(err && err.message || err) };
   }
@@ -227,6 +228,7 @@ function pausedCol_(sh) { if (sh.getRange(1, 8).getValue() !== "Paused") sh.getR
 function status_(code) {
   code = cleanCode_(code);
   if (code.length >= 4 && isDeleted_(code)) return { ok: true, deleted: true, locked: false, all: false };
+  if (code.length >= 4 && isRemoved_(code)) return { ok: true, removed: true, locked: false, all: false };
   var all = PropertiesService.getScriptProperties().getProperty("LOCK_ALL") === "1";
   var sh = playersTab_(), row = code.length >= 4 ? findRow_(sh, code) : 0, me = false;
   if (row) me = String(sh.getRange(row, pausedCol_(sh)).getValue()) === "yes";
@@ -264,12 +266,12 @@ function announce_(text, rcode, on) {
 }
 function roster_() {
   var sh = playersTab_(), last = sh.getLastRow(), col = pausedCol_(sh), list = [];
-  var online = {}, teachers = teacherList_();
+  var online = {}, teachers = teacherList_(), removed = removedList_();
   online_().players.forEach(function (o) { online[o.pid] = o; });
   if (last >= 2) sh.getRange(2, 1, last - 1, col).getValues().forEach(function (r) {
     if (!r[0]) return;
     var pid = pid_(cleanCode_(r[1])), o = online[pid];
-    list.push({ user: String(r[0]), pid: pid, teacher: teachers.indexOf(pid) >= 0, paused: String(r[col - 1]) === "yes", online: !!o, doing: o ? o.doing : "", minutes: o ? o.minutes : 0,
+    list.push({ user: String(r[0]), pid: pid, removed: removed.indexOf(pid) >= 0, teacher: teachers.indexOf(pid) >= 0, paused: String(r[col - 1]) === "yes", online: !!o, doing: o ? o.doing : "", minutes: o ? o.minutes : 0,
       last: r[2] ? Utilities.formatDate(new Date(r[2]), Session.getScriptTimeZone(), "MMM d, h:mm a") : "" });
   });
   list.sort(function (a, b) { return (b.online - a.online) || a.user.localeCompare(b.user); });
@@ -288,6 +290,22 @@ function lock_(pid, on) {
  * leaderboard and the class list), and their code is remembered as deleted so their game can't quietly
  * save them back. Their game shows "your account was removed" and lets them start a new account.
  */
+/* ---------- removing a player (reversible) ----------
+ * Removing takes a player off this server's class list, leaderboards and "playing now" list, but keeps their
+ * row and save exactly as they are. Reactivating puts them straight back. Their game is told they were removed:
+ * on the GitHub link it moves to the public server with all its progress; on the school Site it shows a calm notice.
+ */
+function removedList_() { var s = PropertiesService.getScriptProperties().getProperty("REMOVED") || ""; return s ? s.split(",") : []; }
+function isRemoved_(code) { return removedList_().indexOf(pid_(code)) >= 0; }
+function setRemoved_(pid, on) {
+  pid = String(pid || "").replace(/[^a-f0-9]/g, "").slice(0, 10);
+  if (!pid) return { ok: false, error: "no-player" };
+  var list = removedList_().filter(function (x) { return x !== pid; });
+  if (on) list.push(pid);
+  PropertiesService.getScriptProperties().setProperty("REMOVED", list.slice(-600).join(","));
+  try { writeBoard_(); } catch (err) {}
+  return roster_();
+}
 function deletedList_() { var s = PropertiesService.getScriptProperties().getProperty("DELETED") || ""; return s ? s.split(",") : []; }
 function isDeleted_(code) { return deletedList_().indexOf(pid_(code)) >= 0; }
 function deletePlayer_(pid) {
@@ -328,12 +346,13 @@ function weekKey_() {
 }
 
 function players_() {
-  var sh = playersTab_(), last = sh.getLastRow();
+  var sh = playersTab_(), last = sh.getLastRow(), removedSet = {};
+  removedList_().forEach(function (x) { removedSet[x] = 1; });
   if (last < 2) return [];
   return sh.getRange(2, 1, last - 1, 6).getValues().map(function (r) {
     var st = {}; try { st = JSON.parse(r[5] || "{}"); } catch (err) {}
     return { name: String(r[0]), code: cleanCode_(r[1]), stats: st };
-  }).filter(function (p) { return p.name; });
+  }).filter(function (p) { return p.name && removedSet[pid_(p.code)] !== 1; });
 }
 
 function board_() {
@@ -377,9 +396,11 @@ function beat_(b) {
 
 function online_() {
   var sh = onlineTab_(), last = sh.getLastRow(), now = new Date(), out = [], cards = tradeCards_();
+  var gone = {}; removedList_().forEach(function (x) { gone[x] = 1; });
   if (last >= 2) sh.getRange(2, 1, last - 1, 7).getValues().forEach(function (r) {
     if (r[0] && r[3] && (now - new Date(r[3])) < 3 * 60000) {
       var code = cleanCode_(r[1]);
+      if (gone[pid_(code)] === 1) return;
       out.push({ user: String(r[0]), pid: pid_(code), av: cards["av:" + code] || "", cards: cards[code] || {}, minutes: Math.max(0, Math.round((now - new Date(r[2])) / 60000)), doing: String(r[4] || ""), help: String(r[6]) === "yes" });
     }
   });
